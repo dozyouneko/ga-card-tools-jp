@@ -1048,7 +1048,9 @@ CONFIRM=publish npm run deploy:prod     # ⚠️ 本番公開。ユーザーの�
     - 記録は `docs/design/97-preferredArtIndexの二重定義/` と
       `docs/design/116-検査の射程の穴/検査の射程の穴_設計.md`(⭐ **(d)(e) の設計は §5・限界は §8・裁定は §11**)
   - ⚠️ ⭐ **公式裁定(`rule`)の描画が1ヶ所由来であることを検査する**(2026-09-25〜・#74)。
-    成功行 `rule rendering is single-sourced — 裁定の生データを読むのは shared/js/card-i18n.js だけ（44ファイル走査 / 参照 1件）`。
+    成功行 `rule rendering is single-sourced — 裁定の生データを読むのは shared/js/card-i18n.js だけ（46ファイル走査 / 参照 1件）`。
+    ⚠️ ⭐ **走査数は `scripts/` 等に `.js`/`.mjs` を足すと動く**(2026-11-17・#147 で 44 → 46。`no line-number refs` も 46 → 48)——
+    **「変わった＝壊した」と読まない**。⭐ **動かないのは `参照 1件` のほう**
     ⭐ **「どの裁定を・どういう順で・エラッタかどうか」の規則は `shared/js/card-i18n.js` の `rulesOf()` 1本だけ**に置く
     (⭐ **モーダルと静的カードページの両方に裁定を出す**ので、放っておくと **#109 と同じ二重定義**ができる):
     - ⭐ **両辺が別ファイルの双方向照合** — **`.rule\b` を読むファイルの集合 ↔ `validate.mjs` の許可リスト**。
