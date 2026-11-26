@@ -6,19 +6,19 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: https://api.gatcg.com; script-src 'self' https://static.cloudflareinsights.com; connect-src 'self' https://api.gatcg.com https://cloudflareinsights.com; style-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <title>大会デッキ検索 - Grand Archive 日本語カードDB</title>
-<meta name="description" content="Grand Archive の主要大会(Store Championship・Regionals・Nationals・Ascent)872件の提出デッキを日本語訳付きで検索・閲覧できます。">
+<meta name="description" content="Grand Archive の主要大会(Store Championship・Regionals・Nationals・Ascent)911件の提出デッキを日本語訳付きで検索・閲覧できます。">
 <link rel="canonical" href="https://ga-card-tools-jp.pages.dev/tournaments/">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Grand Archive 日本語カードDB">
 <meta property="og:title" content="大会デッキ検索 - Grand Archive 日本語カードDB">
-<meta property="og:description" content="Grand Archive の主要大会(Store Championship・Regionals・Nationals・Ascent)872件の提出デッキを日本語訳付きで検索・閲覧できます。">
+<meta property="og:description" content="Grand Archive の主要大会(Store Championship・Regionals・Nationals・Ascent)911件の提出デッキを日本語訳付きで検索・閲覧できます。">
 <meta property="og:url" content="https://ga-card-tools-jp.pages.dev/tournaments/">
 <meta property="og:image" content="https://ga-card-tools-jp.pages.dev/ogp.png">
 <meta property="og:locale" content="ja_JP">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="大会デッキ検索 - Grand Archive 日本語カードDB">
-<meta name="twitter:description" content="Grand Archive の主要大会(Store Championship・Regionals・Nationals・Ascent)872件の提出デッキを日本語訳付きで検索・閲覧できます。">
+<meta name="twitter:description" content="Grand Archive の主要大会(Store Championship・Regionals・Nationals・Ascent)911件の提出デッキを日本語訳付きで検索・閲覧できます。">
 <meta name="twitter:image" content="https://ga-card-tools-jp.pages.dev/ogp.png">
 <link rel="stylesheet" href="/tournaments/tournaments.css">
 <!-- Cloudflare Web Analytics -->
@@ -41,7 +41,7 @@
     <summary>絞り込み<span class="filter-count" id="f-count" hidden></span></summary>
     <div class="filter-row">
       <select id="f-cat" aria-label="カテゴリで絞り込み"><option value="">カテゴリ（全て）</option><option value="store-championships">Store Championship</option><option value="regionals">Regionals</option><option value="ascent">Ascent</option><option value="nationals">Nationals</option></select>
-      <select id="f-country" aria-label="開催国で絞り込み"><option value="">開催国（全て）</option><option value="AE">UAE</option><option value="AT">AT</option><option value="AU">オーストラリア</option><option value="BE">ベルギー</option><option value="BN">ブルネイ</option><option value="BR">BR</option><option value="CA">カナダ</option><option value="CL">チリ</option><option value="CZ">チェコ</option><option value="DE">ドイツ</option><option value="DK">デンマーク</option><option value="ES">スペイン</option><option value="GB">イギリス</option><option value="GR">GR</option><option value="HK">香港</option><option value="HR">クロアチア</option><option value="HU">ハンガリー</option><option value="ID">インドネシア</option><option value="IT">イタリア</option><option value="JP">日本</option><option value="KR">韓国</option><option value="KW">クウェート</option><option value="LB">レバノン</option><option value="LV">LV</option><option value="MY">マレーシア</option><option value="NL">オランダ</option><option value="NO">ノルウェー</option><option value="NZ">ニュージーランド</option><option value="PH">フィリピン</option><option value="PL">ポーランド</option><option value="PR">プエルトリコ</option><option value="PT">PT</option><option value="SG">シンガポール</option><option value="SI">スロベニア</option><option value="TH">TH</option><option value="TW">台湾</option><option value="US">アメリカ</option></select>
+      <select id="f-country" aria-label="開催国で絞り込み"><option value="">開催国（全て）</option><option value="AE">UAE</option><option value="AT">AT</option><option value="AU">オーストラリア</option><option value="BE">ベルギー</option><option value="BN">ブルネイ</option><option value="BR">BR</option><option value="CA">カナダ</option><option value="CL">チリ</option><option value="CZ">チェコ</option><option value="DE">ドイツ</option><option value="DK">デンマーク</option><option value="ES">スペイン</option><option value="GB">イギリス</option><option value="GR">GR</option><option value="HK">香港</option><option value="HR">クロアチア</option><option value="HU">ハンガリー</option><option value="ID">インドネシア</option><option value="IT">イタリア</option><option value="JP">日本</option><option value="KR">韓国</option><option value="KW">クウェート</option><option value="LB">レバノン</option><option value="LV">LV</option><option value="MX">MX</option><option value="MY">マレーシア</option><option value="NL">オランダ</option><option value="NO">ノルウェー</option><option value="NZ">ニュージーランド</option><option value="PH">フィリピン</option><option value="PL">ポーランド</option><option value="PR">プエルトリコ</option><option value="PT">PT</option><option value="SG">シンガポール</option><option value="SI">スロベニア</option><option value="TH">TH</option><option value="TW">台湾</option><option value="US">アメリカ</option></select>
       <select id="f-format" aria-label="フォーマットで絞り込み"><option value="">フォーマット（全て）</option><option value="standard">スタンダード</option><option value="team-standard-3v3">チーム戦スタンダード（3v3）</option></select>
       <select id="f-season" aria-label="シーズンで絞り込み"><option value="">シーズン（全て）</option><option value="OTHER">その他</option><option value="RDO">Radiant Origins（RDO）</option></select>
       <input type="search" id="f-text" placeholder="大会名・主催・プレイヤー名・大会IDで検索…" aria-label="大会名・主催・プレイヤー名・大会IDで検索">
@@ -58,7 +58,7 @@
   <!-- 件数は絞り込み枠の外・表の直上に置く(枠を畳むスマホでも見えるように)。
        初期値を書き出しておく: JS無効でも件数が読め、読み込み直後のちらつきも避けられる
        (JS有効時は apply() が同じ文字列で上書きするため挙動は変わらない) -->
-  <p class="filter-hits" id="f-hits" role="status">全 872 件</p>
+  <p class="filter-hits" id="f-hits" role="status">全 911 件</p>
 
   <!-- スマホは thead を隠すため見出しクリックが使えない。件数の近く(絞り込み枠の外)に並べ替えselectを置く(#16) -->
   <div class="sort-mobile">
@@ -83,6 +83,413 @@
       <th data-sort="players"><button type="button" class="th-sort">参加</button></th>
     </tr></thead>
     <tbody>
+<tr class="tr-link" data-href="/tournaments/68661/" data-cat="store-championships" data-country="PT" data-format="standard" data-season="OTHER" data-date="2026-11-24" data-search="68661 Store Championship FriendZone Lounge PT PT スタンダード Store Championship Kimor Verix Allkerus Laglace Ikari Merlin（マーリン） Alice（アリス） Mordred（モードレッド） Diao Chan（ダオ・チャン） Ciel（シエル）" data-name="Store Championship" data-country-sort="PT" data-format-sort="スタンダード" data-cat-sort="0" data-players="5">
+        <td class="date">2026-11-24</td>
+        <td>
+          <div class="ev-name"><a href="/tournaments/68661/">Store Championship</a></div>
+          <div class="ev-host">FriendZone Lounge</div>
+        </td>
+        <td class="country">PT</td>
+        <td class="format">スタンダード</td>
+        <td class="cat"><span class="cat-badge cat-store"><span class="cat-short">Store Champs</span><span class="cat-full">Store Championship</span></span></td>
+        <td class="num">5名</td>
+      </tr>
+<tr class="tr-link" data-href="/tournaments/69006/" data-cat="store-championships" data-country="US" data-format="standard" data-season="OTHER" data-date="2026-11-23" data-search="69006 Pandemonium .asphodel/paradise  Store Championship  Pandemonium Books and Games US アメリカ スタンダード Store Championship MetzMagic VSleepy DomiG422 Faoulon Ciel（シエル） Guo Jia（グオ・ジア） Diana（ダイアナ） Tristan（トリスタン）" data-name="Pandemonium .asphodel/paradise  Store Championship " data-country-sort="アメリカ" data-format-sort="スタンダード" data-cat-sort="0" data-players="4">
+        <td class="date">2026-11-23</td>
+        <td>
+          <div class="ev-name"><a href="/tournaments/69006/">Pandemonium .asphodel/paradise  Store Championship </a></div>
+          <div class="ev-host">Pandemonium Books and Games</div>
+        </td>
+        <td class="country">アメリカ</td>
+        <td class="format">スタンダード</td>
+        <td class="cat"><span class="cat-badge cat-store"><span class="cat-short">Store Champs</span><span class="cat-full">Store Championship</span></span></td>
+        <td class="num">4名</td>
+      </tr>
+<tr class="tr-link" data-href="/tournaments/69091/" data-cat="store-championships" data-country="PR" data-format="standard" data-season="OTHER" data-date="2026-11-22" data-search="69091 Titan Fest Store Championship RP Titan Games Corp PR プエルトリコ スタンダード Store Championship Skurai Klaxus William25 Shroud YamCham0 Dull Y0Y005 Necromancy Yadiel GalaxyVexx Jin（ジン） Guo Jia（グオ・ジア） Diana（ダイアナ） Alice（アリス） Zander（ザンダー） Lorraine（ロレイン） Dante（ダンテ） Arisanna（アリサナ） Kongming（コンミン）" data-name="Titan Fest Store Championship RP" data-country-sort="プエルトリコ" data-format-sort="スタンダード" data-cat-sort="0" data-players="10">
+        <td class="date">2026-11-22</td>
+        <td>
+          <div class="ev-name"><a href="/tournaments/69091/">Titan Fest Store Championship RP</a></div>
+          <div class="ev-host">Titan Games Corp</div>
+        </td>
+        <td class="country">プエルトリコ</td>
+        <td class="format">スタンダード</td>
+        <td class="cat"><span class="cat-badge cat-store"><span class="cat-short">Store Champs</span><span class="cat-full">Store Championship</span></span></td>
+        <td class="num">10名</td>
+      </tr>
+<tr class="tr-link" data-href="/tournaments/64720/" data-cat="store-championships" data-country="US" data-format="standard" data-season="OTHER" data-date="2026-11-22" data-search="64720 Stadium PRD Store Championship The Stadium US アメリカ スタンダード Store Championship Stavinill Walkingtall1821 Enju TashaNicole Lorraine（ロレイン） Jin（ジン） Guo Jia（グオ・ジア） Silvie（シルヴィ）" data-name="Stadium PRD Store Championship" data-country-sort="アメリカ" data-format-sort="スタンダード" data-cat-sort="0" data-players="4">
+        <td class="date">2026-11-22</td>
+        <td>
+          <div class="ev-name"><a href="/tournaments/64720/">Stadium PRD Store Championship</a></div>
+          <div class="ev-host">The Stadium</div>
+        </td>
+        <td class="country">アメリカ</td>
+        <td class="format">スタンダード</td>
+        <td class="cat"><span class="cat-badge cat-store"><span class="cat-short">Store Champs</span><span class="cat-full">Store Championship</span></span></td>
+        <td class="num">4名</td>
+      </tr>
+<tr class="tr-link" data-href="/tournaments/69589/" data-cat="store-championships" data-country="US" data-format="standard" data-season="OTHER" data-date="2026-11-22" data-search="69589 Victory Point Store Championship (PRD) Victory Point US アメリカ スタンダード Store Championship AlphonZeus Jesse perfectpurple Jun209 sudnep Treesentinel ctandyh Alice（アリス） Tristan（トリスタン） Tonoris（トノリス） Arisanna（アリサナ） Zander（ザンダー） Diao Chan（ダオ・チャン）" data-name="Victory Point Store Championship (PRD)" data-country-sort="アメリカ" data-format-sort="スタンダード" data-cat-sort="0" data-players="7">
+        <td class="date">2026-11-22</td>
+        <td>
+          <div class="ev-name"><a href="/tournaments/69589/">Victory Point Store Championship (PRD)</a></div>
+          <div class="ev-host">Victory Point</div>
+        </td>
+        <td class="country">アメリカ</td>
+        <td class="format">スタンダード</td>
+        <td class="cat"><span class="cat-badge cat-store"><span class="cat-short">Store Champs</span><span class="cat-full">Store Championship</span></span></td>
+        <td class="num">7名</td>
+      </tr>
+<tr class="tr-link" data-href="/tournaments/69334/" data-cat="store-championships" data-country="BR" data-format="standard" data-season="OTHER" data-date="2026-11-22" data-search="69334 Store Championship - .asphodel/paradise Nergeek BR BR スタンダード Store Championship pfernandes Aload Vinitcg tetel KuramaMugiwara BielBarbuti Treur55 Duds Vanitas（ヴァニタス） Diana（ダイアナ） Guo Jia（グオ・ジア） Diao Chan（ダオ・チャン） Alice（アリス） Tristan（トリスタン） Ciel（シエル）" data-name="Store Championship - .asphodel/paradise" data-country-sort="BR" data-format-sort="スタンダード" data-cat-sort="0" data-players="8">
+        <td class="date">2026-11-22</td>
+        <td>
+          <div class="ev-name"><a href="/tournaments/69334/">Store Championship - .asphodel/paradise</a></div>
+          <div class="ev-host">Nergeek</div>
+        </td>
+        <td class="country">BR</td>
+        <td class="format">スタンダード</td>
+        <td class="cat"><span class="cat-badge cat-store"><span class="cat-short">Store Champs</span><span class="cat-full">Store Championship</span></span></td>
+        <td class="num">8名</td>
+      </tr>
+<tr class="tr-link" data-href="/tournaments/66611/" data-cat="store-championships" data-country="US" data-format="standard" data-season="OTHER" data-date="2026-11-22" data-search="66611 .asphodel/paradise Store Championship (Nov 22nd) Modern Table Top US アメリカ スタンダード Store Championship Elian 4Apricity Efferus Wolfgang AstarohKing 404Bassics Rubicks Kitty JacobCaldwell Nibster Hi1sup Shinchanchan Demetrius Neutrals Tonoris（トノリス） Jin（ジン） Ciel（シエル） Guo Jia（グオ・ジア） Tristan（トリスタン） Vanitas（ヴァニタス） Alice（アリス） Diao Chan（ダオ・チャン） Lorraine（ロレイン）" data-name=".asphodel/paradise Store Championship (Nov 22nd)" data-country-sort="アメリカ" data-format-sort="スタンダード" data-cat-sort="0" data-players="14">
+        <td class="date">2026-11-22</td>
+        <td>
+          <div class="ev-name"><a href="/tournaments/66611/">.asphodel/paradise Store Championship (Nov 22nd)</a></div>
+          <div class="ev-host">Modern Table Top</div>
+        </td>
+        <td class="country">アメリカ</td>
+        <td class="format">スタンダード</td>
+        <td class="cat"><span class="cat-badge cat-store"><span class="cat-short">Store Champs</span><span class="cat-full">Store Championship</span></span></td>
+        <td class="num">14名</td>
+      </tr>
+<tr class="tr-link" data-href="/tournaments/64627/" data-cat="regionals" data-country="CA" data-format="standard" data-season="OTHER" data-date="2026-11-22" data-search="64627 Carta Magica Montreal - Regionals Carta Magica CA カナダ スタンダード Regionals Xenadrael Yoitsu TILTING Steve GameTimeSean Linken RNg Xalorian WildRyc SteveDuford Deos Superior Yashen ComradeCoheed ChemCollapse Twao BlueMatrix Deathscythe666 JeepTheReal OniUnderscore Hugo Baowow nxtsquare dyland Inari JusteBaka LouisJames Ciel（シエル） Diao Chan（ダオ・チャン） Lorraine（ロレイン） Arisanna（アリサナ） Guo Jia（グオ・ジア） Nico（ニコ） Vanitas（ヴァニタス） Alice（アリス） Diana（ダイアナ） Alice（アリス） / Lorraine（ロレイン） Silvie（シルヴィ） Kongming（コンミン） Nico（ニコ） / Dante（ダンテ）" data-name="Carta Magica Montreal - Regionals" data-country-sort="カナダ" data-format-sort="スタンダード" data-cat-sort="1" data-players="27">
+        <td class="date">2026-11-22</td>
+        <td>
+          <div class="ev-name"><a href="/tournaments/64627/">Carta Magica Montreal - Regionals</a></div>
+          <div class="ev-host">Carta Magica</div>
+        </td>
+        <td class="country">カナダ</td>
+        <td class="format">スタンダード</td>
+        <td class="cat"><span class="cat-badge cat-regional"><span class="cat-short">Regionals</span><span class="cat-full">Regionals</span></span></td>
+        <td class="num">27名</td>
+      </tr>
+<tr class="tr-link" data-href="/tournaments/64279/" data-cat="regionals" data-country="" data-format="standard" data-season="OTHER" data-date="2026-11-22" data-search="64279 CakeTCG EU Online Regional CakeTCG Online League   スタンダード Regionals TeamTrueCaban Guruthos Sebastian KBDestro Aqua Hedgehoge Mono Silver Goodboy Ken Jschmitt481 Slaydyboy APotato Zeon Zangoon Matthew V41N Blink Horinti WeRrsome Asuna Xaleonidas Dexter DestinyClownFish DomChua BigHungry PanicFTW Trelderanx DuDu TK95 Goosemasu rosie Mystiox curlpixels RAv Happycat Naxy shokoouo Celednb DistortedAria Ceri Bazulj MattiMattsen KuriB Diao Chan（ダオ・チャン） Lorraine（ロレイン） Zander（ザンダー） Alice（アリス） Guo Jia（グオ・ジア） Tonoris（トノリス） Ciel（シエル） Mordred（モードレッド） Lorraine（ロレイン） / Merlin（マーリン） Silvie（シルヴィ） / Allen（アレン） Arisanna（アリサナ） Jin（ジン） Diana（ダイアナ） Nico（ニコ）" data-name="CakeTCG EU Online Regional" data-country-sort="" data-format-sort="スタンダード" data-cat-sort="1" data-players="44">
+        <td class="date">2026-11-22</td>
+        <td>
+          <div class="ev-name"><a href="/tournaments/64279/">CakeTCG EU Online Regional</a></div>
+          <div class="ev-host">CakeTCG Online League</div>
+        </td>
+        <td class="country">—</td>
+        <td class="format">スタンダード</td>
+        <td class="cat"><span class="cat-badge cat-regional"><span class="cat-short">Regionals</span><span class="cat-full">Regionals</span></span></td>
+        <td class="num">44名</td>
+      </tr>
+<tr class="tr-link" data-href="/tournaments/64311/" data-cat="store-championships" data-country="MY" data-format="standard" data-season="OTHER" data-date="2026-11-22" data-search="64311 Storm Gate Games PRD Store Championship Storm Gate Games MY マレーシア スタンダード Store Championship TENRYU Jinzkakz BeaverKnight Hamyuzai NTHan Moo Rhetoryx hong9119 Lam Lip VINCENT12 Jeraz Onepunch SirGeorgedon Arisanna（アリサナ） Ciel（シエル） Zander（ザンダー） Lorraine（ロレイン） Diao Chan（ダオ・チャン） Jin（ジン） Lorraine（ロレイン） / Merlin（マーリン）" data-name="Storm Gate Games PRD Store Championship" data-country-sort="マレーシア" data-format-sort="スタンダード" data-cat-sort="0" data-players="14">
+        <td class="date">2026-11-22</td>
+        <td>
+          <div class="ev-name"><a href="/tournaments/64311/">Storm Gate Games PRD Store Championship</a></div>
+          <div class="ev-host">Storm Gate Games</div>
+        </td>
+        <td class="country">マレーシア</td>
+        <td class="format">スタンダード</td>
+        <td class="cat"><span class="cat-badge cat-store"><span class="cat-short">Store Champs</span><span class="cat-full">Store Championship</span></span></td>
+        <td class="num">14名</td>
+      </tr>
+<tr class="tr-link" data-href="/tournaments/68799/" data-cat="store-championships" data-country="TH" data-format="standard" data-season="OTHER" data-date="2026-11-22" data-search="68799 LMCafe PRD Store Championship  LMCafeNeverending TH TH スタンダード Store Championship Azulia NicoPie I2INGKEN ZeRoMagus dachkone Winss ING Genesis999 PremTH Jetnipatl Exess Wertee Lordpedzod Qermaster Silvie（シルヴィ） Arisanna（アリサナ） Diana（ダイアナ） Tonoris（トノリス） Guo Jia（グオ・ジア） Nico（ニコ） Lorraine（ロレイン） Tristan（トリスタン） Alice（アリス） Mordred（モードレッド）" data-name="LMCafe PRD Store Championship " data-country-sort="TH" data-format-sort="スタンダード" data-cat-sort="0" data-players="14">
+        <td class="date">2026-11-22</td>
+        <td>
+          <div class="ev-name"><a href="/tournaments/68799/">LMCafe PRD Store Championship </a></div>
+          <div class="ev-host">LMCafeNeverending</div>
+        </td>
+        <td class="country">TH</td>
+        <td class="format">スタンダード</td>
+        <td class="cat"><span class="cat-badge cat-store"><span class="cat-short">Store Champs</span><span class="cat-full">Store Championship</span></span></td>
+        <td class="num">14名</td>
+      </tr>
+<tr class="tr-link" data-href="/tournaments/64819/" data-cat="store-championships" data-country="BN" data-format="standard" data-season="OTHER" data-date="2026-11-22" data-search="64819 Hobby Lookout PRD Store Championship Hobby Lookout BN ブルネイ スタンダード Store Championship KnightVnox BrannW Fayyadh Awi LeoYong Kel Ahtong125 HarithAmbran AhSeng Mrbruh Sting88 Sleepyy Lorraine（ロレイン） Guo Jia（グオ・ジア） Diao Chan（ダオ・チャン） Zander（ザンダー） Tristan（トリスタン） Alice（アリス） Lorraine（ロレイン） / Merlin（マーリン） Jin（ジン） Merlin（マーリン）" data-name="Hobby Lookout PRD Store Championship" data-country-sort="ブルネイ" data-format-sort="スタンダード" data-cat-sort="0" data-players="12">
+        <td class="date">2026-11-22</td>
+        <td>
+          <div class="ev-name"><a href="/tournaments/64819/">Hobby Lookout PRD Store Championship</a></div>
+          <div class="ev-host">Hobby Lookout</div>
+        </td>
+        <td class="country">ブルネイ</td>
+        <td class="format">スタンダード</td>
+        <td class="cat"><span class="cat-badge cat-store"><span class="cat-short">Store Champs</span><span class="cat-full">Store Championship</span></span></td>
+        <td class="num">12名</td>
+      </tr>
+<tr class="tr-link" data-href="/tournaments/68718/" data-cat="store-championships" data-country="TW" data-format="standard" data-season="OTHER" data-date="2026-11-22" data-search="68718 放課後店冠賽 放課桌遊社AfterSchoolBoardGameClub TW 台湾 スタンダード Store Championship KevinTung Summoner beanmin Freedom0212 Foease Linus666 Yueh StorM7414 JimmyHuang Jpo Aruba templotimmy Daddycuzz Guo Jia（グオ・ジア） Alice（アリス） Arisanna（アリサナ） Lorraine（ロレイン） Diao Chan（ダオ・チャン） Nico（ニコ） / Guo Jia（グオ・ジア） Ciel（シエル） Tristan（トリスタン）" data-name="放課後店冠賽" data-country-sort="台湾" data-format-sort="スタンダード" data-cat-sort="0" data-players="13">
+        <td class="date">2026-11-22</td>
+        <td>
+          <div class="ev-name"><a href="/tournaments/68718/">放課後店冠賽</a></div>
+          <div class="ev-host">放課桌遊社AfterSchoolBoardGameClub</div>
+        </td>
+        <td class="country">台湾</td>
+        <td class="format">スタンダード</td>
+        <td class="cat"><span class="cat-badge cat-store"><span class="cat-short">Store Champs</span><span class="cat-full">Store Championship</span></span></td>
+        <td class="num">13名</td>
+      </tr>
+<tr class="tr-link" data-href="/tournaments/69485/" data-cat="store-championships" data-country="SG" data-format="standard" data-season="OTHER" data-date="2026-11-22" data-search="69485 Universe Cards &amp; Games PRD Store Championships 22/11 UNIVERSE CARDS &amp; GAMES SG シンガポール スタンダード Store Championship UBVOLA Drakoitzu therarely CWSeulrene Dexter Crazar MiraiD Bigcow1993 DavidGA Schnappie Alex3705 Amadeus AlltraViolet ShinKD Mareep Mokuba Guo Jia（グオ・ジア） Alice（アリス） Diana（ダイアナ） Kongming（コンミン） Jin（ジン） Ciel（シエル） Silvie（シルヴィ） Tristan（トリスタン） Lorraine（ロレイン） Rai（ライ）" data-name="Universe Cards &amp; Games PRD Store Championships 22/11" data-country-sort="シンガポール" data-format-sort="スタンダード" data-cat-sort="0" data-players="16">
+        <td class="date">2026-11-22</td>
+        <td>
+          <div class="ev-name"><a href="/tournaments/69485/">Universe Cards &amp; Games PRD Store Championships 22/11</a></div>
+          <div class="ev-host">UNIVERSE CARDS &amp; GAMES</div>
+        </td>
+        <td class="country">シンガポール</td>
+        <td class="format">スタンダード</td>
+        <td class="cat"><span class="cat-badge cat-store"><span class="cat-short">Store Champs</span><span class="cat-full">Store Championship</span></span></td>
+        <td class="num">16名</td>
+      </tr>
+<tr class="tr-link" data-href="/tournaments/66509/" data-cat="store-championships" data-country="JP" data-format="standard" data-season="OTHER" data-date="2026-11-22" data-search="66509 11/22 オタルシス ストアチャンピオン サブカルスペース オタルシス SSOtarusis JP 日本 スタンダード Store Championship kugimiyakud kishi kikey apa yossy Intetsu Fayrue tudurase yuro Rau ikiyasu Guo Jia（グオ・ジア） Jin（ジン） Alice（アリス） Vanitas（ヴァニタス） Nico（ニコ） Lorraine（ロレイン） Merlin（マーリン） Diana（ダイアナ） Diao Chan（ダオ・チャン）" data-name="11/22 オタルシス ストアチャンピオン" data-country-sort="日本" data-format-sort="スタンダード" data-cat-sort="0" data-players="11">
+        <td class="date">2026-11-22</td>
+        <td>
+          <div class="ev-name"><a href="/tournaments/66509/">11/22 オタルシス ストアチャンピオン</a></div>
+          <div class="ev-host">サブカルスペース オタルシス SSOtarusis</div>
+        </td>
+        <td class="country">日本</td>
+        <td class="format">スタンダード</td>
+        <td class="cat"><span class="cat-badge cat-store"><span class="cat-short">Store Champs</span><span class="cat-full">Store Championship</span></span></td>
+        <td class="num">11名</td>
+      </tr>
+<tr class="tr-link" data-href="/tournaments/64157/" data-cat="regionals" data-country="AU" data-format="standard" data-season="OTHER" data-date="2026-11-22" data-search="64157 Grand Archive Regionals - Good Games Town Hall Good Games Town Hall AU オーストラリア スタンダード Regionals AzNat Kushieda Nathan Dal157 Shielder Roxsas NynjaTurtle Roy Zurdem Mumsky Kixmachina Lugas Corona333 GeiAsianBoi Darkghost500 Miroko NovaLoch TimB Professor CSTG Hades Starking FFFGFRE Bhop Spite ToastyFry Jamez Sw1ssr0ll Jelopy FAirJordans MinusNakiri Pleinair Tovex Lorraine（ロレイン） Guo Jia（グオ・ジア） Arisanna（アリサナ） Ciel（シエル） Diao Chan（ダオ・チャン） Lorraine（ロレイン） / Merlin（マーリン） Jin（ジン） Zander（ザンダー） Guo Jia（グオ・ジア） / Merlin（マーリン） Alice（アリス） Diana（ダイアナ）" data-name="Grand Archive Regionals - Good Games Town Hall" data-country-sort="オーストラリア" data-format-sort="スタンダード" data-cat-sort="1" data-players="33">
+        <td class="date">2026-11-22</td>
+        <td>
+          <div class="ev-name"><a href="/tournaments/64157/">Grand Archive Regionals - Good Games Town Hall</a></div>
+          <div class="ev-host">Good Games Town Hall</div>
+        </td>
+        <td class="country">オーストラリア</td>
+        <td class="format">スタンダード</td>
+        <td class="cat"><span class="cat-badge cat-regional"><span class="cat-short">Regionals</span><span class="cat-full">Regionals</span></span></td>
+        <td class="num">33名</td>
+      </tr>
+<tr class="tr-link" data-href="/tournaments/69218/" data-cat="store-championships" data-country="US" data-format="standard" data-season="OTHER" data-date="2026-11-21" data-search="69218 asphodel paradise Store Championship Liam&#39;s Cards and Games US アメリカ スタンダード Store Championship PuppetSoul GoldenFighter Chuunibyou liamscardsngames Kitchan Benchy MineTurtle2025 Skullmaster Budybear NateP123 Tonoris（トノリス） Diao Chan（ダオ・チャン） Guo Jia（グオ・ジア） Silvie（シルヴィ） Tristan（トリスタン） Guo Jia（グオ・ジア） / Mordred（モードレッド） Diana（ダイアナ） Ciel（シエル） Alice（アリス）" data-name="asphodel paradise Store Championship" data-country-sort="アメリカ" data-format-sort="スタンダード" data-cat-sort="0" data-players="10">
+        <td class="date">2026-11-21</td>
+        <td>
+          <div class="ev-name"><a href="/tournaments/69218/">asphodel paradise Store Championship</a></div>
+          <div class="ev-host">Liam&#39;s Cards and Games</div>
+        </td>
+        <td class="country">アメリカ</td>
+        <td class="format">スタンダード</td>
+        <td class="cat"><span class="cat-badge cat-store"><span class="cat-short">Store Champs</span><span class="cat-full">Store Championship</span></span></td>
+        <td class="num">10名</td>
+      </tr>
+<tr class="tr-link" data-href="/tournaments/66705/" data-cat="regionals" data-country="US" data-format="standard" data-season="OTHER" data-date="2026-11-21" data-search="66705 Curio PRD Regional [Sold out] Curio Mountlake US アメリカ スタンダード Regionals Anthony0313 Aya Eries WildShiba Feeply Gar Melon420 Parquer Phillip ArchivistJ Vipirius Hanbe Chotaro shizubro Hinagikufan Zorr Fruitcake Macaron 4CE Aero ronjohnalpha XeroTB BentoSushiiiiiii TrungyWungy FitzChivalry Lychee HankFourteen Taikun Goosemasu rosie breadbun CharlesLeGreat TG01 berri knightochan Canttrip Mah DerkDD envelopes Cyferous choidan1 smi Renaylria KingSlime Snooze Alice（アリス） Vanitas（ヴァニタス） Arisanna（アリサナ） Guo Jia（グオ・ジア） Diana（ダイアナ） Silvie（シルヴィ） Nico（ニコ） Lorraine（ロレイン） Diao Chan（ダオ・チャン） Zander（ザンダー） Ciel（シエル） Rai（ライ） Mordred（モードレッド） Tristan（トリスタン） Jin（ジン） Lorraine（ロレイン） / Merlin（マーリン） Lorraine（ロレイン） / Tonoris（トノリス）" data-name="Curio PRD Regional [Sold out]" data-country-sort="アメリカ" data-format-sort="スタンダード" data-cat-sort="1" data-players="45">
+        <td class="date">2026-11-21</td>
+        <td>
+          <div class="ev-name"><a href="/tournaments/66705/">Curio PRD Regional [Sold out]</a></div>
+          <div class="ev-host">Curio Mountlake</div>
+        </td>
+        <td class="country">アメリカ</td>
+        <td class="format">スタンダード</td>
+        <td class="cat"><span class="cat-badge cat-regional"><span class="cat-short">Regionals</span><span class="cat-full">Regionals</span></span></td>
+        <td class="num">45名</td>
+      </tr>
+<tr class="tr-link" data-href="/tournaments/66050/" data-cat="store-championships" data-country="US" data-format="standard" data-season="OTHER" data-date="2026-11-21" data-search="66050 Store Championship  Little Spectacles Cards &amp; Collectibles US アメリカ スタンダード Store Championship BigNickleEye Drxomb874 A702zero Ayo Zalp Diana（ダイアナ） Diao Chan（ダオ・チャン） Lorraine（ロレイン） Ciel（シエル）" data-name="Store Championship " data-country-sort="アメリカ" data-format-sort="スタンダード" data-cat-sort="0" data-players="5">
+        <td class="date">2026-11-21</td>
+        <td>
+          <div class="ev-name"><a href="/tournaments/66050/">Store Championship </a></div>
+          <div class="ev-host">Little Spectacles Cards &amp; Collectibles</div>
+        </td>
+        <td class="country">アメリカ</td>
+        <td class="format">スタンダード</td>
+        <td class="cat"><span class="cat-badge cat-store"><span class="cat-short">Store Champs</span><span class="cat-full">Store Championship</span></span></td>
+        <td class="num">5名</td>
+      </tr>
+<tr class="tr-link" data-href="/tournaments/64276/" data-cat="regionals" data-country="" data-format="standard" data-season="OTHER" data-date="2026-11-21" data-search="64276 11/21/2026 [TCG] League PRD NA Online Grand Archive Regional #2 True Champion Gaming Online League   スタンダード Regionals Shou sungorio baniRien Snugglinrum Glass Guruthos HurlTheGoblin Jimmyle TheOnlyDang Sebastian StardustSariel KBDestro ClassyBadger Bloo AlphonZeus Pasta Edward3 Tony Hiyoma Rexyang28 MFDoomblade Semperignotus biszkoptg yukai MegaRizwan20 FacelessMenace Jschmitt481 Slaydyboy Tsuki0170 Gammaguts Tisnas Didai Matthew V41N Blink Chihuahua Horinti KodamaHajime fishball13 Quest JKern Jacob Jumpshootmac Schwahn DestinyClownFish BigHungry Muchasz VongodVagabond LittleJacnub Sanctum Optimus0 MaruX Dom123 iamnotroso Cashkidz ezinne PackMatt NeptuneI TindaHoe DuDu FelixGame Crisp Epedicus klvr DeRealDeal curlpixels RAv MalikS Happycat BroDIO Naxy budandan Celednb Coya Frederik Magg Pink Avocado2251 MoonRaccoon Hackett Ceri Volki YoumuKonpaku HUGOAT Sieghart Yukari Benj KuriB Akashi Guo Jia（グオ・ジア） Silvie（シルヴィ） Zander（ザンダー） Dante（ダンテ） Lorraine（ロレイン） / Merlin（マーリン） Lorraine（ロレイン） Ciel（シエル） Alice（アリス） Diao Chan（ダオ・チャン） Jin（ジン） Arisanna（アリサナ） Tristan（トリスタン） Diana（ダイアナ） Mordred（モードレッド） Nico（ニコ） Tonoris（トノリス） Rai（ライ） Nico（ニコ） / Dante（ダンテ） Vanitas（ヴァニタス）" data-name="11/21/2026 [TCG] League PRD NA Online Grand Archive Regional #2" data-country-sort="" data-format-sort="スタンダード" data-cat-sort="1" data-players="89">
+        <td class="date">2026-11-21</td>
+        <td>
+          <div class="ev-name"><a href="/tournaments/64276/">11/21/2026 [TCG] League PRD NA Online Grand Archive Regional #2</a></div>
+          <div class="ev-host">True Champion Gaming Online League</div>
+        </td>
+        <td class="country">—</td>
+        <td class="format">スタンダード</td>
+        <td class="cat"><span class="cat-badge cat-regional"><span class="cat-short">Regionals</span><span class="cat-full">Regionals</span></span></td>
+        <td class="num">89名</td>
+      </tr>
+<tr class="tr-link" data-href="/tournaments/66992/" data-cat="store-championships" data-country="DK" data-format="standard" data-season="OTHER" data-date="2026-11-21" data-search="66992 GA Wobbly Store Championship The Wobbly Nerdles DK デンマーク スタンダード Store Championship Nilani SumikuArt Tempest6717 Tokuu PollyPoirate Vanitas（ヴァニタス） Lorraine（ロレイン） Alice（アリス） Ciel（シエル） Silvie（シルヴィ）" data-name="GA Wobbly Store Championship" data-country-sort="デンマーク" data-format-sort="スタンダード" data-cat-sort="0" data-players="5">
+        <td class="date">2026-11-21</td>
+        <td>
+          <div class="ev-name"><a href="/tournaments/66992/">GA Wobbly Store Championship</a></div>
+          <div class="ev-host">The Wobbly Nerdles</div>
+        </td>
+        <td class="country">デンマーク</td>
+        <td class="format">スタンダード</td>
+        <td class="cat"><span class="cat-badge cat-store"><span class="cat-short">Store Champs</span><span class="cat-full">Store Championship</span></span></td>
+        <td class="num">5名</td>
+      </tr>
+<tr class="tr-link" data-href="/tournaments/69335/" data-cat="store-championships" data-country="IT" data-format="standard" data-season="OTHER" data-date="2026-11-21" data-search="69335 Battleground store championship  Battleground IT イタリア スタンダード Store Championship Mali Alydan Miriam Monterob Belias Shirei Zefra DanDer Nagiecu Koritsu ElBanano Diana（ダイアナ） Tonoris（トノリス） Arisanna（アリサナ） Diao Chan（ダオ・チャン） Lorraine（ロレイン） Guo Jia（グオ・ジア） Ciel（シエル） Silvie（シルヴィ）" data-name="Battleground store championship " data-country-sort="イタリア" data-format-sort="スタンダード" data-cat-sort="0" data-players="11">
+        <td class="date">2026-11-21</td>
+        <td>
+          <div class="ev-name"><a href="/tournaments/69335/">Battleground store championship </a></div>
+          <div class="ev-host">Battleground</div>
+        </td>
+        <td class="country">イタリア</td>
+        <td class="format">スタンダード</td>
+        <td class="cat"><span class="cat-badge cat-store"><span class="cat-short">Store Champs</span><span class="cat-full">Store Championship</span></span></td>
+        <td class="num">11名</td>
+      </tr>
+<tr class="tr-link" data-href="/tournaments/69345/" data-cat="store-championships" data-country="NL" data-format="standard" data-season="OTHER" data-date="2026-11-21" data-search="69345 Store championship Side7 Side7 NL オランダ スタンダード Store Championship HenkieTheGoat Gazinger Rinka Kwekling Sang Stefan6444 DjieDjoen Extika Silvie（シルヴィ） Guo Jia（グオ・ジア） Lorraine（ロレイン） Ciel（シエル） Rai（ライ） Arisanna（アリサナ） Alice（アリス）" data-name="Store championship Side7" data-country-sort="オランダ" data-format-sort="スタンダード" data-cat-sort="0" data-players="8">
+        <td class="date">2026-11-21</td>
+        <td>
+          <div class="ev-name"><a href="/tournaments/69345/">Store championship Side7</a></div>
+          <div class="ev-host">Side7</div>
+        </td>
+        <td class="country">オランダ</td>
+        <td class="format">スタンダード</td>
+        <td class="cat"><span class="cat-badge cat-store"><span class="cat-short">Store Champs</span><span class="cat-full">Store Championship</span></span></td>
+        <td class="num">8名</td>
+      </tr>
+<tr class="tr-link" data-href="/tournaments/68197/" data-cat="store-championships" data-country="GR" data-format="standard" data-season="OTHER" data-date="2026-11-21" data-search="68197 Grand Archive Store Championship No Label X GR GR スタンダード Store Championship Skywire Feyreen Qbone JohnAngelo TatPap Expaler Kaketas Guo Jia（グオ・ジア） Diao Chan（ダオ・チャン） Ciel（シエル） Zander（ザンダー） Jin（ジン） Dante（ダンテ）" data-name="Grand Archive Store Championship" data-country-sort="GR" data-format-sort="スタンダード" data-cat-sort="0" data-players="7">
+        <td class="date">2026-11-21</td>
+        <td>
+          <div class="ev-name"><a href="/tournaments/68197/">Grand Archive Store Championship</a></div>
+          <div class="ev-host">No Label X</div>
+        </td>
+        <td class="country">GR</td>
+        <td class="format">スタンダード</td>
+        <td class="cat"><span class="cat-badge cat-store"><span class="cat-short">Store Champs</span><span class="cat-full">Store Championship</span></span></td>
+        <td class="num">7名</td>
+      </tr>
+<tr class="tr-link" data-href="/tournaments/64679/" data-cat="store-championships" data-country="DE" data-format="standard" data-season="OTHER" data-date="2026-11-21" data-search="64679 Ultra Comix Store Championship Ultra Comix DE ドイツ スタンダード Store Championship Asuna Kivu shokoouo HeavyVoid Lyza Darkknight9617 TripleDot MattiMattsen UnmagicTurtle Arisanna（アリサナ） Lorraine（ロレイン） Diao Chan（ダオ・チャン） Diana（ダイアナ） Merlin（マーリン） Ciel（シエル） Jin（ジン）" data-name="Ultra Comix Store Championship" data-country-sort="ドイツ" data-format-sort="スタンダード" data-cat-sort="0" data-players="9">
+        <td class="date">2026-11-21</td>
+        <td>
+          <div class="ev-name"><a href="/tournaments/64679/">Ultra Comix Store Championship</a></div>
+          <div class="ev-host">Ultra Comix</div>
+        </td>
+        <td class="country">ドイツ</td>
+        <td class="format">スタンダード</td>
+        <td class="cat"><span class="cat-badge cat-store"><span class="cat-short">Store Champs</span><span class="cat-full">Store Championship</span></span></td>
+        <td class="num">9名</td>
+      </tr>
+<tr class="tr-link" data-href="/tournaments/68974/" data-cat="store-championships" data-country="AE" data-format="standard" data-season="OTHER" data-date="2026-11-21" data-search="68974 TC PRD Store Championships Toy Corner AE UAE スタンダード Store Championship Slifermobile Tverde ChipironRojo19 Chihuahua MystoganZero Bluclair HoshikoKim Jad INCuBuS RAv Mort MAlshamsi Escur tREEwastaken Arisanna（アリサナ） Alice（アリス） Silvie（シルヴィ） Tonoris（トノリス） Jin（ジン） Guo Jia（グオ・ジア） Ciel（シエル）" data-name="TC PRD Store Championships" data-country-sort="UAE" data-format-sort="スタンダード" data-cat-sort="0" data-players="14">
+        <td class="date">2026-11-21</td>
+        <td>
+          <div class="ev-name"><a href="/tournaments/68974/">TC PRD Store Championships</a></div>
+          <div class="ev-host">Toy Corner</div>
+        </td>
+        <td class="country">UAE</td>
+        <td class="format">スタンダード</td>
+        <td class="cat"><span class="cat-badge cat-store"><span class="cat-short">Store Champs</span><span class="cat-full">Store Championship</span></span></td>
+        <td class="num">14名</td>
+      </tr>
+<tr class="tr-link" data-href="/tournaments/69472/" data-cat="store-championships" data-country="SG" data-format="standard" data-season="OTHER" data-date="2026-11-21" data-search="69472 Apex Store Champs Apex Players Guild SG シンガポール スタンダード Store Championship DexTheOne LocalBengRecruit NoobTinnn Pangy Diana（ダイアナ） Guo Jia（グオ・ジア） Zander（ザンダー）" data-name="Apex Store Champs" data-country-sort="シンガポール" data-format-sort="スタンダード" data-cat-sort="0" data-players="4">
+        <td class="date">2026-11-21</td>
+        <td>
+          <div class="ev-name"><a href="/tournaments/69472/">Apex Store Champs</a></div>
+          <div class="ev-host">Apex Players Guild</div>
+        </td>
+        <td class="country">シンガポール</td>
+        <td class="format">スタンダード</td>
+        <td class="cat"><span class="cat-badge cat-store"><span class="cat-short">Store Champs</span><span class="cat-full">Store Championship</span></span></td>
+        <td class="num">4名</td>
+      </tr>
+<tr class="tr-link" data-href="/tournaments/69022/" data-cat="store-championships" data-country="TW" data-format="standard" data-season="OTHER" data-date="2026-11-21" data-search="69022 南瓜鎮店冠賽 南瓜鎮Pumpkin Town TW 台湾 スタンダード Store Championship KevinTung Summoner 0513 Tsuki0170 Foease z255162 THUndAR Yueh ck255055 Snowflake QianyeLu TWLien Tim123456789 rising88 MiMiQ AndyOwO APEXROBOT Guo Jia（グオ・ジア） Alice（アリス） Lorraine（ロレイン） Zander（ザンダー） Arisanna（アリサナ） / Mordred（モードレッド） Jin（ジン） Diao Chan（ダオ・チャン） Lorraine（ロレイン） / Merlin（マーリン） Arisanna（アリサナ） Diana（ダイアナ）" data-name="南瓜鎮店冠賽" data-country-sort="台湾" data-format-sort="スタンダード" data-cat-sort="0" data-players="17">
+        <td class="date">2026-11-21</td>
+        <td>
+          <div class="ev-name"><a href="/tournaments/69022/">南瓜鎮店冠賽</a></div>
+          <div class="ev-host">南瓜鎮Pumpkin Town</div>
+        </td>
+        <td class="country">台湾</td>
+        <td class="format">スタンダード</td>
+        <td class="cat"><span class="cat-badge cat-store"><span class="cat-short">Store Champs</span><span class="cat-full">Store Championship</span></span></td>
+        <td class="num">17名</td>
+      </tr>
+<tr class="tr-link" data-href="/tournaments/68696/" data-cat="store-championships" data-country="HK" data-format="standard" data-season="OTHER" data-date="2026-11-21" data-search="68696 21st November Mox Saga Store Champ Mox Saga HK 香港 スタンダード Store Championship marupiyo Raypig Pizza Foo KodamaHajime fishball13 Bubblegum1 JM43 VitaL MWan 773 WeissKiba 3dw1n iamnotroso YOUCAN8J TheRock NOSAJ KTwildboar OotaYuuri Arisanna（アリサナ） Lorraine（ロレイン） Diao Chan（ダオ・チャン） Lorraine（ロレイン） / Merlin（マーリン） Nico（ニコ） Ciel（シエル） Guo Jia（グオ・ジア） Alice（アリス） Diana（ダイアナ） Tonoris（トノリス） Silvie（シルヴィ） Merlin（マーリン）" data-name="21st November Mox Saga Store Champ" data-country-sort="香港" data-format-sort="スタンダード" data-cat-sort="0" data-players="19">
+        <td class="date">2026-11-21</td>
+        <td>
+          <div class="ev-name"><a href="/tournaments/68696/">21st November Mox Saga Store Champ</a></div>
+          <div class="ev-host">Mox Saga</div>
+        </td>
+        <td class="country">香港</td>
+        <td class="format">スタンダード</td>
+        <td class="cat"><span class="cat-badge cat-store"><span class="cat-short">Store Champs</span><span class="cat-full">Store Championship</span></span></td>
+        <td class="num">19名</td>
+      </tr>
+<tr class="tr-link" data-href="/tournaments/65982/" data-cat="regionals" data-country="SG" data-format="standard" data-season="OTHER" data-date="2026-11-21" data-search="65982 Apex Player&#39;s Guild PRD Regionals Celestial Showdown Apex Players Guild SG シンガポール スタンダード Regionals MingYee Quarax Jidan Aqua DexTheOne CJ2024 Mono JTKraytor Xzfinity LunaMagnarm ruixiang Conman Xjun Abbey Goodboy Faust Joven IcyZ Tyson regularguy99 Angkuku6322 UBVOLA JustineQuck myamya Ayuayu Moko Telracs Drakoitzu Benooi Ameke RubyZura93 Cha evanlau5749 Noct Zefier Denzi Reyeo Esperino CWSeulrene Legilus Zsui steve124tan chazzex NoobTinnn Replagas Breakerz Dexter MenBao Yusuke Woon flarians ArthurTee AlsonSoh Nickie KuroNeko Terpe William068 Chun ZIEIA144 risrin hachibeans Blankets NevaeHeaven Keefeee Leo0357 Uzeep Y4IY ComTeddy Kukujiao Xhorty65 Crazar BrandonYeoh Centratus joyyuan GreyBex Zadkiel LokeWaiJian Kenderkind37 xiaowing OrangePorridge Kwaytiao Dantalion ChangDaArchivist Overture StiLL Jareth Staraxia Weihaoo Cashkidz 0416ronin pipirupi HoneyOrange Kanoics Jaymk2 Gomii Towappi LimP MiraiD JjimmyZ Whitedash Guan5539 Garytay klvr Liekkii Bigcow1993 DeRealDeal meteostriker22 poonage HtH Amarillo MagikarpEX Qwer Yam1Kag3 Dazla Chuwubs Miaotato Bladehart BaPooPooBaPooPoo TwistedKaito Shia Lugunic Kurisu21 Chitosev Yue25 Froskie Tenryo DarkuSouls DuskInstinct JoeyWheeler Coldmeh VARIONA nhmksstk NsanShachou Dr9am0r Grimro DavidGA WinterVul CardSlayer Slapyousilly Fafner Rookie115 lordndrew justyc Yeet1016 ShinKD Jiunlin Reina IrregularMC SoSollys JogoSG MustardChips23 halosz0802 Moocus Jonjon Yuiell theLiVi Tc0630 Endroll Mkwee Blobbie Bluesy Pinkcloudsss BigPillow BigBun Mareep Lorraine（ロレイン） Guo Jia（グオ・ジア） Jin（ジン） Alice（アリス） Diana（ダイアナ） Polkhawk（ポークホーク） Ciel（シエル） Rai（ライ） Diao Chan（ダオ・チャン） Tristan（トリスタン） Tonoris（トノリス） Arisanna（アリサナ） Kongming（コンミン） Zander（ザンダー） Ciel（シエル） / Guo Jia（グオ・ジア） Silvie（シルヴィ） Vanitas（ヴァニタス） Arisanna（アリサナ） / Mordred（モードレッド） Dante（ダンテ） Lorraine（ロレイン） / Merlin（マーリン） Lorraine（ロレイン） / Tonoris（トノリス） Nico（ニコ） Merlin（マーリン）" data-name="Apex Player&#39;s Guild PRD Regionals Celestial Showdown" data-country-sort="シンガポール" data-format-sort="スタンダード" data-cat-sort="1" data-players="165">
+        <td class="date">2026-11-21</td>
+        <td>
+          <div class="ev-name"><a href="/tournaments/65982/">Apex Player&#39;s Guild PRD Regionals Celestial Showdown</a></div>
+          <div class="ev-host">Apex Players Guild</div>
+        </td>
+        <td class="country">シンガポール</td>
+        <td class="format">スタンダード</td>
+        <td class="cat"><span class="cat-badge cat-regional"><span class="cat-short">Regionals</span><span class="cat-full">Regionals</span></span></td>
+        <td class="num">165名</td>
+      </tr>
+<tr class="tr-link" data-href="/tournaments/67955/" data-cat="regionals" data-country="JP" data-format="standard" data-season="OTHER" data-date="2026-11-21" data-search="67955 【193AKIHABARA】.asphodel/paradise Regionals 193 AKIHABARA JP 日本 スタンダード Regionals Leo1223 Alex1783 JCee kiri hachico Buntaros key13 KingArmo morita Pola barbarian Makota alcossfeal Schwarzer Kafit5566 nene daimaru Rain8715 ZAX Pun214 Bayabayashi Ruruca naruge Savion Korinto Yuumu MizYoukan etoneko chabin Goblin1496 Old1496 MEi CommanderO9 mmk Irrelanawyia Mocchiy Zelf FLINT21 SchwarzeLayla LOVERIVER nya Tansan saya8 GMGM269 nomunomu GOTTI LunaRab Usapyon kaja MRKN Rau shotgunOmusubi StarkMK2 yasurin shiso Ataka Keyper Turtook Ciel（シエル） Diao Chan（ダオ・チャン） Lorraine（ロレイン） Alice（アリス） Tonoris（トノリス） Guo Jia（グオ・ジア） Dante（ダンテ） Tristan（トリスタン） Rai（ライ） Silvie（シルヴィ） Diana（ダイアナ） Merlin（マーリン） Mordred（モードレッド） Arisanna（アリサナ）" data-name="【193AKIHABARA】.asphodel/paradise Regionals" data-country-sort="日本" data-format-sort="スタンダード" data-cat-sort="1" data-players="58">
+        <td class="date">2026-11-21</td>
+        <td>
+          <div class="ev-name"><a href="/tournaments/67955/">【193AKIHABARA】.asphodel/paradise Regionals</a></div>
+          <div class="ev-host">193 AKIHABARA</div>
+        </td>
+        <td class="country">日本</td>
+        <td class="format">スタンダード</td>
+        <td class="cat"><span class="cat-badge cat-regional"><span class="cat-short">Regionals</span><span class="cat-full">Regionals</span></span></td>
+        <td class="num">58名</td>
+      </tr>
+<tr class="tr-link" data-href="/tournaments/64310/" data-cat="store-championships" data-country="AU" data-format="standard" data-season="OTHER" data-date="2026-11-21" data-search="64310 Good Games Narellan Store Championship The Game Center Narellan AU オーストラリア スタンダード Store Championship AzNat Nathan Dal157 Roy Professor LiamGD Bhop FAirJordans Dekomboy Tovex Lorraine（ロレイン） Guo Jia（グオ・ジア） Tristan（トリスタン） Nico（ニコ） Alice（アリス） Ciel（シエル） Tonoris（トノリス） Arisanna（アリサナ）" data-name="Good Games Narellan Store Championship" data-country-sort="オーストラリア" data-format-sort="スタンダード" data-cat-sort="0" data-players="10">
+        <td class="date">2026-11-21</td>
+        <td>
+          <div class="ev-name"><a href="/tournaments/64310/">Good Games Narellan Store Championship</a></div>
+          <div class="ev-host">The Game Center Narellan</div>
+        </td>
+        <td class="country">オーストラリア</td>
+        <td class="format">スタンダード</td>
+        <td class="cat"><span class="cat-badge cat-store"><span class="cat-short">Store Champs</span><span class="cat-full">Store Championship</span></span></td>
+        <td class="num">10名</td>
+      </tr>
+<tr class="tr-link" data-href="/tournaments/69272/" data-cat="store-championships" data-country="CA" data-format="standard" data-season="OTHER" data-date="2026-11-20" data-search="69272 Grand Archive PRD Store Championship @ RetroPlay Games RetroPlay Games CA カナダ スタンダード Store Championship RetroPlayGames Entpduelist Dsrta Amanda Guo Jia（グオ・ジア） Tristan（トリスタン） Ciel（シエル） Silvie（シルヴィ）" data-name="Grand Archive PRD Store Championship @ RetroPlay Games" data-country-sort="カナダ" data-format-sort="スタンダード" data-cat-sort="0" data-players="4">
+        <td class="date">2026-11-20</td>
+        <td>
+          <div class="ev-name"><a href="/tournaments/69272/">Grand Archive PRD Store Championship @ RetroPlay Games</a></div>
+          <div class="ev-host">RetroPlay Games</div>
+        </td>
+        <td class="country">カナダ</td>
+        <td class="format">スタンダード</td>
+        <td class="cat"><span class="cat-badge cat-store"><span class="cat-short">Store Champs</span><span class="cat-full">Store Championship</span></span></td>
+        <td class="num">4名</td>
+      </tr>
+<tr class="tr-link" data-href="/tournaments/69365/" data-cat="store-championships" data-country="NZ" data-format="standard" data-season="OTHER" data-date="2026-11-20" data-search="69365 CMTGA PRD Store Championships! Card Merchant Tauranga NZ ニュージーランド スタンダード Store Championship Apex56 Ella Layt Muntz Keegs776 BloodKiwi Jinogre Arisanna（アリサナ） Diana（ダイアナ） Jin（ジン） Silvie（シルヴィ） Diao Chan（ダオ・チャン） Dante（ダンテ）" data-name="CMTGA PRD Store Championships!" data-country-sort="ニュージーランド" data-format-sort="スタンダード" data-cat-sort="0" data-players="7">
+        <td class="date">2026-11-20</td>
+        <td>
+          <div class="ev-name"><a href="/tournaments/69365/">CMTGA PRD Store Championships!</a></div>
+          <div class="ev-host">Card Merchant Tauranga</div>
+        </td>
+        <td class="country">ニュージーランド</td>
+        <td class="format">スタンダード</td>
+        <td class="cat"><span class="cat-badge cat-store"><span class="cat-short">Store Champs</span><span class="cat-full">Store Championship</span></span></td>
+        <td class="num">7名</td>
+      </tr>
+<tr class="tr-link" data-href="/tournaments/63847/" data-cat="store-championships" data-country="US" data-format="standard" data-season="OTHER" data-date="2026-11-20" data-search="63847 Hotc Store Championship  Heart of the Cards US アメリカ スタンダード Store Championship Alzy TeraNova SirHam Dom Jacob PeabodyHightower skykingYRC SasquatchSenpai GoblinFungus Ecaroh Volume GrayWins Orchid ProjectVX Diao Chan（ダオ・チャン） Arisanna（アリサナ） Lorraine（ロレイン） / Merlin（マーリン） Lorraine（ロレイン） Guo Jia（グオ・ジア） Ciel（シエル） Jin（ジン） Dante（ダンテ） Nico（ニコ）" data-name="Hotc Store Championship " data-country-sort="アメリカ" data-format-sort="スタンダード" data-cat-sort="0" data-players="14">
+        <td class="date">2026-11-20</td>
+        <td>
+          <div class="ev-name"><a href="/tournaments/63847/">Hotc Store Championship </a></div>
+          <div class="ev-host">Heart of the Cards</div>
+        </td>
+        <td class="country">アメリカ</td>
+        <td class="format">スタンダード</td>
+        <td class="cat"><span class="cat-badge cat-store"><span class="cat-short">Store Champs</span><span class="cat-full">Store Championship</span></span></td>
+        <td class="num">14名</td>
+      </tr>
+<tr class="tr-link" data-href="/tournaments/68393/" data-cat="store-championships" data-country="MX" data-format="standard" data-season="OTHER" data-date="2026-11-19" data-search="68393 Store Champion Mundo del Comic MX MX スタンダード Store Championship Enrique Taquito KiwiQ Eldragon IrvineCota Charliehs RoyDZX Silvie（シルヴィ） Tristan（トリスタン） Arisanna（アリサナ） Alice（アリス） Diao Chan（ダオ・チャン）" data-name="Store Champion" data-country-sort="MX" data-format-sort="スタンダード" data-cat-sort="0" data-players="7">
+        <td class="date">2026-11-19</td>
+        <td>
+          <div class="ev-name"><a href="/tournaments/68393/">Store Champion</a></div>
+          <div class="ev-host">Mundo del Comic</div>
+        </td>
+        <td class="country">MX</td>
+        <td class="format">スタンダード</td>
+        <td class="cat"><span class="cat-badge cat-store"><span class="cat-short">Store Champs</span><span class="cat-full">Store Championship</span></span></td>
+        <td class="num">7名</td>
+      </tr>
+<tr class="tr-link" data-href="/tournaments/66476/" data-cat="store-championships" data-country="BR" data-format="standard" data-season="OTHER" data-date="2026-11-18" data-search="66476 Cripta - PRD Store Championship Cripta Arcana BR BR スタンダード Store Championship RenSama Caules Punpk1ng0 tetel CallMeNina Giuly Silvie（シルヴィ） Arisanna（アリサナ） Diao Chan（ダオ・チャン） Ciel（シエル） Jin（ジン）" data-name="Cripta - PRD Store Championship" data-country-sort="BR" data-format-sort="スタンダード" data-cat-sort="0" data-players="6">
+        <td class="date">2026-11-18</td>
+        <td>
+          <div class="ev-name"><a href="/tournaments/66476/">Cripta - PRD Store Championship</a></div>
+          <div class="ev-host">Cripta Arcana</div>
+        </td>
+        <td class="country">BR</td>
+        <td class="format">スタンダード</td>
+        <td class="cat"><span class="cat-badge cat-store"><span class="cat-short">Store Champs</span><span class="cat-full">Store Championship</span></span></td>
+        <td class="num">6名</td>
+      </tr>
 <tr class="tr-link" data-href="/tournaments/67920/" data-cat="store-championships" data-country="US" data-format="standard" data-season="OTHER" data-date="2026-11-15" data-search="67920 GFM - Set Store Championship  Games for Meeple US アメリカ スタンダード Store Championship AnnaxElsa69 amekuru StardustSariel Conkwe Itrius LzyLotus Jofacha oceanprince556 Blink Sabermythic Gyumge Ailang AngelTCG curlpixels NathanWarren Crevasse Sakabato MEGA0 Guo Jia（グオ・ジア） / Mordred（モードレッド） Lorraine（ロレイン） Guo Jia（グオ・ジア） Diao Chan（ダオ・チャン） Ciel（シエル） Zander（ザンダー） Arisanna（アリサナ） Diana（ダイアナ） Silvie（シルヴィ）" data-name="GFM - Set Store Championship " data-country-sort="アメリカ" data-format-sort="スタンダード" data-cat-sort="0" data-players="18">
         <td class="date">2026-11-15</td>
         <td>
@@ -478,6 +885,17 @@
         <td class="format">スタンダード</td>
         <td class="cat"><span class="cat-badge cat-store"><span class="cat-short">Store Champs</span><span class="cat-full">Store Championship</span></span></td>
         <td class="num">4名</td>
+      </tr>
+<tr class="tr-link" data-href="/tournaments/66010/" data-cat="store-championships" data-country="DE" data-format="standard" data-season="OTHER" data-date="2026-11-14" data-search="66010 .asphodel/paradise - Store Championship White Rabbit Community Game Store (Essen) DE ドイツ スタンダード Store Championship PogoTama Tobi Rinka Yoroi Kwekling Ceddy theodorelu RazzaR SiveX ktaersidon Sohan Nico（ニコ） Diao Chan（ダオ・チャン） Alice（アリス） Ciel（シエル） Arisanna（アリサナ） Guo Jia（グオ・ジア） Jin（ジン） Lorraine（ロレイン）" data-name=".asphodel/paradise - Store Championship" data-country-sort="ドイツ" data-format-sort="スタンダード" data-cat-sort="0" data-players="11">
+        <td class="date">2026-11-14</td>
+        <td>
+          <div class="ev-name"><a href="/tournaments/66010/">.asphodel/paradise - Store Championship</a></div>
+          <div class="ev-host">White Rabbit Community Game Store (Essen)</div>
+        </td>
+        <td class="country">ドイツ</td>
+        <td class="format">スタンダード</td>
+        <td class="cat"><span class="cat-badge cat-store"><span class="cat-short">Store Champs</span><span class="cat-full">Store Championship</span></span></td>
+        <td class="num">11名</td>
       </tr>
 <tr class="tr-link" data-href="/tournaments/62742/" data-cat="regionals" data-country="PL" data-format="standard" data-season="OTHER" data-date="2026-11-14" data-search="62742 Wilczek - .asphodel/paradise - Regionals Wilczek Sklep PL ポーランド スタンダード Regionals sungorio Illidan Kropivc SWAZII Silver trmpkv1 biszkoptg Asmo Lukasz45 Zidwa mac73 V41N Horinti silverfox ThePennitentOne Elbem Rogal Murthamis Muchasz morfinek Ninjakeks Cloud DJacob Predator9993 pej Urshi Nikarrami Zefra DuDu YamatoEdge Ashtoreth maniek Dev ShireiK4nn DanDer Twix Quarampa0 Panda102 Thorontir Gilgam3sh Ar7ekin Nagiecu Hamsterdamex Tymona Atael Koritsu nieb Busza Silvie（シルヴィ） Diana（ダイアナ） Arisanna（アリサナ） Diao Chan（ダオ・チャン） Tonoris（トノリス） Jin（ジン） Alice（アリス） Ciel（シエル） Tristan（トリスタン） Lorraine（ロレイン） Vanitas（ヴァニタス） Guo Jia（グオ・ジア） Rai（ライ） Mordred（モードレッド） Dante（ダンテ） Kongming（コンミン）" data-name="Wilczek - .asphodel/paradise - Regionals" data-country-sort="ポーランド" data-format-sort="スタンダード" data-cat-sort="1" data-players="48">
         <td class="date">2026-11-14</td>
@@ -4218,6 +4636,17 @@
         <td class="format">スタンダード</td>
         <td class="cat"><span class="cat-badge cat-store"><span class="cat-short">Store Champs</span><span class="cat-full">Store Championship</span></span></td>
         <td class="num">11名</td>
+      </tr>
+<tr class="tr-link" data-href="/tournaments/64347/" data-cat="store-championships" data-country="BN" data-format="standard" data-season="OTHER" data-date="2026-09-27" data-search="64347 Games &amp; Latte .aspholed/paradise Games &amp; Lattes Cafe BN ブルネイ スタンダード Store Championship KnightVnox BrannW Fayyadh LIL GASPERSHYAM1010 LeoYong Kel VincentCC ZhiCheng SamuelChee Mrbruh Sleepyy Lorraine（ロレイン） Guo Jia（グオ・ジア） Diao Chan（ダオ・チャン） Ciel（シエル） Tristan（トリスタン） Diana（ダイアナ） Nico（ニコ） / Guo Jia（グオ・ジア） Zander（ザンダー）" data-name="Games &amp; Latte .aspholed/paradise" data-country-sort="ブルネイ" data-format-sort="スタンダード" data-cat-sort="0" data-players="12">
+        <td class="date">2026-09-27</td>
+        <td>
+          <div class="ev-name"><a href="/tournaments/64347/">Games &amp; Latte .aspholed/paradise</a></div>
+          <div class="ev-host">Games &amp; Lattes Cafe</div>
+        </td>
+        <td class="country">ブルネイ</td>
+        <td class="format">スタンダード</td>
+        <td class="cat"><span class="cat-badge cat-store"><span class="cat-short">Store Champs</span><span class="cat-full">Store Championship</span></span></td>
+        <td class="num">12名</td>
       </tr>
 <tr class="tr-link" data-href="/tournaments/64533/" data-cat="store-championships" data-country="TW" data-format="standard" data-season="OTHER" data-date="2026-09-27" data-search="64533 紙牌屋 PRD店冠 紙牌屋Card Cellar TW 台湾 スタンダード Store Championship EvilDarK william CoLaChen KUOJIA Maomao0309 MudCarrier ExcitedCat K4T0 sima Ciel（シエル） Zander（ザンダー） Lorraine（ロレイン） Diana（ダイアナ） Arisanna（アリサナ）" data-name="紙牌屋 PRD店冠" data-country-sort="台湾" data-format-sort="スタンダード" data-cat-sort="0" data-players="9">
         <td class="date">2026-09-27</td>
