@@ -4657,6 +4657,12 @@
     <priority>0.7</priority>
   </url>
   <url>
+    <loc>https://ga-card-tools-jp.pages.dev/tournaments/66061/</loc>
+    <lastmod>2026-11-28</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://ga-card-tools-jp.pages.dev/tournaments/66068/</loc>
     <lastmod>2026-10-18</lastmod>
     <changefreq>yearly</changefreq>
@@ -5041,6 +5047,12 @@
     <priority>0.7</priority>
   </url>
   <url>
+    <loc>https://ga-card-tools-jp.pages.dev/tournaments/66944/</loc>
+    <lastmod>2026-11-14</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://ga-card-tools-jp.pages.dev/tournaments/66963/</loc>
     <lastmod>2026-10-26</lastmod>
     <changefreq>yearly</changefreq>
@@ -5211,6 +5223,12 @@
   <url>
     <loc>https://ga-card-tools-jp.pages.dev/tournaments/68197/</loc>
     <lastmod>2026-11-21</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://ga-card-tools-jp.pages.dev/tournaments/68210/</loc>
+    <lastmod>2026-11-28</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.7</priority>
   </url>
@@ -5493,6 +5511,18 @@
   <url>
     <loc>https://ga-card-tools-jp.pages.dev/tournaments/69589/</loc>
     <lastmod>2026-11-22</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://ga-card-tools-jp.pages.dev/tournaments/69900/</loc>
+    <lastmod>2026-11-27</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://ga-card-tools-jp.pages.dev/tournaments/70804/</loc>
+    <lastmod>2026-11-29</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.7</priority>
   </url>

@@ -1,10 +1,58 @@
 {
-  "updatedAt": "2026-11-26T23:47:43.440Z",
+  "updatedAt": "2026-12-01T12:31:03.579Z",
   "scan": {
     "minId": 46500,
-    "maxId": 69948
+    "maxId": 71554
   },
   "events": [
+    {
+      "id": 70804,
+      "name": "Manta Store Champs Nov 29th",
+      "category": "store-championships",
+      "format": "standard",
+      "startAt": "2026-11-29T19:30:00.000Z",
+      "season": null,
+      "country": "CA",
+      "host": "Manta Trading",
+      "playerCount": 17,
+      "deckCount": 17
+    },
+    {
+      "id": 66061,
+      "name": ".Asphodel/Paradise Store Championship @ CMD",
+      "category": "store-championships",
+      "format": "standard",
+      "startAt": "2026-11-28T22:00:00.000Z",
+      "season": null,
+      "country": "NZ",
+      "host": "Card Merchant Dunedin",
+      "playerCount": 7,
+      "deckCount": 7
+    },
+    {
+      "id": 68210,
+      "name": "Mox Valley Games PRD Store Championship",
+      "category": "store-championships",
+      "format": "standard",
+      "startAt": "2026-11-28T02:00:00.000Z",
+      "season": null,
+      "country": "US",
+      "host": "Mox Valley Games",
+      "playerCount": 5,
+      "deckCount": 5
+    },
+    {
+      "id": 69900,
+      "name": "Card Merchant Hamilton .asphodel/paradise Regionals",
+      "category": "regionals",
+      "format": "standard",
+      "startAt": "2026-11-27T22:00:00.000Z",
+      "season": null,
+      "country": "NZ",
+      "host": "Card Merchant Hamilton",
+      "playerCount": 44,
+      "deckCount": 44
+    },
     {
       "id": 68661,
       "name": "Store Championship",
@@ -1000,6 +1048,18 @@
       "host": "Good Games Greensborough",
       "playerCount": 7,
       "deckCount": 7
+    },
+    {
+      "id": 66944,
+      "name": "PRD Championship at Good Games Canberra City",
+      "category": "store-championships",
+      "format": "standard",
+      "startAt": "2026-11-14T01:30:00.000Z",
+      "season": null,
+      "country": "AU",
+      "host": "Good Games Canberra City",
+      "playerCount": 4,
+      "deckCount": 4
     },
     {
       "id": 65599,
