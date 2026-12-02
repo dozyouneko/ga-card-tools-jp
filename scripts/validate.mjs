@@ -23,6 +23,7 @@
 // 続いて版レベルの絞り込み項目（MULTI の第3要素が null）が想定どおりか、実際に絞れるかを検査する（#93）。
 // 続いて版の正規順序 editionOrder() が全順序であること（＝比較器が簡略化されていないこと）を検査する（#108）。
 // 続いて検索結果の件数欄の文言が shared/js/card-search.js 1か所だけに書かれているかを検査する（#101）。
+// 続いて英語効果文の基準 data/en-effect-baseline.json の形と比較器の行動を検査する（#146）。
 // 最後に、生成済みカードページの日本語効果文に「ハイライトされていない用語」が残っていないかを
 // 検査する（用語ハイライトの語形ずれ・片方向）。⚠ この検査だけ非同期（並列読み込み）。
 import { readFileSync, readdirSync, existsSync, statSync } from "node:fs";
@@ -2540,6 +2541,135 @@ if (loaded) {
     console.error(`    フォールバックには分岐を書かないこと（書いたら二重定義が戻ります）`);
   } else {
     console.log(`search status text is single-sourced — ${frags.length}断片 / ${SS_TARGETS.length}ファイル走査`);
+  }
+}
+
+// --- 英語効果文の基準ファイルの検査（#146 単位1・#143） -----------------------------
+// data/en-effect-baseline.json は「和訳を入れた時点の英文」（人が --sync / --accept で進める）。
+// ここで見るのは基準の「形」と、比較器（scripts/lib/en-effect.mjs）が壊れていないことだけ。
+// ⚠ 英文の変化（ドリフト）そのものは validate に混ぜない。合否の行に「緑のまま一覧が出る」行を
+//   混ぜると読まれなくなる（設計書 §6）。報告は scripts/en-effect-drift.mjs と cron の issue（単位2）。
+// ⭐ スナップショットを読まないので、オフラインでも全部走る（スキップは無い）。
+//   (i)   基準のキー集合 ↔ data/tl-effects.json の e のキー集合（双方向。訳を足して --sync を忘れると落ちる）
+//   (ii)  基準の形: オブジェクト・値はすべて文字列・キーが昇順・normEffect(v) === v
+//   (iii) 行動フィクスチャ5組（期待値は設計書 §6-1。F1 の5項目はそれぞれ1つの壊し方だけに反応する）
+// ⚠ 組を増減させたら成功行の「5組」と設計書 §6-1 を同じコミットで直す。
+{
+  const bad = [];
+  const EB_FILE = "data/en-effect-baseline.json";
+  let nBase = 0;
+  let nTl = 0;
+  let nFix = 0;
+  let base = null;
+  try {
+    base = JSON.parse(readFileSync(path.join(root, EB_FILE), "utf8"));
+    if (!base || typeof base !== "object" || Array.isArray(base)) {
+      bad.push(`${EB_FILE} がオブジェクトではありません`);
+      base = null;
+    }
+  } catch (e) {
+    bad.push(`${EB_FILE} を読めません: ${e.message}`);
+  }
+  let tlKeys = null;
+  try {
+    const tl = JSON.parse(readFileSync(path.join(root, "data", "tl-effects.json"), "utf8"));
+    tlKeys = Object.keys((tl && tl.e) || {});
+    nTl = tlKeys.length;
+    if (!nTl) bad.push("data/tl-effects.json の e が空です");
+  } catch (e) {
+    bad.push(`data/tl-effects.json を読めません: ${e.message}`);
+  }
+  let EE = null;
+  try {
+    EE = await import("./lib/en-effect.mjs");
+  } catch (e) {
+    bad.push(`scripts/lib/en-effect.mjs を読み込めません: ${e.message}`);
+  }
+
+  if (base && EE) {
+    const keys = Object.keys(base);
+    nBase = keys.length;
+    if (!nBase) bad.push(`${EB_FILE} が0件です`);
+    // (ii) 形
+    const notStr = keys.filter((k) => typeof base[k] !== "string");
+    if (notStr.length) bad.push(`値が文字列でないエントリ: ${notStr.length}件（例: ${notStr.slice(0, 5).join(", ")}）`);
+    const unsorted = keys.filter((k, i) => i > 0 && !(keys[i - 1] < k));
+    if (unsorted.length) bad.push(`キーが昇順ではありません: ${unsorted.length}箇所（例: ${unsorted.slice(0, 5).join(", ")} の手前）`);
+    const unnorm = keys.filter((k) => typeof base[k] === "string" && EE.normEffect(base[k]) !== base[k]);
+    if (unnorm.length) bad.push(`正規化されていない値: ${unnorm.length}件（例: ${unnorm.slice(0, 5).join(", ")}）`);
+    // (i) キー集合の双方向照合
+    if (tlKeys && nTl) {
+      const bs = new Set(keys);
+      const ts = new Set(tlKeys);
+      const lack = tlKeys.filter((k) => !bs.has(k)).sort();
+      const extra = keys.filter((k) => !ts.has(k)).sort();
+      if (lack.length) bad.push(`訳があるのに基準に無い slug: ${lack.length}件（${lack.slice(0, 10).join(", ")}${lack.length > 10 ? " …" : ""}）`);
+      if (extra.length) bad.push(`基準にあるのに訳が無い slug: ${extra.length}件（${extra.slice(0, 10).join(", ")}${extra.length > 10 ? " …" : ""}）`);
+    }
+  }
+
+  // (iii) 行動フィクスチャ（fail-closed: 例外も不一致も落とす）
+  if (EE) {
+    const fx = (name, fn) => {
+      try {
+        const why = fn();
+        if (why) bad.push(`行動フィクスチャ ${name}: ${why}`);
+        else nFix++;
+      } catch (e) {
+        bad.push(`行動フィクスチャ ${name}: 例外 ${e.message}`);
+      }
+    };
+    const B = { a: "x **b** y", b: "same", c: "gone", e: "deal **2** damage", f: "line1\n\nline2" };
+    const F = new Map([["a", "x **B** y"], ["b", "same  \n"], ["d", "new card"], ["e", "deal 2 damage"], ["f", "line1\nline2"]]);
+    const meta = { date: "2000-01-01", runUrl: "（検査）", fetchedAt: "（検査）" };
+    let f1 = [];
+    let f2keys = new Set();
+    fx("F1", () => {
+      f1 = EE.driftOf(B, F);
+      const got = f1.map((c) => `${c.slug}:${c.kind}`).join(" / ");
+      const want = "a:changed / c:missing / e:changed / f:changed";
+      return got === want ? null : `driftOf の結果が「${got}」（期待「${want}」）— 正規化か比較の規則が変わっています`;
+    });
+    fx("F2", () => {
+      f2keys = EE.extractKeys(EE.renderIssue(EE.selectNew(f1, new Set()), meta).body);
+      const want = new Set(f1.map((c) => c.key));
+      const same = want.size === 4 && f2keys.size === want.size && [...want].every((k) => f2keys.has(k));
+      return same ? null : `本文から取り戻せたキーが ${f2keys.size}件（期待 4件・F1 と同じ集合）— 毎日同じ issue が立ちます`;
+    });
+    fx("F3", () => {
+      const a = EE.selectNew(f1, f2keys).items.length;
+      const b = EE.selectNew(f1, new Set()).items.length;
+      return a === 0 && b === 4 ? null : `selectNew が ${a} ／ ${b}（期待 0 ／ 4）`;
+    });
+    fx("F4", () => {
+      const many = Array.from({ length: 301 }, (_, i) => {
+        const slug = `s${String(i).padStart(3, "0")}`;
+        return { slug, kind: "changed", old: "o", now: `n${i}`, key: `${slug}@${String(i).padStart(12, "0")}` };
+      });
+      const ks = EE.extractKeys(EE.renderIssue(EE.selectNew(many, new Set()), meta).body);
+      const only = [...ks];
+      if (only.length !== 1 || !only[0].startsWith("bulk@")) return `取り戻せたキーが ${only.length}件（期待 bulk@… の1件だけ）`;
+      const again = EE.selectNew(many, ks).items.length;
+      return again === 0 ? null : `bulk キーを既知にしても新規 ${again}件（期待 0件）`;
+    });
+    fx("F5", () => {
+      const ten = Object.fromEntries(Array.from({ length: 10 }, (_, i) => [`k${i}`, "x"]));
+      const faces = (n) => new Map(Array.from({ length: n }, (_, i) => [`k${i}`, "x"]));
+      const r = [EE.sanityError(ten, new Map()), EE.sanityError(ten, faces(4)), EE.sanityError(ten, faces(5))];
+      const ok = typeof r[0] === "string" && typeof r[1] === "string" && r[2] === null;
+      return ok ? null : `sanityError が ${r.map((v) => (v === null ? "null" : typeof v)).join(" ／ ")}（期待 string ／ string ／ null）`;
+    });
+  }
+
+  if (bad.length) {
+    problems++;
+    console.error(`\nEN EFFECT BASELINE (${EB_FILE} ↔ data/tl-effects.json / scripts/lib/en-effect.mjs):`);
+    bad.forEach((m) => console.error(`  - ${m}`));
+    console.error(`  → 訳を足した・消したら node scripts/en-effect-baseline.mjs --sync を実行してコミットしてください（#146）`);
+    console.error(`    既存エントリは --sync では上書きされません。英文の変化を受け入れるときは --accept <slug>`);
+    console.error(`    行動フィクスチャが落ちた場合は scripts/lib/en-effect.mjs の正規化・比較・キーの規則の回帰を疑ってください`);
+  } else {
+    console.log(`en effect baseline in sync — ${nBase}件（訳 ${nTl} / 基準 ${nBase}）／行動フィクスチャ ${nFix}組`);
   }
 }
 
