@@ -15,6 +15,7 @@ on:
 
 permissions:
   contents: write
+  issues: write        # ← 追加（#146）。issue の一覧取得と作成だけに使う
 
 concurrency:
   group: build-tournaments
@@ -97,6 +98,16 @@ jobs:
       - name: 更新URLを IndexNow へ通知
         if: steps.commit.outputs.committed == 'true'
         run: node scripts/indexnow-submit.mjs HEAD~1 HEAD
+
+      # 英語効果文の変化を検出して issue を立てる(#146)。基準は data/en-effect-baseline.json(人が進める)。
+      # ⚠ 公開(コミット・push・IndexNow)の後に置く。失敗しても公開は止まらない。
+      # ⚠ continue-on-error は付けない。落ちたら赤＝所有者へメール(見つけた変化を黙って失わないため)。
+      # ⚠ if: は必須(validate と同じ理由)。前段が落ちた日もスナップショットがあれば比べる。
+      - name: 英語効果文の変化を検出して issue を立てる
+        if: ${{ !cancelled() }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: node scripts/en-effect-drift.mjs --issue
 
       # 手で足す辞書(meta.sets / meta.subtypes / meta.rarities)の抜け等を検出する(#147 W4)。
       # ⚠ 公開(コミット・push・IndexNow)の後＝ジョブの最後に置く。前段に置くと、新セット当日に
