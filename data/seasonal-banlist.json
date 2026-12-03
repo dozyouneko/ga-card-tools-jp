@@ -8,12 +8,27 @@
       "format": "STANDARD",
       "announcedAt": "2026-07-25",
       "effectiveFrom": "2026-08-21",
-      "effectiveTo": null,
+      "effectiveTo": "2026-12-10",
       "sourceUrl": "https://www.gatcg.com/article/introducing-seasonal-banlists",
       "slugs": [
         "baleful-oblation",
         "fabled-azurite-fatestone",
         "spirit-blade-ascension"
+      ]
+    },
+    {
+      "id": "CBL",
+      "name": ".asphodel/cantabile",
+      "nameJp": "CBLシーズン",
+      "format": "STANDARD",
+      "announcedAt": "2026-11-16",
+      "effectiveFrom": "2026-12-11",
+      "effectiveTo": null,
+      "sourceUrl": "https://www.gatcg.com/article/asphodel-cantabile-seasonal-banlist",
+      "slugs": [
+        "abnegation",
+        "burst-asunder",
+        "mend-flesh"
       ]
     }
   ]
