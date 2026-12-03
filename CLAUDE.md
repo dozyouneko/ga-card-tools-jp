@@ -225,6 +225,11 @@ Grand Archive TCG 日本語カードDB(非公式)— 静的サイト+翻訳ツ�
     - ⭐ **main にはルールセット `main-guard` がかかっている**(削除・強制push を禁止。バイパスは admin のみ)。
       ⚠️ **「Restrict updates」は外してある**——**個人リポジトリでは Bypass に GitHub Actions を足せず、cron の push が `GH013` で拒否された**ため(設計書 §7-5)。
       ⇒ **bot が `gh api` で main を直接書き換える経路は塞がっていない**(承知の残余リスク D2)。⚠️ **セッションは `gh api` でリポジトリのファイルを書かない**
+  - ⭐ **日次cron(`.github/workflows/build-tournaments.yml`)も issue を立てる**(2026-12-02〜・#146)。
+    `permissions` は **`contents: write` ＋ `issues: write`**、`GH_TOKEN: ${{ github.token }}` なので
+    ⚠️ **名義は `github-actions[bot]`**(上の `dozyouneko-bot` とは別経路・PAT の失効とも無関係)。
+    立てるのは **ラベル `英文変化`・`検討中`・`設計確認待ち`** つきの issue だけ(英語効果文の変化。→ 「公式API」の節)。
+    ⚠️ **ラベル `英文変化` を消すと、変化があった日に作成が失敗してステップが赤になる**(＝気づける)
 
 ### 実装・検証の結果はissueに追記する(2026-07-19〜)
 
@@ -771,12 +776,13 @@ CONFIRM=publish npm run deploy:prod     # ⚠️ 本番公開。ユーザーの�
 > ⭐ **新しい大会が無い日はコミットしない**(#147 の W1。位置の保存は7日に1回)ので、**「コミットが来ない＝止まった」ではない**——**実行の有無は run の一覧で見る**。
 > ⭐ **cron が止まって7日近く経つ**(赤が続く・`disabled` になった)ときだけ、以下の手順で代行する。
 
-- **起点 2026-08-27**。以後**週1回**、次の3つを順に実行して公開する（＝日次cronの代行）:
+- **起点 2026-08-27**。以後**週1回**、次の4つを順に実行して公開する（＝日次cronの代行。4つ目は報告だけ）:
 
   ```bash
   node scripts/build-tournament-pages.mjs   # 大会スキャン＋ページ生成
   node scripts/build-card-pages.mjs         # カード/セット/sitemap（⚠️ tournaments の後）
   node scripts/gen-card-meta-index.mjs      # 日本語検索のメタ索引
+  node scripts/en-effect-drift.mjs          # 英語効果文の変化(#146。報告だけ・exit 0)
   ```
 
   → `npm run validate` → **cronと同じ8パスでコミット** → `CONFIRM=publish npm run deploy:prod`
@@ -1092,6 +1098,13 @@ CONFIRM=publish npm run deploy:prod     # ⚠️ 本番公開。ユーザーの�
       ⭐ **そちらは「`card-i18n.js` の `RULE_TEXT` / `ruleHeading()` に集約する」という規約だけで守っている**
       (→ 「公式API」の節)。⚠️ ⭐ **実測: 消費側にベタ書きで戻しても exit 0 のまま** → **#121**
     - 記録は `docs/design/74-公式裁定の表示/公式裁定の表示_設計.md`
+  - ⚠️ ⭐ **英語効果文の基準ファイルを検査する**(2026-12-02〜・#146)。
+    成功行 `en effect baseline in sync — <N>件（訳 <N> / 基準 <N>）／行動フィクスチャ 5組`。
+    **(i) `data/en-effect-baseline.json` のキー集合 ↔ `data/tl-effects.json` の `e` のキー集合(双方向)**／
+    **(ii) 基準の形(値は文字列・キー昇順・正規化済み)**／**(iii) `scripts/lib/en-effect.mjs` の行動フィクスチャ5組**(fail-closed)
+    - ⚠️ ⭐ **変化(ドリフト)そのものは validate に混ぜていない**(緑のまま一覧が出る行は読まれなくなるため)。
+      ⭐ **報告の経路は `en-effect-drift.mjs`**(「公式API」の節)。⭐ **スナップショットを読まないのでオフラインでも全部走る**
+    - ⚠️ ⭐ **件数 `<N>` は訳を足すと動く**(「変わった＝壊した」と読まない)。**動かないのは `5組`**——組を増減させたら同じコミットで直す
   - ⚠️ ⭐ **`CLAUDE.md` に「現在形の公開状態」を書くと exit 1 になる**(2026-09-20〜)。
     判定は **同じ行に「未push」と、公開状態を否定する語が同居していること**
     (否定語の一覧は `scripts/validate.mjs` の `PUBSTATE_DENY`)。走査は **`CLAUDE.md` だけ**
@@ -1398,8 +1411,12 @@ CONFIRM=publish npm run deploy:prod     # ⚠️ 本番公開。ユーザーの�
   - ⚠️ **翻訳データを実行時に読むページは無くなった。** トップ・デッキ構築・大会詳細ページ(426件)は
     生成JSONを `fetch` する。カード個別ページ・セットページは**ビルド時に訳を埋め込み済み**
     (`/cards/<slug>/` `/sets/<set>/` は訳データを一切読み込まない)
-  - ⚠️ ⭐ **訳を足したら回す生成器は3本ではなく4本**(2026-10-13・#139 で数え落として現実化)。
-    ⭐ **`gen-tl-json.mjs` → `build:cards` → `gen-card-meta-index.mjs` → ⭐ `build-tournament-pages.mjs --no-scan`**。
+  - ⚠️ ⭐ **訳を足したら回す生成器は5本**(2026-10-13・#139 で4本目を数え落として現実化／**2026-12-02・#146 で5本目が2番目に入った**)。
+    ⭐ **`gen-tl-json.mjs` → ⭐ `en-effect-baseline.mjs --sync` → `build:cards` → `gen-card-meta-index.mjs` → ⭐ `build-tournament-pages.mjs --no-scan`**。
+    - ⭐ **2本目は「訳した時点の英文」を基準ファイル `data/en-effect-baseline.json` に足す/消す**(既存エントリは上書きしない)。
+      ⚠️ **忘れても `npm run validate` の `en effect baseline in sync` が exit 1 で止める**(訳のキー集合と基準のキー集合の双方向照合)。
+      ⚠️ ⭐ **和訳を直した・英文の変化を無害と判断したときは `node scripts/en-effect-baseline.mjs --accept <slug>…`** で
+      その slug だけ基準を進める(⚠️ **進めないと翌朝以降の cron が同じ変化を報告し続ける**——ただし issue は重複防止で1回だけ)
     ⚠️ ⭐ **1つ上の行を「大会ページは実行時に読む側」と読まないこと**——**実行時にも読むが、
     ビルド時にも焼いている**(`build-tournament-pages.mjs` は `loadPageI18n()` で `data/tl/*.js` を直接読む):
 
@@ -1539,6 +1556,7 @@ CONFIRM=publish npm run deploy:prod     # ⚠️ 本番公開。ユーザーの�
       | 大会・カードの生成(索引は `continue-on-error`) | API 障害等。**その日の公開は止まる** | 走る(⚠️ 赤が二重に出ても原因は最初のステップ) |
       | コミット・push | push 競合・**ルールセットの拒否(`GH013`)**等。**公開は止まる** | 走る |
       | IndexNow | 既知403以外の失敗。**公開は済んでいる** | 走る |
+      | **英語効果文の検出だけ**(#146) | `gh` の一覧・作成の失敗(権限・ラベル `英文変化` が無い等)／スナップショットや基準が読めない・`sanityError`。⭐ **公開は済んでいる**。原因は `::error::` の注釈 | 走る |
       | **validate だけ** | ⭐ **手で足す辞書(`meta.sets` / `meta.subtypes` / `meta.rarities`)の抜け等**＝**W4 の本来の知らせ**。公開は済んでいる | — |
 
       - ⭐ **赤は GitHub がワークフローの所有者へメールで知らせる**(`continue-on-error` は付けていない)
@@ -1791,8 +1809,8 @@ CONFIRM=publish npm run deploy:prod     # ⚠️ 本番公開。ユーザーの�
       **取り直した直後なら既定60分の窓に入るのでカード側は再取得されず、featured-sets だけが更新される**
     - ⭐ **向きは安全側**(使えるカードを「使えない」と表示する＝#34 と同じ向き)なので、
       **窓があることを理由に公開を止めなくてよい**。⚠️ **ただし閉じ忘れると残り続ける**
-  - ⚠️ ⭐ **公式APIの英語効果文そのものが書き換わることがあり、検出経路は1つも無い**
-    (2026-10-13・#138 → **#140**)。**`npm run validate` は英語効果文と `data/tl/` の和訳を
+  - ⚠️ ⭐ **公式APIの英語効果文そのものが書き換わることがある**
+    (2026-10-13・#138 → **#140**)。✅ ⭐ **2026-12-02〜、日次cronが検出して issue を立てる**(#146。下の囲み)。**`npm run validate` は英語効果文と `data/tl/` の和訳を
     突き合わせる検査を持たない**(`card term highlights up to date` は**和訳と `terms`** の照合)。
     ⭐ **過去4区間の定期再生成では0枚だったが、DTR Alter が入った回に3枚出た**。
     ⚠️ ⭐ **「新セットの回にまとまって来る型」ではない**(2026-10-26 の週1更新で確定)——
@@ -1803,6 +1821,20 @@ CONFIRM=publish npm run deploy:prod     # ⚠️ 本番公開。ユーザーの�
     ⭐ **取り直す前に旧スナップショットを退避し `JSON.stringify` で比べるだけでよい**(ネットワーク不要)。⚠️ ⭐ **退避は大会スキャン(`build-tournament-pages.mjs`)より前にやる**——**このスクリプトも期限切れのスナップショットを取り直す**ので、`build:cards` の直前に退避すると**新旧が同じになり差分0の偽の緑**になる(2026-11-06 実測。この回は `break-apart` / `scatter-essence` の2枚が変わっていた)。⚠️ ⭐ **1枚は和英の意味がずれた**
     (`extraction-incision` のトゥルーサイトのリマインダーが `units` → **`objects`** に広がり、和訳は「ユニット」のまま)。
     ⭐ **気づけたのは差分を人が1件ずつ読んだからだけ**——⚠️ **cronが止まっている間は1回の差分が大きくなるので、この運用は早晩破れる**
+    - ✅ ⭐ **上の「退避して `JSON.stringify` で比べる」手作業は 2026-12-02 に不要になった**(#146)。
+      **比較相手はコミット済みの基準 `data/en-effect-baseline.json`(＝和訳を入れた時点の英文)**で、git の前後ではない。
+      ⭐ **だから退避の順序の罠(大会スキャンが先に取り直して偽の緑)も構造的に消えた**
+      - ⭐ **日次cron**: IndexNow の後・validate の前のステップ `node scripts/en-effect-drift.mjs --issue` が、
+        **新しい変化があれば issue を1件立てる**(⚠️ **変化0件の日は `gh` を1回も呼ばない**／
+        **既知の変化は `英文変化` ラベルの issue 本文(クローズ済みも含む)のキーで重複を防ぐ**)。
+        ⭐ 初回の定時 run(`46912656722`・2026-12-03)のログは `[en-effect-drift] 変化 0件（changed 0 / missing 0）／基準 2540件…`
+      - ⭐ **手元(cron の代行時)**: **`node scripts/en-effect-drift.mjs`**(報告だけ・スナップショットは取り直さない・変化があっても exit 0)。
+        ⚠️ **手元で `--issue` を `--dry-run` なしで打たない**(cron と同時だと二重に立ちうる。確かめるなら `--issue --dry-run`)
+      - ⚠️ ⭐ **基準は人が明示的に進める。cron は読むだけで書かない**(`git add` 行にも入っていない)——
+        **自動で上書きする経路を作った瞬間に「ドリフトを黙って追認する」装置になる**
+      - ⚠️ **見ていないもの**: `rule`(エラッタ文面)・`name`・`flavor` の変化／空白以外の差(太字・大文字小文字は変化として出る)。
+        **基準を作る前から在った英和のずれは棚卸ししていない**
+      - 記録は `docs/design/146-英語効果文の変化検出/英語効果文の変化検出_設計.md`
 
 - ⭐ **カードは `rule` フィールドを持つ**(公式裁定・エラッタ)。形は
   `[{title, date_added, description}]` で、**2026-09-24 のスナップショットで 478枚・642件**
