@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- ⚠️ 設計検討用のモック（#155 デッキの所持メモ）。本番の配信対象ではない（docs/ 配下は functions/docs/[[path]].js が404を返す）。
+     説明: モック説明_所持メモ_2026-12-04.md
+
+     ⭐ 実物（/tools/deck-builder/）を取ってきて iframe で動かす方式（左ペイン化のモックと同じ）。
+        <base> と スタブ（モック_所持メモ_2026-12-04.stub.js）を差し込んだ srcdoc として読み込み、
+        /api/me と /api/decks/<id> だけを差し替えて編集画面から始める。カードの絵柄・日本語名は本物。
+        所持メモのUI（バッジ・操作・達成状況・一覧）は モック_所持メモ_2026-12-04.js が DOM に重ねている。
+
+     ⚠️ PORT=3000 npm run dev（3000 以外は devcontainer の forwardPorts に無くブラウザから届かない）で
+        /docs/design/155-デッキの所持メモ/モック_所持メモ_2026-12-04.html を開くこと。file:// では動かない。 -->
+<title>モック：デッキの所持メモ（#155）</title>
+<link rel="stylesheet" href="モック_所持メモ_2026-12-04.css">
+</head>
+<body>
+
+<div class="panel">
+  <h1><span class="tag">モック</span>デッキの所持メモ（#155）— <b>Q1：所持枚数の操作方法 ／ Q2：バッジの位置</b><button id="panel-toggle" class="mini" type="button">▲ 操作パネルを畳む</button></h1>
+  <p class="lead">
+    下の枠は<b>実物のデッキ構築ツール</b>（実データのデッキ・カード名と絵柄は本物）に、所持メモのUIを重ねたものです。
+    ⭐ <b>決めたいのは Q1 と Q2</b>。カードの ＋/− や所持の増減は実際に押せます（保存はされません）。
+  </p>
+
+  <div class="rows">
+    <div class="grp prime">
+      <span class="lbl">⭐ Q1 操作</span>
+      <div class="seg" data-g="op">
+        <button data-v="mode" class="on">案1：所持モードに切り替え</button>
+        <button data-v="row">案2：タイルの下に所持行</button>
+        <button data-v="tap">案3：バッジをタップで＋1</button>
+      </div>
+    </div>
+
+    <div class="grp prime">
+      <span class="lbl">⭐ Q2 バッジ</span>
+      <div class="seg" data-g="pos">
+        <button data-v="br" class="on">A：右下に「所持 2/4」</button>
+        <button data-v="tr">B：右上の「×4」を「2/4」に</button>
+      </div>
+    </div>
+
+    <div class="grp">
+      <span class="lbl">並べ方</span>
+      <div class="seg" data-g="compare">
+        <button data-v="one" class="on">1枚</button>
+        <button data-v="two">現状と並べる</button>
+      </div>
+    </div>
+
+    <div class="grp">
+      <span class="lbl">画面幅</span>
+      <div class="seg" data-g="vw">
+        <button data-v="1280x900" class="on">1280（PC・左ペイン）</button>
+        <button data-v="1199x900">1199（スマホ帯の上端）</button>
+        <button data-v="375x812">375</button>
+        <button data-v="full">フル</button>
+      </div>
+    </div>
+
+    <div class="grp">
+      <span class="lbl">表示倍率</span>
+      <div class="seg" data-g="zoom">
+        <button data-v="1" class="on">100%</button>
+        <button data-v="0.75">75%</button>
+        <button data-v="0.5">50%</button>
+      </div>
+    </div>
+
+    <div class="grp">
+      <span class="lbl">デッキ</span>
+      <div class="seg" data-g="deck">
+        <button data-v="std" class="on">スタンダード（実データ）</button>
+        <button data-v="pan">パンテオン</button>
+      </div>
+    </div>
+
+    <div class="grp">
+      <span class="lbl">所持の状態</span>
+      <div class="seg" data-g="own">
+        <button data-v="mix" class="on">買い揃え途中</button>
+        <button data-v="zero">新規（全部0枚）</button>
+        <button data-v="full">全部そろった</button>
+      </div>
+    </div>
+
+    <div class="grp">
+      <span class="lbl">その他</span>
+      <div class="seg">
+        <button id="reload" type="button">再読込（所持を初期状態へ）</button>
+      </div>
+    </div>
+  </div>
+
+  <p class="note" id="note"></p>
+</div>
+
+<div class="stage" id="stage">
+  <div class="frame-col" id="col-a" hidden>
+    <span class="col-tag">現状（変更なし）</span>
+    <div class="frame-wrap" id="wrap-a"><iframe id="frame-a" title="デッキ構築ツール（現状）"></iframe></div>
+  </div>
+  <div class="frame-col" id="col-b">
+    <span class="col-tag" id="tag-b">変更後（所持メモ）</span>
+    <div class="frame-wrap" id="wrap-b"><iframe id="frame-b" title="デッキ構築ツール（所持メモ）"></iframe></div>
+  </div>
+</div>
+
+<script src="モック_所持メモ_2026-12-04.js"></script>
+</body>
+</html>
