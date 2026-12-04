@@ -9,7 +9,7 @@
      ⭐ 実物（/tools/deck-builder/）を取ってきて iframe で動かす方式（左ペイン化のモックと同じ）。
         <base> と スタブ（モック_所持メモ_2026-12-04.stub.js）を差し込んだ srcdoc として読み込み、
         /api/me と /api/decks/<id> だけを差し替えて編集画面から始める。カードの絵柄・日本語名は本物。
-        所持メモのUI（バッジ・操作・達成状況・一覧）は モック_所持メモ_2026-12-04.js が DOM に重ねている。
+        所持メモのUI（所持行・バッジ・達成状況・未達のみ表示）は モック_所持メモ_2026-12-04.js が DOM に重ねている。
 
      ⚠️ PORT=3000 npm run dev（3000 以外は devcontainer の forwardPorts に無くブラウザから届かない）で
         /docs/design/155-デッキの所持メモ/モック_所持メモ_2026-12-04.html を開くこと。file:// では動かない。 -->
@@ -19,30 +19,13 @@
 <body>
 
 <div class="panel">
-  <h1><span class="tag">モック</span>デッキの所持メモ（#155）— <b>Q1：所持枚数の操作方法 ／ Q2：バッジの位置</b><button id="panel-toggle" class="mini" type="button">▲ 操作パネルを畳む</button></h1>
+  <h1><span class="tag">モック</span>デッキの所持メモ（#155）— <b>第2版：所持行＋右下バッジ</b><button id="panel-toggle" class="mini" type="button">▲ 操作パネルを畳む</button></h1>
   <p class="lead">
     下の枠は<b>実物のデッキ構築ツール</b>（実データのデッキ・カード名と絵柄は本物）に、所持メモのUIを重ねたものです。
-    ⭐ <b>決めたいのは Q1 と Q2</b>。カードの ＋/− や所持の増減は実際に押せます（保存はされません）。
+    ⭐ <b>第2版</b>（Q1 案2・Q2 A で確定／所持状況の説明行と未達カード一覧を撤去／未達のみ表示をスイッチに）。カードの ＋/− や所持の増減は実際に押せます（保存はされません）。
   </p>
 
   <div class="rows">
-    <div class="grp prime">
-      <span class="lbl">⭐ Q1 操作</span>
-      <div class="seg" data-g="op">
-        <button data-v="mode" class="on">案1：所持モードに切り替え</button>
-        <button data-v="row">案2：タイルの下に所持行</button>
-        <button data-v="tap">案3：バッジをタップで＋1</button>
-      </div>
-    </div>
-
-    <div class="grp prime">
-      <span class="lbl">⭐ Q2 バッジ</span>
-      <div class="seg" data-g="pos">
-        <button data-v="br" class="on">A：右下に「所持 2/4」</button>
-        <button data-v="tr">B：右上の「×4」を「2/4」に</button>
-      </div>
-    </div>
-
     <div class="grp">
       <span class="lbl">並べ方</span>
       <div class="seg" data-g="compare">
