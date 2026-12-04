@@ -2,6 +2,9 @@
  *
  * ⚠️ これは設計検討用のモックであり、実装ではない。本番の配信対象でもない。
  *
+ * ⭐ 第3版（2026-12-04 ユーザー回答）: 画像右下のバッジ（「所持 2/4」「✅ 4/4」）をやめ、
+ *    枚数と達成は「− 所持 2/4 ＋」の行に出す（0枚＝灰・一部＝金・達成＝緑 ✅）。
+ *
  * ⭐ 第2版（2026-12-04 ユーザー回答を反映）:
  *    Q1 = 案2「タイルの下に所持行」／Q2 = A「右下に『所持 2/4』」で確定。
  *    所持状況の「必要枚数に達したカード … 種・あと N 枚」の行と「未達カード一覧」は不要 → 撤去。
@@ -88,20 +91,12 @@ function css() {
     `.own-row button:hover{ background:var(--accent-2); color:#0a1220; }`,
     `.own-row button:disabled{ opacity:.3; cursor:default; }`,
     `.own-row button:disabled:hover{ background:var(--panel); color:var(--text); }`,
-    /* ⭐ 中央はラベル「所持」だけ。枚数と達成はすぐ上のバッジが持つ（数字を2か所に出さない）。
-          上の操作バー（デッキの枚数）と見分けがつくよう、こちらは文字で「所持」と書く */
-    `.own-row .own-v{ flex:1; display:grid; place-items:center; font-size:.72rem; font-weight:700;
-       color:var(--muted); background:var(--panel-2); letter-spacing:.08em; }`,
-
-    /* ---- バッジ（Q2 A: 右下に「所持 2/4」）。⚠️ 所持行の上、さらに操作バー（約34px）の上に載せる＝禁止アイコンと同じ高さで左右に分ける ---- */
-    `.own-badge{ position:absolute; bottom:70px; right:6px; z-index:2;
-       font-size:.7rem; font-weight:800; line-height:1.3; white-space:nowrap;
-       border-radius:999px; padding:2px 8px; font-variant-numeric:tabular-nums;
-       background:rgba(8,9,12,.9); color:var(--text); border:1px solid rgba(255,255,255,.3);
-       box-shadow:0 1px 4px rgba(0,0,0,.6); pointer-events:none; }`,
-    `.own-badge.part{ color:var(--accent); border-color:var(--accent); }`,
-    `.own-badge.zero{ color:var(--muted); }`,
-    `.own-badge.ok{ background:var(--yes); color:#fff; border-color:transparent; }`,
+    /* ⭐ 第3版: 中央に「所持 2/4」。色で達成を示す（0枚＝灰・一部＝金・達成＝緑地に ✅）。
+          上の操作バー（デッキの枚数「− 4 ＋」）と見分けるため、必ず「所持」の語を前に付ける */
+    `.own-row .own-v{ flex:1; display:grid; place-items:center; font-size:.74rem; font-weight:800; white-space:nowrap;
+       font-variant-numeric:tabular-nums; color:var(--accent); background:var(--panel-2); }`,
+    `.own-row .own-v.zero{ color:var(--muted); }`,
+    `.own-row .own-v.ok{ background:var(--yes); color:#fff; }`,
 
     /* ---- ゾーン見出しの「所持 10/12」 ---- */
     `.own-cnt{ margin-left:10px; font-size:.75rem; font-weight:700; color:var(--accent); font-variant-numeric:tabular-nums; }`,
@@ -234,7 +229,7 @@ function decorate(f) {
       zoneEl.classList.toggle("own-zone-off", !on);
       let zNeed = 0, zHave = 0, zLeft = 0;
       zoneEl.querySelectorAll(".zone-grid .gtile").forEach((tile) => {
-        tile.querySelectorAll(".own-badge, .own-row").forEach((x) => x.remove());
+        tile.querySelectorAll(".own-row").forEach((x) => x.remove());
         tile.classList.toggle("own-on", on);
         tile.classList.remove("own-done");
         if (!on) return;
@@ -243,16 +238,10 @@ function decorate(f) {
         zNeed += n; zHave += o;
         if (o >= n) tile.classList.add("own-done"); else zLeft += 1;
 
-        const badge = d.createElement("span");
-        badge.className = `own-badge ${cls}`;
-        badge.textContent = o >= n ? `✅ ${o}/${n}` : `所持 ${o}/${n}`;
-        badge.title = `所持 ${o}枚 ／ 必要 ${n}枚`;
-        tile.appendChild(badge);
-
         const row = d.createElement("div");
         row.className = "own-row";
         row.innerHTML = `<button class="own-ctl" data-own-act="dec" type="button" aria-label="所持を減らす" ${o <= 0 ? "disabled" : ""}>−</button>`
-          + `<span class="own-v">所持</span>`
+          + `<span class="own-v ${cls}" title="所持 ${o}枚 ／ 必要 ${n}枚">${o >= n ? "✅ " : "所持 "}${o}/${n}</span>`
           + `<button class="own-ctl" data-own-act="inc" type="button" aria-label="所持を増やす" ${o >= n ? "disabled" : ""}>＋</button>`;
         tile.appendChild(row);
       });
@@ -358,9 +347,9 @@ function setViewport() {
 
 function renderNote() {
   noteEl.innerHTML =
-    "<b>確定: Q1 案2（タイルの下に所持行）＋ Q2 A（右下に「所持 2/4」）</b>。"
-    + "所持行の −／＋ で所持枚数を増減（必要枚数まで）。枚数と達成はすぐ上のバッジで見る（0枚＝灰・一部＝金・達成＝緑 ✅）。"
-    + "⭐ 所持行の中央は「所持」という文字だけ——上の操作バー（デッキの枚数）と見分けるため、数字を2か所に出さない。"
+    "<b>第3版: 画像のバッジはやめ、タイルの下の「− 所持 2/4 ＋」に枚数を出す</b>。"
+    + "−／＋ で所持枚数を増減（0〜必要枚数）。中央の色で達成が分かる（0枚＝灰・一部＝金・達成＝緑地に「✅ 4/4」）。"
+    + "⭐ 上の操作バー（デッキの枚数「− 4 ＋」）と見分けるため、中央には必ず「所持」の語が付く（達成時は ✅）。"
     + "<br>先頭の「📦 所持状況」は枚数とメーターだけ。<b>「未達のみ表示」はスイッチ</b>（オンで青・「オン」表示・下に1行の注記）。"
     + "ゾーン見出しの「所持 10/12」と統計タブ先頭の所持状況は第1版のまま。"
     + "<br>⚠️ <b>必要枚数を所持より少なくすると、所持もそこまで切り詰める</b>（カードの −、または枚数の直接入力で試せる）。"
