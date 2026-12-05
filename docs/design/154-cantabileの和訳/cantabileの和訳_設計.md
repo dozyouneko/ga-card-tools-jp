@@ -6,7 +6,8 @@
 
 | 日付 | 版 | 内容 |
 |---|---|---|
-| 2026-12-05 | **1.1** | **訳語のユーザー確認 U1〜U6 を反映**（issue #154 のリードのコメント）。⭐ **U2: Casella は「カセラ」**（1.0 の既定「カゼッラ」は不採用）→ **terms `casella sings` の中核語は「カセラが歌う」・チャンピオン名は「カセラ、飛翔の歌い手／物憂げなリフレイン／天空の歌姫」・`[カセラボーナス]`・「カセラの◯◯」**。設計書・訳語表のすべての「カゼッラ」を置き換えた。⭐ **中核語が短くなったので §2-4 の衝突を測り直した（既訳の効果文・名前・`data/tl/*.js` 全文とも 0件・`corecheck.mjs` の `jpOnly: []`）**。U1 のほか8語・U3・U6 のほかは既定案のまま／**U4 は案A**（意味のある句は和訳・造語と音楽用語はカタカナ）／**U5 は案A**（「プロトコル／アウェイクン」）。バッチ計画・期待値（§8・§9 の数値）は不変 |
+| 2026-12-05 | **1.2** | **サブバッチ 1A（6514d06f）の確認事項 Q1〜Q3・逸脱2件に回答**（issue #154 の開発担当の進捗コメント）。⭐ **確定**: ボーナス表記は**半角 `[…]`**（§5-2 の指定・`TRANSLATION.md` の既定・全体の多数派。§6-1「PRD に揃える」は言い回しの話で括弧の字形は含まない＝§6-1 に明記）／`Automaton Ally Link` は **`オートマトンアライリンク`**（§5-4 に追加）／`Servitor`＝**サーヴィター**・`Neos Essence`＝**ネオス・エッセンス**（委任範囲・既訳の型）／一般語のカード名17枚は委任範囲として妥当。⚠️ **§5-3 の「Virgilian＝ウェルギリウスの」は 1.0 の設計担当の書き誤りで、既訳の根拠が無かった**（`Virgilian` はスナップショット全体で `Virgilian Prime` の名前にしか出ない）→ 訂正。⏳ **ユーザー確認待ち2件**: **U7 `Active Memory` を terms の10語目に足すか**（推奨: 足す・1B で）／**U8 `Virgilian Prime` の訳**（推奨: ウェルギリウス・プライム）。⭐ **U7 で足した場合の 1B の期待値を隔離ツリーで実測した**（§8-1: **58ファイル**＝45＋13。後続サブバッチの期待値は不変）。U2 の注記の誤記（「カセラ」は不採用→「カゼッラ」は不採用）を直した |
+| 2026-12-05 | 1.1 | **訳語のユーザー確認 U1〜U6 を反映**（issue #154 のリードのコメント）。⭐ **U2: Casella は「カセラ」**（1.0 の既定「カゼッラ」は不採用）→ **terms `casella sings` の中核語は「カセラが歌う」・チャンピオン名は「カセラ、飛翔の歌い手／物憂げなリフレイン／天空の歌姫」・`[カセラボーナス]`・「カセラの◯◯」**。設計書・訳語表のすべての「カゼッラ」を置き換えた。⭐ **中核語が短くなったので §2-4 の衝突を測り直した（既訳の効果文・名前・`data/tl/*.js` 全文とも 0件・`corecheck.mjs` の `jpOnly: []`）**。U1 のほか8語・U3・U6 のほかは既定案のまま／**U4 は案A**（意味のある句は和訳・造語と音楽用語はカタカナ）／**U5 は案A**（「プロトコル／アウェイクン」）。バッチ計画・期待値（§8・§9 の数値）は不変 |
 | 2026-12-05 | 1.0 | 初版（設計担当）。#153（4a5f209a）と同じスナップショット（`fetched_at` **2026-12-05T11:31:50.666Z**・2,791枚）で実測。**未訳 256枚**・新キーワード 9語・チャンピオン 10枚を確定し、**256枚を8つのサブバッチに機械的に割り当てた**（付録A）。⭐ **隔離ツリーで「仮訳」を8サブバッチぶん順に入れて生成器5本を回し、各サブバッチで変わるファイルの集合と件数を実測した**（§8）。訳語案はユーザー確認待ち（§5・§11） |
 
 ### 実装状況
@@ -14,7 +15,8 @@
 | 項目 | 状態 |
 |---|---|
 | §5 訳語（terms 9語・チャンピオン名・固有名詞・語族の規則） | ✅ **ユーザー確認済み**（1.1・§11 の U1〜U6） |
-| バッチ1（1A 27枚＋1B 31枚＝58枚・**12-11 より前に公開**） | ⏳ 実装待ち |
+| バッチ1（1A 27枚＋1B 31枚＝58枚・**12-11 より前に公開**） | ✅ **1A 実装済み（6514d06f・未push）**／⏳ 1B 実装待ち（⚠️ **U7 の決定を issue で受けてから着手**＝§8-1 の 1B 行が分岐する） |
+| U7 `Active Memory` を terms に足すか／U8 `Virgilian Prime` の訳 | ⏳ **ユーザー確認待ち**（§11。U8 は 1B に影響しない＝3B までに決まればよい） |
 | バッチ2（2A〜2D 141枚・12-11 の cron を取り込んでから） | ⏳ 実装待ち |
 | バッチ3（3A・3B 57枚） | ⏳ 実装待ち |
 | 完了条件: スナップショット全体の未訳 0（`和訳あり2791`） | ⏳ |
@@ -135,6 +137,10 @@ const clean = s => String(s || "").replace(/\*+/g, " ").replace(/\s+/g, " ").toL
 | K7 | `spirit dissonance` | **3** | `(At the beginning of the first main phase of the game, each player puts a card from their hand or memory on the bottom of their deck. Triggers only once per game, even if there are multiple champions with spirit dissonance.)` |
 | K8 | `song deck` | **15** | `(It's an unordered private deck consisting of a maximum of four different Song cards.)`／`A deck with this card in it unlocks the Song deck.` |
 | K9 | `unlockable` | **2** | `(Unlockable — This card can only be registered in an unlockable deck.)` |
+| ⏳ K10 | `active memory`（**1.2 で追加候補・U7**） | **13** | `(While paying for a memory cost, you may sacrifice this object to pay for 1 of that cost.)`／他のオブジェクトに与える形 `… have active memory. (While paying for a memory cost, you may sacrifice an object with active memory …)` |
+
+- ⚠️ **K10 は 1.0 の判定で漏れていた**（1A の実装中に開発担当が発見）。⭐ **英語に当たる13枚はすべて未訳（新規）**で、既訳カードは 0枚。**サブバッチの内訳: 1A `cpu-bot`／1B `casellas-poise`／2A 7枚（`ciriatto-turbine-overdroid` `cognoid-cycler` `cognoid-energizer` `cognoid-revitalizer` `hyperram-hydroid` `protocol-memory` `ram-droid`）／2B 3枚（`capacitor-core` `charred-reminder` `neos-essence`）／2D 1枚（`stirred-sentiments`）**。
+  ⚠️ **だから K10 を足すと D1 の「terms が後続バッチのページを動かさない」が崩れる**（後続の11ページが足したサブバッチで動く。ただし各ページは自分のサブバッチの集合に既に入っているので、**後続サブバッチの期待値は変わらない**＝§8-1 で実測）
 
 ⚠️ **「新語に見えて既訳だったもの」**（ここを間違えると #73 の再演）:
 
@@ -292,6 +298,10 @@ CBL > CBL 1st > CBLOS > CBLP > PD-HMO > PD-SKY > CBLEVP > ReC-MST > ReC-SKY
 | K7 | `spirit dissonance` | **`スピリット・ディソナンス（Spirit Dissonance）`** | 「ゲームの最初のメインフェイズの開始時に、各プレイヤーは自分の手札かメモリーからカードを1枚デッキの一番下に置く。このキーワードを持つチャンピオンが複数いても、ゲーム中に一度だけ誘発する。」 | U1 |
 | K8 | `song deck` | **`ソングデッキ（Song deck）`** | 「順序を持たない非公開のデッキで、異なるソングカード最大4枚で構成される。これを解放するカードを入れたデッキで使える。」 | U1 |
 | K9 | `unlockable` | **`アンロッカブル（Unlockable）`** | 「このカードはアンロッカブルデッキ（ソングデッキなど）にしか登録できない。」 | U1 |
+| ⏳ K10 | `active memory` | **`アクティブメモリー（Active Memory）`** | 「メモリーコストを支払う間、このオブジェクトをサクリファイスして、そのコストのうち1を支払ってよい。」 | ⏳ **U7（1.2）**。⭐ 既存 `floating memory`＝`フローティングメモリー（Floating Memory）` と同じ型 |
+
+- ⏳ **K10 は U7 で「足す」と決まった場合だけ、サブバッチ 1B で `"unlockable"` の行の後に足す**（1A に遡る作業は無い——`cpu-bot` の訳文は既に `**アクティブメモリー**` と書いてある）。⚠️ **U7 で別の中核語に決まったら、1B で `cpu-bot`（`data/tl/cbl.js`）の訳文もその字面に直す**。「足さない」と決まったら terms は9語のまま・訳文は `**アクティブメモリー**` のまま
+- ⭐ 中核語 `アクティブメモリー` の衝突: **既訳の効果文で 0件**（1A 後の `tl-effects.json` で出るのは `cpu-bot` だけ＝英語にキーがあるので `jpOnly` にならない）。既存 `memory`（メモリー）より長いので、ハイライトは長い方が優先される（`floating memory` と同じ）
 
 - ⭐ **キーは英語に `\b`＋前方一致で当たる**ので、`aria` は `aria counters` / `aria cost` の両方に、`devoted` は `devoted to Faust` にも当たる（設計担当が実測: 9語の当たる枚数は §2-3 の表のとおり）
 - 登録形式は既存に倣い `日本語（English）`。⚠️ **キーは小文字**
@@ -342,15 +352,18 @@ CBL > CBL 1st > CBLOS > CBLP > PD-HMO > PD-SKY > CBLEVP > ReC-MST > ReC-SKY
 | `spirit-of-dissonant-wind` | Spirit of Dissonant Wind | **不協和なる風の精霊** | 同上 |
 | `spirit-of-trials` | Spirit of Trials | **試練の精霊** | ⭐ `meta.subtypes.TRIAL` が「試練」 |
 
-- ✅ **U2 `Casella` の読み: カセラ**（**ユーザー決定 2026-12-05**。1.0 の既定案「カセラ」は不採用）
+- ✅ **U2 `Casella` の読み: カセラ**（**ユーザー決定 2026-12-05**。1.0 の既定案「カゼッラ」は不採用）
 - ⚠️ **3人の名前は効果文・他カード名（`Casella's …` 10枚・`[Casella Bonus]`）に大量に出る**ので、**バッチ1の前に確定する**
 - `[Beatrice Bonus]` / `[Casella Bonus]` / `[Lorraine Bonus]` は **`[ベアトリーチェボーナス]` / `[カセラボーナス]` / `[ロレインボーナス]`**（既訳 `[アリスボーナス]` 等の型・中黒なし・半角角括弧）
+  - ✅ **1.2 で確定: 半角のまま**（1A の逸脱報告への回答）。根拠: ①本節の明示 ②`TRANSLATION.md` が「ボーナス表記は**半角角括弧**を既定」と明記（全角は既訳に残っているだけ）③全体の多数派（ボーナス表記は全角を使うのが `prd*.js` `rdo*.js` `amb-alter.js` `rec-aur.js` の一部ファイルだけ）。⚠️ **§6-1 の「PRD に揃える」は言い回し（訳語・文型）の話で、括弧の字形は含まない**。`[レベル2以上]` 等の条件表記も半角。⭐ **表示の処理は括弧の字形を見ていない**（`shared/js` と `build-card-pages.mjs` にボーナス括弧の特別扱いは無い）ので、どちらでも画面は壊れない＝規約上の統一だけの問題
 
 ### 5-3. 固有名詞（⭐ 既訳があるものは確認不要）
 
 | 英語 | 訳 | 状態 |
 |---|---|---|
-| Beatrice / Forese / Sordelle / Statius / Harmonia / Azrael / Raziel / Rakko / Virelai / Elysian / Aenean / VelTech / DisCorp / Virgil（Virgilian） | ベアトリーチェ / フォレーゼ / ソルデル / スタティウス / ハルモニア / アズラエル / ラジエル / ラッコ / ヴィレライ / エリュシオン / アエネアン / ヴェルテック / ディスコープ / ウェルギリウス（ウェルギリウスの） | ✅ **既訳に従う**（`prd.js` / `rdo-ext.js` / `rdop.js` 等。#73 §2-2・§2-6〜2-8） |
+| Beatrice / Forese / Sordelle / Statius / Harmonia / Azrael / Raziel / Rakko / Virelai / Elysian / Aenean / VelTech / DisCorp / Virgil | ベアトリーチェ / フォレーゼ / ソルデル / スタティウス / ハルモニア / アズラエル / ラジエル / ラッコ / ヴィレライ / エリュシオン / アエネアン / ヴェルテック / ディスコープ / ウェルギリウス | ✅ **既訳に従う**（`prd.js` / `rdo-ext.js` / `rdop.js` 等。#73 §2-2・§2-6〜2-8）。Virgil は `prd-1st.js`「ウェルギリウス、改変された未来」 |
+| ⏳ Virgilian Prime | **案: ウェルギリウス・プライム**（1A の `protocol-virus` で引用済み） | ⏳ **U8（1.2）**。⚠️ **1.1 までの「Virgilian＝ウェルギリウスの」は根拠が無かった**（既訳にも #73 にも無い。`Virgilian` はスナップショット全体で `Virgilian Prime` にしか出ない）。代案: **ウェルギリアン・プライム**（`Aenean`→「アエネアン」と同じ形容詞のカタカナ音写）。⭐ **1B に影響しない**（引用するのは 1A の `protocol-virus` と 3B の本体だけ）。⚠️ **代案に決まったら、3B で `protocol-virus`（`data/tl/rec-mst.js`）の引用も直す** |
+| Servitor（トークン）/ Neos Essence（トークン） | **サーヴィター / ネオス・エッセンス** | ✅ **1.2 で確定**（委任範囲。既訳「ネオス・エレメンタル」の型・`v`＝ヴ）。1A の `beatrice-master-directive` / `programmatica-prime` で引用済み＝**2A（`servitor`）・2B（`neos-essence`）の名前はこれに揃える** |
 | Kizuna AI | **キズナアイ** | ✅ 確定（U3。実在の VTuber とのコラボ＝公式表記） |
 | Faust / Ganieda / Electra / Voxilis | ファウスト / ガニエダ / エレクトラ / ヴォクシリス | ✅ 確定（U3） |
 | Charon / Ciacco / Ciriatto / Geryon / Calcabrina / Malacoda / Lucan / Limbus / Cocytean / Cerberus | カロン / チャッコ / チリアット / ゲリュオン / カルカブリーナ / マラコーダ / ルカヌス / リンボ / コキュートスの / ケルベロス | 案（バッチ2・3）。⭐ **『神曲』の慣用（イタリア語・ラテン語読み）に揃える**。変えたいならバッチ2の前に |
@@ -370,6 +383,7 @@ CBL > CBL 1st > CBLOS > CBLP > PD-HMO > PD-SKY > CBLEVP > ReC-MST > ReC-SKY
 | `VelTech …`（人）／`…Tech …`（製品） | 人＝「ヴェルテックの◯◯」／製品＝「プラズマテック・ピストル」「フィルムテック・S」 | ✅ #73 §2-6・§2-7 |
 | `Aenean …` | 「アエネアンの◯◯」 | ✅ #73 §2-7 |
 | `Casella's …` | 「カセラの◯◯」 | U2 に従う |
+| `Automaton Ally Link`（新規19枚） | **`**オートマトンアライリンク**`**（中黒なしの連結） | ✅ **1.2 で確定**。既訳の `アライリンク` 21件・`ウォリアーウェポンリンク` `ソードウェポンリンク` `ユニットリンク` の型 |
 
 ---
 
@@ -380,6 +394,7 @@ CBL > CBL 1st > CBLOS > CBLP > PD-HMO > PD-SKY > CBLEVP > ReC-MST > ReC-SKY
 - ⚠️ **`TRANSLATION.md` は実データと食い違う箇所がある**（例: `load` は **`装填`** が正。`ロードする` は 0件）。
   ⭐ **迷ったら `grep` で既訳 `data/tl/*.js` の多数派を数え、それに従う**（#139 バッチ3 で実際に効いた）
 - ⭐ **とくに同じ世界観の PRD（`prd.js` / `prd-1st.js` / `prdp.js` / `prdsd.js` / `prddp.js`）の言い回しに揃える**
+  - ⚠️ **「言い回し」は訳語と文型のこと。括弧の字形は含まない**（PRD 系はボーナス・条件表記が全角 `［…］` だが、本件は §5-2 と `TRANSLATION.md` に従い**半角 `[…]`**。1.2 で確定）
 - `CARDNAME` → そのカードの日本語名を「」で囲む／`[REST]` → `[レスト]`／`[Class Bonus]` → `[クラスボーナス]`
 
 ### 6-2. フレーバーは訳さない
@@ -439,6 +454,7 @@ git status --short                                     # ⭐ 0件。1件でも�
 
 # (c) 訳を書く（付録Aのそのサブバッチの slug だけ。置き場は付録Aの「置き場」列）
 #     1A だけは data/translations.js の terms に §5-1 の9行も足す
+#     ⏳ 1B は U7＝足す と決まった場合だけ、terms に K10（active memory）の1行を足す（§5-1・§8-1）
 
 # (d) 生成器5本（順序固定）
 node scripts/gen-tl-json.mjs
@@ -502,7 +518,8 @@ export GA_SNAPSHOT_MAX_AGE_MIN=0
 | サブバッチ | 変わるファイル数 | カードページ | セットページ | data/ | 大会 |
 |---|---:|---|---|---|---:|
 | **1A** | **76** | **60** = 1A の27 ＋ ⚠️ **1B の31**（terms 9語を足すと、未訳の英語ページにも「このカードの用語」が出るため）＋ `powercell` `servitor`（関連カードに訳名が出る） | **6**: cbl cbl-1st cblp pd-sky rec-mst rec-sky | **10**: `tl/cbl.js` `tl/cbl-1st.js` `tl/cblp.js` `tl/pd-sky.js` `tl/rec-mst.js`（新設5）・`tl-names.json` `tl-effects.json` `en-effect-baseline.json` `card-meta-index.json` `translations.js` | 0 |
-| **1B** | **45** | **31** = 1B の31（追加なし） | **5**: cbl cbl-1st cblos pd-sky rec-sky | **9**: `tl/cblos.js` `tl/rec-sky.js`（新設2）・`tl/cbl.js` `tl/cbl-1st.js` `tl/pd-sky.js`・生成 JSON 4つ | 0 |
+| **1B**（U7＝足さない） | **45** | **31** = 1B の31（追加なし） | **5**: cbl cbl-1st cblos pd-sky rec-sky | **9**: `tl/cblos.js` `tl/rec-sky.js`（新設2）・`tl/cbl.js` `tl/cbl-1st.js` `tl/pd-sky.js`・生成 JSON 4つ | 0 |
+| ⏳ **1B**（**U7＝足す**・1.2） | **58** | **43** = 1B の31 ＋ ⚠️ **K10 の英語に当たる未訳以外の12枚**: `cpu-bot`（1A）・2A の7枚（`ciriatto-turbine-overdroid` `cognoid-cycler` `cognoid-energizer` `cognoid-revitalizer` `hyperram-hydroid` `protocol-memory` `ram-droid`）・2B の3枚（`capacitor-core` `charred-reminder` `neos-essence`）・2D の1枚（`stirred-sentiments`）（`casellas-poise` は 1B の31に含まれる） | **5**: 同上 | **10**: 上の9 ＋ `translations.js` | 0 |
 | **2A** | **47** | **39** = 2A の35 ＋ `beatrice-master-directive` `neos-essence` `powercell` `protocol-refactor` | **3**: cbl cbl-1st rec-mst | **5**: `tl/cbl.js`・生成 JSON 4つ | 0 |
 | **2B** | **57** | **48** = 2B の44 ＋ `delicious-pastry` `essence-accumulator` `essence-harvester` `evil-claw-calcabrina` | **4**: cbl cbl-1st pd-hmo pd-sky | **5**: `tl/cbl.js`・生成 JSON 4つ | 0 |
 | **2C** | **40** | **32** = 2C の31 ＋ `delicious-pastry` | **3**: cbl pd-hmo pd-sky | **5**: 同上 | 0 |
@@ -510,6 +527,7 @@ export GA_SNAPSHOT_MAX_AGE_MIN=0
 | **3A** | **46** | **33** = 3A の31 ＋ `crowds-favor` `delicious-pastry` | **5**: cbl-1st cblp pd-hmo pd-sky rec-sky | **8**: `tl/pd-hmo.js`（新設）・`tl/cbl-1st.js` `tl/cblp.js` `tl/pd-sky.js`・生成 JSON 4つ | 0 |
 | **3B** | **36** | **28** = 3B の26 ＋ `powercell` `servitor` | **2**: rec-mst rec-sky | **6**: `tl/rec-mst.js` `tl/rec-sky.js`・生成 JSON 4つ | 0 |
 
+- ⭐ **1.2 の実測（U7＝足す の行）**: HEAD（6514d06f＝1A 済み）を `git archive` で展開し、1B の31 slug に仮訳を入れて生成器5本→コミット→**terms に K10 の1行だけ足して生成器5本**を回すと、変わったのは **カードページ13（K10 の英語に当たる13枚ちょうど）＋ `translations.js`**。和訳あり 2593・`validate` exit 0・`en effect baseline in sync — 2598件`・`meta.subtypes` 161種・`card term highlights up to date — 2791 ページ / 2813 節`（不変）・用語解説 `アクティブメモリー（Active Memory）` が **13ページ**・`cpu-bot` の本文 `term-hl">アクティブメモリー` が **1**。⭐ **2A 以降の行は変わらない**（K10 の後続11ページはいずれも自分のサブバッチの「訳した slug」に既に入っている。§8-2 の数値も不変）
 - ⭐ **8サブバッチすべてで `validate` exit 0・`card term highlights up to date — 2791 ページ / 2813 節` 不変・`和訳あり` が §8-2 の値だった**（仮訳で実測）
 - ⭐ **カードページの「追加」は機械的に予測できる**: **訳した slug ＋ `references` / `referenced_by` に訳した slug を持つカード**（＝「関連カード」節に訳名が出る）。付録Bの `expect.mjs` で再現できる（⭐ **1A を除く7サブバッチで実測と完全一致**。1A は terms の波及で 1B の31枚が加わる）
 - ⚠️ **大会ページは 0 が正（発売前）**。⚠️ **バッチ2・3 は発売後なので、新カードが大会デッキに載り始めると増える**——⭐ **着手時に `expect.mjs` で測り直し、報告に「大会 N件」と書く**（チャンピオンを訳すのはバッチ1だけなので、大会一覧・順位表の可視テキストはバッチ2以降では動かない見込み）
@@ -590,6 +608,7 @@ export GA_SNAPSHOT_MAX_AGE_MIN=0
 | `スピリット・ディソナンス（Spirit Dissonance）` | **3** | 不協和なる精霊3枚 |
 | `ソングデッキ（Song deck）` | **15** | |
 | `アンロッカブル（Unlockable）` | **2** | `kizuna-ai-virtual-artist` `skyward-requiem` |
+| ⏳ `アクティブメモリー（Active Memory）`（**U7＝足す場合だけ**） | **13** | §2-3 の K10 の13枚。⚠️ **本文のハイライトは訳文が入ったサブバッチで出る**: **バッチ1の終わりは `cpu-bot` `casellas-poise` の2ページで1以上**（ほかの11ページは用語解説だけ・本文 0 が正）／2A・2B・2D でそれぞれのページが1以上になる |
 
 ⭐ 1.1 で中核語は確定（カセラが歌う ほか）。ページ数は英語ゲートで決まるので 1.0 から不変。
 
@@ -631,7 +650,7 @@ export GA_SNAPSHOT_MAX_AGE_MIN=0
 | # | 問い | 既定（1.0 の案） |
 |---|---|---|
 | **U1** | **terms 9語の中核語**（§5-1 の表）。⚠️ **中核語は訳文のゲートなので、公開後に変えると全訳文の字面を直すことになる** | 表のとおり。とくに迷う2つ: **K6 `devoted`** = 案 **ディヴォーテッド**（既訳の状態語 `ディスタント` `ハインダード` `エフェメラル` と同じカタカナ）／代案 **帰依**（「あなたがファウストに帰依しているなら」と読みやすい）。**K4 `on premiere`** = 案 **初演時**（`登場時` と同じ形）／代案 プレミア時 |
-| **U2** | **Casella の読み** | ✅ **カセラ**（1.0 の既定「カセラ」は不採用） |
+| **U2** | **Casella の読み** | ✅ **カセラ**（1.0 の既定「カゼッラ」は不採用） |
 | **U3** | **Kizuna AI ほか固有名詞**（§5-3） | **キズナアイ**（公式表記）・ファウスト・ガニエダ・エレクトラ・ヴォクシリス |
 | **U4** | **SONG の曲名7枚の訳し方**（§5-4） | **案A: 意味のある句は和訳・造語と音楽用語はカタカナ** |
 | **U5** | **`Protocol/…` 19枚の訳し方**（§5-4） | **案A: 「プロトコル／アウェイクン」（カタカナ音写）** |
@@ -645,6 +664,13 @@ export GA_SNAPSHOT_MAX_AGE_MIN=0
 | U4 | **案A**（意味のある句は和訳・造語と音楽用語はカタカナ） |
 | U5 | **案A**（「プロトコル／アウェイクン」＝すべてカタカナ・全角スラッシュ） |
 | U6 | 既定案のまま（ただしカセラ3枚は U2 に従う） |
+
+#### ⏳ 1.2 で追加したユーザー確認（1A の確認事項から）
+
+| # | 問い | 設計担当の推奨 | 影響 |
+|---|---|---|---|
+| **U7** | **`Active Memory` を terms の10語目に足すか**（中核語「アクティブメモリー」） | ⭐ **足す・サブバッチ 1B で**。理由: ①リマインダー文つきのキーワードで新規13枚に出る（K1〜K9 と同じ条件）②同系の既存 `floating memory`（フローティングメモリー）が terms にある ③**1B で足せば、公開されるバッチ1の中で `cpu-bot` と `casellas-poise` の用語解説が初めからそろう**（2A で足すと、バッチ1の公開から2A の公開まで2枚だけ用語解説が欠ける）④後続サブバッチの期待値は変わらない（§8-1 で実測） | **1B のファイル集合が 45 → 58**（§8-1）。足さない場合は 1B は 45 のまま |
+| **U8** | **`Virgilian Prime` の訳** | ⭐ **ウェルギリウス・プライム**（`Virgil` の既訳「ウェルギリウス」＋同じ製品名の型「プログラマティカ・プライム」。読んで Virgil の名だと分かる）／代案 **ウェルギリアン・プライム**（`Aenean`→「アエネアン」型の形容詞音写） | **1B に影響しない**。3B までに決まればよい（代案なら 3B で `protocol-virus` の引用も直す） |
 
 ### 未決事項（実装には影響しない）
 
@@ -1000,7 +1026,7 @@ const root = process.argv[2];
 const ctx = { window: {} }; vm.createContext(ctx);
 vm.runInContext(fs.readFileSync(path.join(root, "data/translations.js"), "utf8"), ctx);
 const terms = ctx.window.GA_I18N.terms;
-const KEYS = ["compiled", "casella sings", "aria", "on premiere", "finale", "devoted", "spirit dissonance", "song deck", "unlockable"];
+const KEYS = ["compiled", "casella sings", "aria", "on premiere", "finale", "devoted", "spirit dissonance", "song deck", "unlockable", "active memory"]; // "active memory" は U7＝足す場合だけ（足さなければ「terms に無い」と出る＝正）
 const e = JSON.parse(fs.readFileSync(path.join(root, "data/tl-effects.json"), "utf8")).e;
 const cards = JSON.parse(fs.readFileSync(path.join(root, "tmp/api-cache/cards-snapshot.json"), "utf8")).cards;
 const esc = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
@@ -1016,4 +1042,4 @@ for (const k of KEYS) {
 console.log(JSON.stringify(out, null, 1));
 ```
 
-設計時の出力（仮訳・全8サブバッチ投入後）: `en` は §2-3 の表と同じ（14 / 18 / 9 / 7 / 2 / 6 / 3 / 15 / 2）、**`jpOnly` は9語とも `[]`**
+設計時の出力（仮訳・全8サブバッチ投入後）: `en` は §2-3 の表と同じ（14 / 18 / 9 / 7 / 2 / 6 / 3 / 15 / 2）、**`jpOnly` は9語とも `[]`**。⏳ 1.2: `active memory` は（U7＝足す場合）**`en: 13, jpOnly: []`**（1B の仮訳＋K10 の隔離ツリーで実測）
