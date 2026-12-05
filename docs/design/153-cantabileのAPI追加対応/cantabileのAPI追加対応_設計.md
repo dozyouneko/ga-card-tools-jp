@@ -7,15 +7,17 @@
 | 日付 | 版 | 内容 |
 |---|---|---|
 | 2026-12-05 | 1.0 | 初版。2026-12-05 10:16 JST の cron（run `47460251912`・`4a2af5ed`）で新弾が公式APIに入ったのを受け、スナップショットを取り直して設計担当が実測。隔離ツリー3本（辞書なし／辞書あり／辞書あり＋既存の型の抜け）で差分ファイル数と破壊試験の期待値を確定 |
+| 2026-12-05 | 1.1 | **§6-1 V2 の件数の期待値を訂正**（開発担当の実装報告 §4・レビュー判定の確認事項1）。CBL 1st / CBLEVP / CBLP / ReC-MST / ReC-SKY は50件以下で1画面に収まるため、`searchStatus()` は `/ 全` を付けず **`N 件を表示`** になる（1.0 は `全 N 件` と書いていた＝CBLOS の行に自分で書いた規則を他の5件に当てていなかった）。設計担当が `vm` で本物の `searchStatus()` を読み、スナップショット（2,791枚）の prefix 別枚数を渡して9件とも独立に再現。⭐ 件数そのものは1.0から不変・実装は無変更。実装状況表を更新（§3・§4 は実装・レビュー合格済み `d86d4205`）。§10 の派生候補を起票案にした |
 
 ### 実装状況
 
 | 項目 | 状態 |
 |---|---|
-| §3-1 `meta.sets` に9行を追記 | ⏳ 実装待ち |
-| §3-2 `meta.subtypes` に3語を追記 | ⏳ 実装待ち |
-| §3-3 `meta.types` に3語を追記 | ⏳ 実装待ち（⚠️ ユーザーが範囲を狭められる＝§9 Q2） |
-| §4 生成物（`build:cards` ＋ `build-tournament-pages.mjs --no-scan`） | ⏳ 実装待ち |
+| §3-1 `meta.sets` に9行を追記 | ✅ 実装済み（`d86d4205`）・レビュー合格 |
+| §3-2 `meta.subtypes` に3語を追記 | ✅ 実装済み（`d86d4205`）・レビュー合格 |
+| §3-3 `meta.types` に3語を追記 | ✅ 実装済み（`d86d4205`）・レビュー合格（Q2 は既定どおり同梱） |
+| §4 生成物（`build:cards` ＋ `build-tournament-pages.mjs --no-scan`） | ✅ 実装済み（`d86d4205`・1,329ファイル）・レビュー合格 |
+| 最終承認 | ⏳ ユーザー判断（設計担当の適合確認は済み＝`設計確認_2026-12-05.md`） |
 | 本番公開（期限: 遅くとも 2026-12-11） | ⏳ ユーザー判断（承認後に `push待ち`） |
 | §7 発売日の `legality` 追従（V7） | ⏳ 2026-12-11・12-12 の朝（実装・レビューの範囲外） |
 
@@ -212,7 +214,7 @@
 | # | 項目 | 期待値 |
 |---|---|---|
 | **V1** | `meta.sets` の検査 | `npm run validate` exit 0・成功行 **`meta.sets covers all sets — 73件`**／`build:cards` の完走サマリに **`⚠ meta.sets 未登録のセット` の行が出ない**。⭐ 辞書なし（A）では exit 1・`UNREGISTERED SETS (meta.sets)` に `cbl cbl-1st cblevp cblos cblp pd-hmo pd-sky rec-mst rec-sky` の9件（設計時に実測済み） |
-| **V2** | トップの絞り込みの選択肢 | `#f-set` の **2〜10番目**（1番目は `エキスパンション（全て）`）が §3-1 の9ラベルと**この順で一字一句一致**し、**11番目が `Distorted Reflections Alter Ed.（DTR Alter）`**。デッキ構築の `fillSetSelect()` も同じ並び。検索語なしで選ぶと: CBL **`50 件を表示 / 全 178 件`**／CBL 1st `全 23 件`／CBLEVP `全 30 件`／CBLOS **`7 件を表示`**（全件が1画面なので `/ 全` は付かない）／CBLP `全 19 件`／PD-HMO `全 78 件`／PD-SKY `全 80 件`／ReC-MST `全 34 件`／ReC-SKY `全 36 件` |
+| **V2** | トップの絞り込みの選択肢 | `#f-set` の **2〜10番目**（1番目は `エキスパンション（全て）`）が §3-1 の9ラベルと**この順で一字一句一致**し、**11番目が `Distorted Reflections Alter Ed.（DTR Alter）`**。デッキ構築の `fillSetSelect()` も同じ並び。検索語なしで選ぶと: CBL **`50 件を表示 / 全 178 件`**／CBL 1st **`23 件を表示`**／CBLEVP **`30 件を表示`**／CBLOS **`7 件を表示`**／CBLP **`19 件を表示`**／PD-HMO **`50 件を表示 / 全 78 件`**／PD-SKY **`50 件を表示 / 全 80 件`**／ReC-MST **`34 件を表示`**／ReC-SKY **`36 件を表示`**。⭐ `/ 全 N 件` が付くのは **50件を超える3件（CBL・PD-HMO・PD-SKY）だけ**——`searchStatus()` は `total > shown` のときしか付けない（1.1 で訂正。1.0 は50件以下の5件にも `全 N 件` と書いていた） |
 | **V3** | セット一覧 | `cards/index.html` の先頭グループ `.asphodel/cantabile` の `cp-setlist` が **§3-1 の順に9ラベル**（`CBL 178枚 → CBL 1st 23枚 → CBLOS 7枚 → CBLP 19枚 → PD-HMO 78枚 → PD-SKY 80枚 → CBLEVP 30枚 → ReC-MST 34枚 → ReC-SKY 36枚`）。辞書なしでは素の prefix が英字順（`CBL, CBL 1st, CBLEVP, CBLOS, …`）。トップ `index.html` の静的セットリンクの先頭グループも同じ9ラベル・同じ順。⚠️ `'` は HTML で `&#39;` にエスケープされる（既存の `Heaven&#39;s Favored` と同じ）＝正常 |
 | **V4** | 列挙値の網羅（⭐ 索引を経由しない） | 下の §6-3 のスクリプトが **`2791枚 {}`** を出す（辞書なしでは `sets` 9件・`types` 3件・`subtypes` 3件）。⚠️ **`validate` の `meta.subtypes` 行（158種）はこの項目の根拠にならない**（B2） |
 | **V5** | 本件由来の差分 | §5 の C 列と**ファイル集合・件数が一致**（1,329）。加えて代表画像の実例: `cards/safeguard-amulet/index.html` の og:image が **`xwxIrafg5s.jpg`**（変更前 `oIqai7OB7E.jpg`）／`cards/chromatic/` が **`tFIlwPNXMD.jpg`**（CBLOS 版。変更前 `v1RKVjQW7D.jpg`）／`cards/beatrice-cybernetic-catalyst/` が **`d8TxoP4Poz.jpg`**（CBL r1。変更前 ReC-MST 版 `JLXiWnvIT8.jpg`）。大会デッキの `safeguard-amulet` のタイルも `xwxIrafg5s.jpg` |
@@ -351,3 +353,5 @@ B 列（`MASTERY`/`STATUS` なし）`2791枚 {"types":["MASTERY","STATUS"]}`／*
 - **`meta.types` と `meta.subtypes` の検査を「スナップショット由来」にする**: いまの `validate` は `meta.types` を見ず、`meta.subtypes` は索引（翻訳済み slug）しか見ない。
   ⭐ `meta.rarities` の検査と同じく**スナップショットから全値を観測**すれば、`MASTERY`/`STATUS` のような長期の抜けと `SONG` のような地雷を当日に止められる。
   ⚠️ スナップショットが無いときはスキップ（`meta.rarities` と同じ流儀）。**#153 の完了後に起票を検討**
+- ⭐ **1.1（2026-12-05）: 起票が妥当と判断し、起票案にした** → `docs/design/未採番-型とサブタイプ辞書の検査/起票案_2026-12-05_型とサブタイプ辞書の検査.md`。
+  ⚠️ **`gh issue create` はリードがユーザーに確認してから**（投函直前に症状を実測で再現させること）
