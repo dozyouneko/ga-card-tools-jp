@@ -1,0 +1,1005 @@
+# #154 cantabile の和訳 設計書
+
+**呼び名「cantabile の和訳」**／issue #154（`enhancement` / `着手可` / `大規模`）／起票案 `起票案_2026-12-03_cantabileの和訳.md`（同フォルダ）
+
+## 改版履歴
+
+| 日付 | 版 | 内容 |
+|---|---|---|
+| 2026-12-05 | 1.0 | 初版（設計担当）。#153（4a5f209a）と同じスナップショット（`fetched_at` **2026-12-05T11:31:50.666Z**・2,791枚）で実測。**未訳 256枚**・新キーワード 9語・チャンピオン 10枚を確定し、**256枚を8つのサブバッチに機械的に割り当てた**（付録A）。⭐ **隔離ツリーで「仮訳」を8サブバッチぶん順に入れて生成器5本を回し、各サブバッチで変わるファイルの集合と件数を実測した**（§8）。訳語案はユーザー確認待ち（§5・§11） |
+
+### 実装状況
+
+| 項目 | 状態 |
+|---|---|
+| §5 訳語（terms 9語・チャンピオン名・固有名詞・語族の規則） | ⏳ **ユーザー確認待ち**（§11 の U1〜U6）。確認が済むまで `実装待ち` を付けない |
+| バッチ1（1A 27枚＋1B 31枚＝58枚・**12-11 より前に公開**） | ⏳ 実装待ち（訳語確認後） |
+| バッチ2（2A〜2D 141枚・12-11 の cron を取り込んでから） | ⏳ 実装待ち |
+| バッチ3（3A・3B 57枚） | ⏳ 実装待ち |
+| 完了条件: スナップショット全体の未訳 0（`和訳あり2791`） | ⏳ |
+
+---
+
+## 0. ⚠️ 着手前に必ず読む（開発担当）
+
+| # | 読む場所 | なぜ |
+|---|---|---|
+| (1) | **§6 訳文の書き方** | ⭐ **`TRANSLATION.md` と既訳 `data/tl/*.js` が食い違ったら、既訳の実績を優先する**（#145 が未解決。`load` は `装填`）。**フレーバーは訳さない**（ユーザー決定） |
+| (2) | **§5-1 terms 9語** | ⚠️ **中核語（`jp` の「（」より前）は「訳文側のゲート」兼「ハイライトする文字列」**。訳文に中核語の字面をそのまま書かないとハイライトが出ない（§5-1-c） |
+| (3) | **§7 手順** | ⭐ **生成器は5本**（`en-effect-baseline.mjs --sync` を含む）。⭐ **`export GA_SNAPSHOT_MAX_AGE_MIN=0`**（前置きの代入は1コマンドにしか効かない） |
+| (4) | **§7-3 発売日 12-11 との関係** | ⚠️ **バッチ1は 12-05 のスナップショットのまま回し、12-11 より前に公開する**。**バッチ2の着手は 12-11 の cron を pull してスナップショットを取り直してから** |
+| (5) | **§8 期待されるファイル** | ⭐ **サブバッチごとに「変わるべきファイル」を実測で確定してある**。違ったら止めて報告する |
+
+---
+
+## 1. 目的と範囲
+
+新弾 **.asphodel/cantabile**（発売 2026-12-11）の**新規カード 256枚**を和訳する（ユーザー決定: メインセットは全カードを訳す）。
+未訳カードは **日本語モードの検索に出ない**（メタ索引は訳のある slug だけを載せる）ので、**発売日にチャンピオンと新キーワードのカードが検索できる**ことを第一の目標にする。
+
+### やること
+
+- 256枚の **名前（`name`）と効果（`effect`）** を `data/tl/*.js`（§3 の8ファイル・すべて新設）に書く
+- 新キーワード **9語を `data/translations.js` の `terms` に足す**（#153 の決定: 訳語と同時に足す）
+- 生成物（`data/tl-*.json`・`data/en-effect-baseline.json`・カード/セットページ・メタ索引・大会ページ）を再生成してコミットする
+- **バッチごとに公開する**（ユーザー決定）。発売日より前にバッチ1を出す
+
+### やらないこと
+
+- ⚠️ **フレーバーは訳さない**（ユーザー決定。`flavor:` キーを書かない。英語のフレーバーがそのまま出るのが正）。方針の明記は #145 で行う
+- ⚠️ **`TRANSLATION.md` の修正**（#145）・**区切り記号の統一**（#149）・**既存の `terms` の言い換え**はしない
+- 再録 129枚は訳さない（slug が同じ＝既訳がそのまま出る）
+- 12-11 の `legality` 反転（🚫 使用禁止 の解除）は**和訳バッチでは扱わない**（cron が追従する。§7-3）
+
+---
+
+## 2. 実測（2026-12-05・設計担当）
+
+スナップショット `tmp/api-cache/cards-snapshot.json`（`fetched_at` **2026-12-05T11:31:50.666Z**・**2,791枚**）。
+⭐ **この時点の HEAD（4a5f209a）＝ `origin/main` を `git archive` した隔離ツリーで生成器5本を回すと、差分は `data/tournaments/index.json` の `updatedAt` 1行だけ**（＝HEAD の生成物はこのスナップショットから作られている。ドリフト 0）。
+
+### 2-1. 未訳枚数（`isTranslated()` と同じ基準＝`data/tl-names.json` にキーが無い slug）
+
+| 指標 | 値 |
+|---|---:|
+| スナップショット全体の未訳 | **256枚**（⭐ **すべて新弾 9 prefix のどれかに入る新規カード**。既存 prefix の取りこぼしは **0**） |
+| `data/tl-names.json` のキー数 | 2,557（カード 2,535＋裏面等） |
+| `build-card-pages.mjs` の完走サマリ | `カード2791ページ(和訳あり2535)` |
+| `en effect baseline in sync` | `2540件（訳 2540 / 基準 2540）` |
+
+**prefix 別の未訳**（1枚が複数 prefix に入るので**足しても 256 にならない**＝足すと 317）:
+
+| prefix | 未訳（重複あり） | **主 prefix で1枚1つに割り当てた数**（§3 の優先順） |
+|---|---:|---:|
+| `CBL` | 172 | **172** |
+| `CBL 1st` | 23 | **10** |
+| `CBLOS` | 7 | **4** |
+| `CBLP` | 19 | **19** |
+| `PD-HMO` | 12 | **4** |
+| `PD-SKY` | 31 | **11** |
+| `CBLEVP` | 0 | 0（再録のみ） |
+| `ReC-MST` | 27 | **23** |
+| `ReC-SKY` | 26 | **13** |
+| **計** | 317 | **256** |
+
+⚠️ **進捗を「317枚中◯枚」と数えない。正は 256**（#73 §1-2 と同じ罠）。
+
+### 2-2. タイプ別とチャンピオン
+
+| タイプ | 枚数 | | タイプ | 枚数 |
+|---|---:|---|---|---:|
+| ACTION | 78 | | UNIQUE/PHANTASIA | 8 |
+| ALLY | 60 | | UNIQUE/ALLY | 8 |
+| PHANTASIA | 26 | | ITEM | 8 |
+| REGALIA/ITEM | 19 | | GREATER BOON / LESSER BOON | 7 / 7 |
+| **CHAMPION** | **10** | | UNLOCKABLE/ACTION | 7 |
+| その他（ATTACK 4・UNIQUE/DOMAIN 4・UNIQUE/PHANTASIA/ALLY 3・REGALIA/ALLY 3・DOMAIN・TOKEN/PHANTASIA・PHANTASIA/DOMAIN・TOKEN/ALLY 各1） | 18 | | | |
+
+**チャンピオン 10枚**（すべて主 prefix `CBL`）:
+
+| Lv | slug | 英語名 | クラス / 属性 |
+|---:|---|---|---|
+| 1 | `beatrice-program-architect` | Beatrice, Program Architect | TAMER / NORM |
+| 2 | `beatrice-cybernetic-catalyst` | Beatrice, Cybernetic Catalyst | TAMER / NORM |
+| 3 | `beatrice-master-directive` | Beatrice, Master Directive | TAMER / NEOS |
+| 1 | `casella-volant-songstress` | Casella, Volant Songstress | CLERIC / NORM |
+| 2 | `casella-wistful-refrain` | Casella, Wistful Refrain | CLERIC / NORM |
+| 3 | `casella-skys-cantatrice` | Casella, Sky's Cantatrice | CLERIC / ARCANE |
+| 0 | `spirit-of-dissonant-fire` | Spirit of Dissonant Fire | SPIRIT / FIRE |
+| 0 | `spirit-of-dissonant-water` | Spirit of Dissonant Water | SPIRIT / WATER |
+| 0 | `spirit-of-dissonant-wind` | Spirit of Dissonant Wind | SPIRIT / WIND |
+| 0 | `spirit-of-trials` | Spirit of Trials | SPIRIT / NORM |
+
+- 新規カードに**裏面（`other_orientations`）を持つものは 0枚**（＝メタ索引の個別取得・`f` の畳み込みは増えない）
+
+### 2-3. 新キーワード — ⭐ **9語**
+
+⚠️ **太字 `**` を除去してから突き合わせた**（CLAUDE.md「環境の注意」。#73 は怠って `buff counter` を新語と誤判定した）:
+
+```js
+const clean = s => String(s || "").replace(/\*+/g, " ").replace(/\s+/g, " ").toLowerCase();
+```
+
+256枚の英語効果文から太字スパンを全部取り出し、既訳 `terms`（**135キー**）に `\b`＋前方一致で当たらないものを人が読んで判定した。
+**「英語に当たるカード数」はスナップショット全体（2,791枚）で数えた**——⭐ **9語とも、当たるのは未訳カードだけ（既訳カードは 0枚）**。
+
+| # | 英語（`terms` のキー） | 英語に当たる枚数 | 根拠になる文面（リマインダー文） |
+|---|---|---:|---|
+| K1 | `compiled` | **14** | `(You may activate compiled cards from your banishment.)` |
+| K2 | `casella sings` | **18** | `(You may copy a Song card from your Song deck and activate that copy. If you do, turn the copied card face up if it's face down.)` |
+| K3 | `aria`（aria counter / aria cost） | **9** | `(Remove two aria counters from your champion to pay for this card's aria cost.)`／Casella Lv1 `If you would empower an amount, you may put that many aria counters on Casella instead.` |
+| K4 | `on premiere` | **7** | `(Trigger this ability when you activate "CARDNAME" for the first time each game.)` |
+| K5 | `finale` | **2** | 能力語 `***Finale —***`（リマインダー文なし。2枚とも `If there are four or more face up cards in your Song deck, …`） |
+| K6 | `devoted`（devoted to Faust を含む） | **6** | `(A player is devoted as long as they have two or more boons from the same god or aspect in their pantheon.)`／`(A player is devoted to Faust as long as they have two or more of Faust's boons in their pantheon.)` |
+| K7 | `spirit dissonance` | **3** | `(At the beginning of the first main phase of the game, each player puts a card from their hand or memory on the bottom of their deck. Triggers only once per game, even if there are multiple champions with spirit dissonance.)` |
+| K8 | `song deck` | **15** | `(It's an unordered private deck consisting of a maximum of four different Song cards.)`／`A deck with this card in it unlocks the Song deck.` |
+| K9 | `unlockable` | **2** | `(Unlockable — This card can only be registered in an unlockable deck.)` |
+
+⚠️ **「新語に見えて既訳だったもの」**（ここを間違えると #73 の再演）:
+
+| 太字スパン | 正体 |
+|---|---|
+| `**buff**`（20枚） | `**buff** counter` の一部。`terms["buff counter"]` が既にある |
+| `**static**`（4枚） | `terms["static counter"]`（スタティックカウンター）が既にある（PRD で追加） |
+| `**training**`（3枚） | `terms["training counter"]`（修練カウンター）が既にある |
+| `**On Champion Hit:**`（2枚） | `on hit` に語が挿入された既知の型（訳文に「ヒット時」が出れば訳文ゲートで拾われる） |
+| `**Aenean Progression**`（1枚） | PRD の既訳「アエネアン・プログレッション」。⭐ **形容詞なので `terms` には入っていない（#73 §2-2 の決定）＝足さない** |
+| `**Beatrice Lineage**` / `**Casella Lineage**` | `terms["lineage"]`（リネージュ）に当たる。⭐ **`dante lineage` のような個別キーは足さない**（#73 の `Dante Lineage` は既存の Tristan/Lorraine 型に揃えたもの。今回は判断材料が無いので増やさない） |
+| `x` `d6` `lv` `(2):` `[rest]:` など | 太字のコスト表記・変数。キーワードではない |
+
+### 2-4. 中核語の衝突（⭐ #139 の `マーク` →「テイ**マーク**ラス」の型）
+
+§5-1 の中核語案を、**既訳の効果文 2,540件**（`data/tl-effects.json` の `e`）で `includes` した結果:
+
+| 中核語案 | 既訳の効果文での出現 |
+|---|---:|
+| `コンパイル済み` / `カゼッラが歌う` / `アリア` / `初演時` / `フィナーレ` / `ディヴォーテッド` / `スピリット・ディソナンス` / `ソングデッキ` / `アンロッカブル` | **すべて 0件** |
+| （参考）`帰依` / `献身` / `カゼッラ` / `ソング` / `プロトコル` | 0 / 0 / 0 / 0 / 0 |
+
+- ⭐ 既存 `terms` の中核語との包含関係も無い（例: `アンロッカブル` は `アンブロッカブル` の部分列ではない）
+- ⚠️ **新しく書く訳文どうしの衝突は、書いてみるまで分からない**（例: カード名に「フィナーレ」を含めると、そのカード名を引用する他カードの訳文で用語が拾われる）→ **V6-b のスクリプトで毎サブバッチ測る**
+
+### 2-5. 命名リスクの高い語族
+
+| 語族 | 枚数 | バッチ1に入る数 | 規則の出所 |
+|---|---:|---:|---|
+| `Protocol/…`（PROGRAM の PHANTASIA） | **19** | 2 | ⚠️ **前例なし**→ §5-4 U5 |
+| DisCorp 等のオートマトン（`…Droid` `…Biroid` `…Hydroid` `…Quadroid` `…Bot` `Cognoid …` `Evil Claw-…` ほか） | **34** | 2 | `…Droid` は #73 §2-7 の確定ルール／`Cognoid` `Evil Claw` は前例なし→ §5-4 |
+| 神曲の人名・地名（Charon・Ciacco・Ciriatto・Geryon・Statius・Lucan・Limbus・Cocytean・Calcabrina・Malacoda ほか） | **22** | 3 | 既訳あり: ベアトリーチェ・スタティウス・フォレーゼ・ソルデル・ハルモニア・アズラエル・ラジエル・ラッコ・ヴィレライ（§5-3） |
+| `Casella's …` / `Cantatrice` / `Songstress` / `Volant` | 10 | **10** | §5-2 |
+| 楽曲語（Scherzo・Refrain・Allegro・Cadenza・Oratorio・Requiem・Vivace・Ballad・Hymn・Prelude・Encore・Finale・Melody） | 18 | 13 | 既訳「共鳴のフーガ」「魅惑のフィナーレ」＝**音楽用語はカタカナ・修飾語は和訳** |
+| Boon（Greater / Lesser） | 14 | 0 | #73 §2-8 の確定パターン（**「Xの大いなる恩恵」「Xの小さな恩恵」**） |
+| `Spirit of …` | 4 | **4** | 既訳「幸運なる炎の精霊」「静穏なる水の精霊」（§5-2） |
+| `VelTech …` / `…Tech` | 7 | 0 | #73 §2-6・§2-7（**人＝「ヴェルテックの◯◯」／製品＝ブランド＋「・」＋カタカナ**） |
+| `Aenean …` | 5 | 0 | #73 §2-7（**「アエネアンの◯◯」**） |
+| `Elysian …` | 3 | 0 | #73 §2-2（**エリュシオン**） |
+| `Essence …` | 4 | 0 | 前例に従う（委任範囲） |
+| SONG（UNLOCKABLE の曲名7枚） | 7 | **7** | ⚠️ **前例なし**→ §5-4 U4 |
+
+### 2-6. 新サブタイプ・新タイプを持つカード（#153 で辞書に追記済み）
+
+| 辞書 | 訳語（#153） | 該当カード |
+|---|---|---|
+| `meta.subtypes.SONG` | ソング | `aiss-yustera` `angel-in-disguise` `chromatic` `let-my-thunder-be-heard` `re-spark` `skyward-requiem` `sweet-pink-parfait`（7枚・すべてバッチ1） |
+| `meta.subtypes.PROGRAM` | プログラム | `contrapasso-sequence` `kizuna-ai-virtual-artist` `singularity-directive` と `protocol-*` 19枚（22枚） |
+| `meta.subtypes.SIGNATURE` | シグネチャー | `foreses-confession` `sordelles-optimization`（2枚） |
+| `meta.types.UNLOCKABLE` | アンロッカブル | SONG の7枚と同じ |
+
+- ⭐ **#153 の訳語はそのまま使う**（「ソングカード」「プログラムカード」＝既訳 `prd-1st.js` に「プログラムカード」の実績あり）。⚠️ **訳文で別の語を使うなら `meta.subtypes` も同じコミットで直す**（`highlightSubtypes()` がカード自身のサブタイプの訳語を本文でハイライトする）——**本設計では変えない**
+- ⭐ **訳を入れると `validate` の `meta.subtypes covers all subtypes` が 158種 → 161種になる**（索引に SONG / PROGRAM / SIGNATURE が初めて載る。§8 で実測）
+
+### 2-7. その他の起点の値
+
+| 指標 | 値 |
+|---|---|
+| 英語フレーバーを持つ新規カード（`card.flavor` と `editions[].flavor` の両方・trim 後） | **102枚**（⭐ **訳さない**＝英語のまま出るのが正） |
+| 静的カードページで `🚫 使用禁止` を含む | **262ページ**（新規 231＋既存 31。#153 §7-1 と一致）。⭐ **バッチ1では不変が正**（訳しても `legality` は変わらない） |
+| 大会デッキ（`tournaments/*/decks.html`）に新規 256枚のどれかが載っている大会 | **0件**（発売前） |
+| `validate` の `card term highlights up to date` | `2791 ページ / 2813 節`（⭐ **未訳ページも節を持つので、訳しても数は動かない**＝§8 で実測） |
+
+---
+
+## 3. ファイル分割と振り分け
+
+**主 prefix ごとに8ファイルを新設**する（#73 §2-5 の流儀。既存 `prd.js` / `prd-1st.js` / `rec-aur.js` / `rdopd.js` に倣う）:
+
+| ファイル | 主 prefix | 枚数 |
+|---|---|---:|
+| `data/tl/cbl.js` | CBL | 172 |
+| `data/tl/cbl-1st.js` | CBL 1st | 10 |
+| `data/tl/cblos.js` | CBLOS | 4 |
+| `data/tl/cblp.js` | CBLP | 19 |
+| `data/tl/pd-hmo.js` | PD-HMO | 4 |
+| `data/tl/pd-sky.js` | PD-SKY | 11 |
+| `data/tl/rec-mst.js` | ReC-MST | 23 |
+| `data/tl/rec-sky.js` | ReC-SKY | 13 |
+| **計** | | **256** |
+
+⚠️ **振り分けの優先順（必ず守る）**: 1枚が複数 prefix に入るので、**次の順で最初に当たった1ファイルにだけ書く**＝ `meta.sets` の並び（#153 §3-1）と同じ:
+
+```text
+CBL > CBL 1st > CBLOS > CBLP > PD-HMO > PD-SKY > CBLEVP > ReC-MST > ReC-SKY
+```
+
+- **同じ slug を2ファイルに書かない**（`data/tl/*.js` はファイル名の昇順で読まれ後勝ち）
+- `cblevp.js` は作らない（未訳 0）。`index.html` の編集は不要（`data/tl/` はファイル名昇順で自動的に読まれる）
+- ⭐ **各 slug の置き場は付録Aの「置き場」列が正**
+- ファイル冒頭のコメントは既存（`dtr-alter.js` / `prd-1st.js`）の形に倣う（セット名・振り分け規則・本設計書への参照）
+
+---
+
+## 4. バッチ計画
+
+### 4-1. 公開単位（バッチ）とサブバッチ
+
+| バッチ（**公開単位**） | サブバッチ | 枚数 | 選び方（⭐ **付録Aが正**。下は再現手順） | いつ |
+|---|---|---:|---|---|
+| **バッチ1** | **1A** | **27** | `types` に `CHAMPION`（10）**または** 英語効果文に `compiled` / `devoted`（17） | ⭐ **12-11 より前に公開** |
+| | **1B** | **31** | 1A 以外で、英語効果文に K2〜K5・K7〜K9（`casella sings` `aria` `on premiere` `finale` `spirit dissonance` `song deck` `unlock`）のどれかを含む | 同上 |
+| **バッチ2** | **2A** | **35** | 残りの主 prefix `CBL` のうち **語族1**: `protocol-*`／`subtypes` に `AUTOMATON` を持つ ALLY・REGALIA | 12-11 の cron を取り込んでから |
+| | **2B** | **44** | 残りの `CBL` のうち **語族2**（`aenean-` / `veltech` / `tech` / `essence` / 神曲の人名・地名 23枚）＋ 語族外を slug の辞書順に先頭から 21枚 | |
+| | **2C** | **31** | 語族外の続き（辞書順） | |
+| | **2D** | **31** | 語族外の残り（辞書順） | |
+| **バッチ3** | **3A** | **31** | 主 prefix が `CBL 1st` / `CBLP` / `PD-HMO` / `PD-SKY` の残り（Boon 14枚を含む） | |
+| | **3B** | **26** | 主 prefix が `ReC-MST` / `ReC-SKY` の残り（`protocol-*` 8枚を含む） | |
+| | | **256** | | |
+
+- ⭐ **バッチ1 は「新キーワードを英語に含むカード」を1枚残らず含む**（9語とも、英語に当たるカードはすべてバッチ1）。
+  ⇒ **terms 9語を足して変わるページは、すべてバッチ1のページ**（＝後続バッチは terms を触らない）
+- ⭐ **1サブバッチ 44枚以下**（#73 のパイロットで 44枚が1ターンで完走）
+- 命名リスクの高い語族は規則を §5-4 で先に決めるので、**サブバッチが分かれても割れない**（⚠️ 割れたら §5 に追記してから進める）
+
+### 4-2. 実装・レビュー・公開の回し方
+
+| 単位 | 開発担当 | レビュー | 公開 |
+|---|---|---|---|
+| バッチ1 | 1A → 1B を**サブバッチごとに1コミット**（各コミットで `validate` exit 0）。1A の後に進捗コメント、1B の後に実装報告＋`レビュー待ち` | **バッチ1をまとめて1回**（58枚） | 設計担当が承認（→ 継続）＋`push待ち` → **ユーザーが 12-11 より前に push** |
+| バッチ2 | 2A → `レビュー待ち`（**語族の規則を先に固めるため単独でレビュー**）／2B → 2C → 2D をまとめて `レビュー待ち` | 2A で1回・2B〜2D で1回 | 2D の承認後に `push待ち` |
+| バッチ3 | 3A → 3B → `レビュー待ち` | 1回 | 承認（→ 完了）＋`push待ち` → push 後クローズ |
+
+- ⚠️ **`push待ち` の間は次のバッチを始めない**（CLAUDE.md:「push待ち が残っているうちに次の実装をコミットすると、そのバッチだけを公開する手段が無くなる」）。
+  ⭐ push の後、**リード（または設計担当）が `実装待ち` を付け直して次のバッチへ**
+- ⭐ **進捗コメント**（サブバッチの途中）: コミットハッシュ・訳した枚数・V1〜V3 の値・判断に迷った語（**勝手に決めず確認事項に書く**）
+- ⚠️ **差し戻し・確認待ちで止まったら、そのバッチの残りに進まない**（語の割れが後で増える）
+
+### 4-3. 訳文の作成主体（#73 §2-1 と同じ例外）
+
+**設計担当が新キーワード・チャンピオン名・語族の規則を確定し（§5）、訳文そのものは開発担当が書く**。
+⚠️ **例外の範囲は「§5・§6 に機械的に従って書ける訳文」に限る**。新しい固有名詞の定訳が無い・既訳と矛盾する・§5 に無い語族が2枚以上に出る、といった**判断が要るものは勝手に決めず issue の確認事項に書く**。
+⭐ ただし **1枚にしか出ない語の創作的な訳出（例: 一般語のカード名）は委任範囲**（#73 と同じ）。
+
+---
+
+## 5. 訳語（⭐ **ユーザー確認の対象**）
+
+### 5-1. terms に足す 9語
+
+#### 5-1-a. 案
+
+`data/translations.js` の `terms` の末尾（`"root counter"` の後）に、次の9行を足す。**`desc` はリマインダー文と効果文から読み取れることだけを書く**（公式APIに用語定義は無い＝`/keywords` 等は 404）。
+
+| # | キー | `jp`（**中核語**は「（」より前） | `desc`（案） | 確認 |
+|---|---|---|---|---|
+| K1 | `compiled` | **`コンパイル済み（compiled）`** | 「この状態で追放されたカードは、あなたの追放領域から起動してよい。」 | **U1** |
+| K2 | `casella sings` | **`カゼッラが歌う（Casella sings）`** | 「あなたのソングデッキにあるソングカード1枚をコピーし、そのコピーを起動してよい。そうしたなら、コピー元のカードが裏向きなら表向きにする。」 | **U1・U2** |
+| K3 | `aria` | **`アリア（aria counter）`** | 「アリアカウンター。アリアコストを持つカードは、あなたのチャンピオンからこのカウンターを取り除いてそのコストを支払う。」 | U1 |
+| K4 | `on premiere` | **`初演時（On Premiere）`** | 「各ゲームで、そのカードを初めて起動したときに誘発する効果。」 | U1 |
+| K5 | `finale` | **`フィナーレ（Finale）`** | 「この見出しに続く条件を満たしていれば、その効果を得る。」（⚠️ 定義のリマインダー文は無いので一般化しない） | U1 |
+| K6 | `devoted` | **`ディヴォーテッド（devoted）`** | 「パンテオンに同じ神またはアスペクトの恩恵を2枚以上持つ限り、そのプレイヤーはディヴォーテッドである。特定の神を指定するもの（例: ファウストにディヴォーテッド）は、その神の恩恵を2枚以上持つ限り満たす。」 | **U1** |
+| K7 | `spirit dissonance` | **`スピリット・ディソナンス（Spirit Dissonance）`** | 「ゲームの最初のメインフェイズの開始時に、各プレイヤーは自分の手札かメモリーからカードを1枚デッキの一番下に置く。このキーワードを持つチャンピオンが複数いても、ゲーム中に一度だけ誘発する。」 | U1 |
+| K8 | `song deck` | **`ソングデッキ（Song deck）`** | 「順序を持たない非公開のデッキで、異なるソングカード最大4枚で構成される。これを解放するカードを入れたデッキで使える。」 | U1 |
+| K9 | `unlockable` | **`アンロッカブル（Unlockable）`** | 「このカードはアンロッカブルデッキ（ソングデッキなど）にしか登録できない。」 | U1 |
+
+- ⭐ **キーは英語に `\b`＋前方一致で当たる**ので、`aria` は `aria counters` / `aria cost` の両方に、`devoted` は `devoted to Faust` にも当たる（設計担当が実測: 9語の当たる枚数は §2-3 の表のとおり）
+- 登録形式は既存に倣い `日本語（English）`。⚠️ **キーは小文字**
+- ⚠️ **既存のキーと重ねない**（`buff counter` 等を書き足さない）。⭐ **足すのは9行だけ**
+
+#### 5-1-b. 訳文での使い方（⭐ **中核語の字面をそのまま書く**）
+
+| 英語 | 訳文の型 |
+|---|---|
+| `Banish … from your hand and/or memory **compiled**.` | 「…を**コンパイル済み**で追放する。」 |
+| `**compiled** cards` / `a **compiled** Program card` | 「**コンパイル済み**のカード」「**コンパイル済み**のプログラムカード」 |
+| `**Casella sings**.` / `…, **Casella sings**.` | 「**カゼッラが歌う**。」「…、**カゼッラが歌う**。」 |
+| `put that many **aria** counters` / `**aria** cost` | 「その数の**アリア**カウンターを置く」「**アリア**コスト」 |
+| `**On Premiere:** …` | 「**初演時：** …」（既訳「**登場時：**」と同じ形） |
+| `***Finale —*** If …` | 「**フィナーレ**——…」（⭐ **既訳ハーモナイズの多数派 `**ハーモナイズ**——` に揃える**＝§6-3） |
+| `If you are **devoted**` / `As long as you are **devoted to Faust**` | 「あなたが**ディヴォーテッド**なら」「あなたが**ファウストにディヴォーテッド**である限り」 |
+| `**Spirit Dissonance** *(…)*` | 「**スピリット・ディソナンス** *（…）*」 |
+| `your **Song deck**` / `unlocks the Song deck` | 「あなたの**ソングデッキ**」「…は**ソングデッキ**をアンロックする」 |
+| `an unlockable Song card` / `*(Unlockable — …)*` | 「**アンロッカブル**のソングカード」「*（**アンロッカブル**——…）*」 |
+
+#### 5-1-c. ⚠️ 中核語は「訳文側のゲート」——ただし英語ゲートとの OR
+
+`matchedTerms()`（`scripts/build-card-pages.mjs` / `shared/js/card-detail.js`）は **「英語に当たったキー」∪「和訳の効果文に中核語が現れたキー」** を採る（#139 §5-3）。設計担当が隔離ツリーで実測した:
+
+| 試したこと（仮訳で） | 本文のハイライト `term-hl">アリア` | 用語解説 `アリア（aria counter）` |
+|---|---:|---:|
+| `chromatic`（英語に `aria` あり）の訳文に「**アリア**カウンター」「**アリア**コスト」 | **2** | **1** |
+| 同じ訳文の「アリア」を「詠唱」に替える | ⚠️ **0**（落ちる） | ⚠️ **1**（**消えない**＝英語ゲートが支配） |
+| `aiss-yustera`（英語に `aria` なし）の訳文に「アリア」を入れる | 0 → **1** | 0 → **1**（⚠️ **訳文ゲートだけで採られる**＝誤ハイライトの型） |
+
+- ⭐ **だから「中核語を書き忘れた」は用語解説の有無では見えない**。**本文のハイライトの数で測る**（V6-a）
+- ⭐ **逆に「英語に無いのに中核語が訳文に出た」は用語解説が増える**（V6-b のスクリプトで検出）
+
+### 5-2. チャンピオン 10枚の名前（案）
+
+方針は #73 §2-4 の**意訳型**（固有名詞はカタカナ・称号は日本語・読点で区切る）:
+
+| slug | 英語名 | **案** | 根拠 |
+|---|---|---|---|
+| `beatrice-program-architect` | Beatrice, Program Architect | **ベアトリーチェ、プログラムの設計者** | ⭐ `ベアトリーチェ` は既訳（`prd.js` のフレーバー「ベアトリーチェ博士！」） |
+| `beatrice-cybernetic-catalyst` | Beatrice, Cybernetic Catalyst | **ベアトリーチェ、電脳の触媒** | |
+| `beatrice-master-directive` | Beatrice, Master Directive | **ベアトリーチェ、至上の指令** | |
+| `casella-volant-songstress` | Casella, Volant Songstress | **カゼッラ、飛翔の歌い手** | **U2**（読み） |
+| `casella-wistful-refrain` | Casella, Wistful Refrain | **カゼッラ、物憂げなリフレイン** | |
+| `casella-skys-cantatrice` | Casella, Sky's Cantatrice | **カゼッラ、天空の歌姫** | |
+| `spirit-of-dissonant-fire` | Spirit of Dissonant Fire | **不協和なる炎の精霊** | ⭐ 既訳「幸運なる炎の精霊」「静穏なる炎の精霊」の型 |
+| `spirit-of-dissonant-water` | Spirit of Dissonant Water | **不協和なる水の精霊** | 同上 |
+| `spirit-of-dissonant-wind` | Spirit of Dissonant Wind | **不協和なる風の精霊** | 同上 |
+| `spirit-of-trials` | Spirit of Trials | **試練の精霊** | ⭐ `meta.subtypes.TRIAL` が「試練」 |
+
+- **U2 `Casella` の読み**: 案は **カゼッラ**（⭐ 同じ『神曲』由来の既訳がイタリア語読みで揃っている: ベアトリーチェ・フォレーゼ・ソルデル）。代案 **カセラ**（英語読み）
+- ⚠️ **3人の名前は効果文・他カード名（`Casella's …` 10枚・`[Casella Bonus]`）に大量に出る**ので、**バッチ1の前に確定する**
+- `[Beatrice Bonus]` / `[Casella Bonus]` / `[Lorraine Bonus]` は **`[ベアトリーチェボーナス]` / `[カゼッラボーナス]` / `[ロレインボーナス]`**（既訳 `[アリスボーナス]` 等の型・中黒なし・半角角括弧）
+
+### 5-3. 固有名詞（⭐ 既訳があるものは確認不要）
+
+| 英語 | 訳 | 状態 |
+|---|---|---|
+| Beatrice / Forese / Sordelle / Statius / Harmonia / Azrael / Raziel / Rakko / Virelai / Elysian / Aenean / VelTech / DisCorp / Virgil（Virgilian） | ベアトリーチェ / フォレーゼ / ソルデル / スタティウス / ハルモニア / アズラエル / ラジエル / ラッコ / ヴィレライ / エリュシオン / アエネアン / ヴェルテック / ディスコープ / ウェルギリウス（ウェルギリウスの） | ✅ **既訳に従う**（`prd.js` / `rdo-ext.js` / `rdop.js` 等。#73 §2-2・§2-6〜2-8） |
+| Kizuna AI | **キズナアイ** | **U3**（実在の VTuber とのコラボ。⭐ 本人の公式表記に合わせる） |
+| Faust / Ganieda / Electra / Voxilis | ファウスト / ガニエダ / エレクトラ / ヴォクシリス | 案（バッチ1に出る）＝ **U3** |
+| Charon / Ciacco / Ciriatto / Geryon / Calcabrina / Malacoda / Lucan / Limbus / Cocytean / Cerberus | カロン / チャッコ / チリアット / ゲリュオン / カルカブリーナ / マラコーダ / ルカヌス / リンボ / コキュートスの / ケルベロス | 案（バッチ2・3）。⭐ **『神曲』の慣用（イタリア語・ラテン語読み）に揃える**。変えたいならバッチ2の前に |
+| Bianca / Maundy / Lapith / Avarita / Exia / Stratum | ビアンカ / モーンディ / ラピス / アヴァリタ / エクシア / ストラタム | 案（バッチ2）。委任範囲として扱ってよい |
+
+### 5-4. 語族の規則
+
+| 語族 | 規則 | 状態 |
+|---|---|---|
+| `…Droid` / `…Biroid` / `…Hydroid` / `…Quadroid` / `…Overdroid` | **カタカナ音写**（ドロイド / バイロイド / ハイドロイド / クアドロイド / オーバードロイド）。**名詞修飾は直結・形容詞的修飾は「の」「な」**（例 `ram-droid` → RAMドロイド、`hiemal-droid` → 冬のドロイド） | ✅ #73 §2-7（「Droid の接続形」） |
+| `Cognoid Cycler / Energizer / Revitalizer` | **コグノイド・サイクラー / コグノイド・エナジャイザー / コグノイド・リヴァイタライザー**（製品名＝ブランド＋「・」＋カタカナ） | 案（バッチ2）。#73 §2-6 の製品ライン（`Revitalizer X Ultra` → リヴァイタライザー・Xウルトラ）に倣う |
+| `Evil Claw-Calcabrina / Malacoda` | **イーヴィルクロウ・カルカブリーナ / イーヴィルクロウ・マラコーダ** | 案（バッチ2）。⭐ 『神曲』の悪鬼の一団 Malebranche（＝悪い爪）の名。意訳したいなら「悪爪のマラコーダ」型 |
+| ⚠️ `Protocol/AWAKEN` ほか 19枚 | **U5**: 案A **「プロトコル／アウェイクン」**（カタカナ音写・全角スラッシュ）／案B 「プロトコル／覚醒」（後半を和訳） | ⚠️ **前例なし**。⭐ 推奨は**案A**（#73 §2-6 の「SF 的な製品ラインはカタカナ」のユーザー決定に揃う）。⚠️ **案Bにするなら、和訳の一覧（19語）を設計担当が作ってから** |
+| ⚠️ SONG の曲名7枚（Aiss Yustera / Chromatic / Let My Thunder Be Heard / Skyward Requiem / Re:Spark / Sweet Pink Parfait / Angel in Disguise） | **U4**: 案A **「意味のある句は和訳・造語と音楽用語はカタカナ」**（例: アイス・ユステラ／クロマティック／我が雷鳴を聞け／天翔けるレクイエム／リ：スパーク／スウィートピンク・パフェ／変装した天使）／案B **全部カタカナ音写**（レット・マイ・サンダー・ビー・ハード 等） | ⚠️ **前例なし**。⭐ 推奨は**案A**（ほかのカード名と同じく意訳型。日本語で検索しやすい）。⚠️ 例の訳そのものは委任範囲（方針だけ決める） |
+| 楽曲語（Scherzo・Allegro・Cadenza・Oratorio・Requiem・Refrain・Vivace・Ballad・Hymn・Prelude・Encore・Finale） | **音楽用語はカタカナ・修飾語は和訳**（例 `flaring-cadenza` → 燃え立つカデンツァ、`surging-allegro` → 高まるアレグロ、`scherzo-con-brio` → スケルツォ・コン・ブリオ） | ✅ 既訳「共鳴のフーガ」「魅惑のフィナーレ」 |
+| Boon | **「Xの大いなる恩恵」「Xの小さな恩恵」**。⚠️ **ペアは必ず同じ X**（`cinderplanning` / `faust` が Greater・Lesser の2枚ずつ） | ✅ #73 §2-8 |
+| `VelTech …`（人）／`…Tech …`（製品） | 人＝「ヴェルテックの◯◯」／製品＝「プラズマテック・ピストル」「フィルムテック・S」 | ✅ #73 §2-6・§2-7 |
+| `Aenean …` | 「アエネアンの◯◯」 | ✅ #73 §2-7 |
+| `Casella's …` | 「カゼッラの◯◯」 | U2 に従う |
+
+---
+
+## 6. 訳文の書き方の規則（開発担当）
+
+### 6-1. ⭐ 既訳の実績を `TRANSLATION.md` より優先する（#145 が未解決）
+
+- ⚠️ **`TRANSLATION.md` は実データと食い違う箇所がある**（例: `load` は **`装填`** が正。`ロードする` は 0件）。
+  ⭐ **迷ったら `grep` で既訳 `data/tl/*.js` の多数派を数え、それに従う**（#139 バッチ3 で実際に効いた）
+- ⭐ **とくに同じ世界観の PRD（`prd.js` / `prd-1st.js` / `prdp.js` / `prdsd.js` / `prddp.js`）の言い回しに揃える**
+- `CARDNAME` → そのカードの日本語名を「」で囲む／`[REST]` → `[レスト]`／`[Class Bonus]` → `[クラスボーナス]`
+
+### 6-2. フレーバーは訳さない
+
+- ⭐ **`flavor:` キーを書かない**（ユーザー決定）。既存の PRD 系は `flavor:` を持つものがあるが、**本件では書かない**
+- ⚠️ フレーバーに出る固有名詞の訳も決めなくてよい（名前・効果文に出るものだけ §5 に従う）
+
+### 6-3. キーワードの区切り記号（#149 は未解決）
+
+⭐ **キーワードごとに既訳の多数派に揃える**（2026-12-05 実測。#149 の統一はしない）:
+
+| キーワード | 揃える形 | 実測（既訳の件数） |
+|---|---|---|
+| 継承効果 | `**継承効果：**` | 13（ほか `継承効果 ―` 5・`**継承効果 →**` 5 …） |
+| ハーモナイズ | `**ハーモナイズ**——` | 7（ほか `ハーモナイズ — ` 1） |
+| エグザルテッド（リマインダー） | `エグザルテッド → ` | 20（ほか `—` 8） |
+| カスケード | `**カスケード**—` | PRD 系 11 |
+| シージアブル | `**シージアブル**——` | PRD・DTR Alter |
+| エフェメレート | `エフェメレート → ` | 22（ほか `—` 10） |
+| **フィナーレ（新）** | **`**フィナーレ**——`** | ハーモナイズと同じ能力語の形 |
+
+### 6-4. 用語・語の既訳（抜粋。迷ったら grep）
+
+| 英語 | 既訳 | 実測 |
+|---|---|---|
+| Melody card | **メロディカード**（⚠️ `meta.subtypes.MELODY` は「旋律」だが、**訳文は「メロディ」31件 / 「旋律」2件**） | `terms.harmonize` の desc も「メロディカード」 |
+| Harmony | ハーモニー | 23件 |
+| inner lineage | インナーリネージュ | 3件 |
+| advanced element | アドバンスドエレメント | 57件 |
+| face up / face down | 表向き / 裏向き | |
+| Food | 食料 | 5件（`meta.subtypes.FOOD` も「食料」） |
+| influence | インフルエンス | `terms` |
+| Program card | プログラムカード | `prd-1st.js` |
+
+---
+
+## 7. 手順
+
+### 7-1. 各サブバッチの手順（⭐ **8回とも同じ**）
+
+```bash
+export GA_SNAPSHOT_MAX_AGE_MIN=0     # ⚠️ export する（前置きの代入は1コマンドにしか効かない＝#140）
+
+# (a) スナップショットの確認（バッチ1の間はこの値のままであること）
+node -e "console.log(JSON.parse(require('fs').readFileSync('tmp/api-cache/cards-snapshot.json','utf8')).fetched_at)"
+#   → バッチ1: 2026-12-05T11:31:50.666Z ／ バッチ2・3: §7-3 で取り直した値（報告に書く）
+
+# (b) 手順0「基準取り」— 訳を入れる前に5本回して、差分が updatedAt だけであること
+node scripts/gen-tl-json.mjs
+node scripts/en-effect-baseline.mjs --sync
+node scripts/build-card-pages.mjs
+node scripts/gen-card-meta-index.mjs
+node scripts/build-tournament-pages.mjs --no-scan
+git diff data/tournaments/index.json | grep '^[-+] '   # ⭐ updatedAt の2行だけであることを確かめてから
+git checkout -- data/tournaments/index.json
+git status --short                                     # ⭐ 0件。1件でも出たら止めて報告（訳を入れる前ならドリフトを分離できる）
+
+# (c) 訳を書く（付録Aのそのサブバッチの slug だけ。置き場は付録Aの「置き場」列）
+#     1A だけは data/translations.js の terms に §5-1 の9行も足す
+
+# (d) 生成器5本（順序固定）
+node scripts/gen-tl-json.mjs
+node scripts/en-effect-baseline.mjs --sync               # ⭐ 訳した時点の英文を基準に足す（#146）
+node scripts/build-card-pages.mjs
+node scripts/gen-card-meta-index.mjs                     # ⭐ 必須。訳したカードが初めてJP検索の索引に載る
+node scripts/build-tournament-pages.mjs --no-scan        # ⭐ 必須（大会ページにも日本語名を焼き込む）
+git diff data/tournaments/index.json | grep '^[-+] '   # ⭐ 確かめてから戻す
+git checkout -- data/tournaments/index.json
+
+# (e) 検証（§9）→ npm run validate（exit 0）→ コミット（パスを明示。git add -A 禁止）
+```
+
+- ⚠️ **`git checkout --` を使ってよいのは `data/tournaments/index.json` だけ**（追跡済みの1ファイル。破壊試験の復旧には使わない＝CLAUDE.md #108）
+- コミットするパス: `data/tl/<そのサブバッチで触ったファイル>.js` / `data/tl-names.json` / `data/tl-effects.json` / `data/en-effect-baseline.json` / `data/card-meta-index.json` / `cards/` / `sets/` /（1A だけ）`data/translations.js` /（変わったときだけ）`tournaments/`。⭐ **§8 の期待値と集合一致すること**
+- コミットメッセージ: `154(cantabile の和訳): サブバッチ1A（27枚）…` の形
+
+### 7-2. ⭐ 公開（push）の前に
+
+- push は**ユーザーの指示があってから**（本件はすべて本番配信物）。⚠️ **cron が毎日 main に push するので、先に `git pull --rebase origin main`**
+- ⚠️ **rebase で生成物が衝突したら手で解消しない**（#153 §4 と同じ）:
+  1. `git rebase --abort`
+  2. `git reset --soft origin/main` はしない。⭐ **開発担当を呼び**、次をやらせる:
+     `git rebase origin/main` で衝突したファイルのうち **生成物（`cards/` `sets/` `data/card-meta-index.json` `tournaments/` 等）は cron 側（`--ours` ＝ upstream）を取り**、
+     `data/tl/*.js` / `data/translations.js` だけを残して、**スナップショットを取り直したうえで生成器5本を回し直し**、`validate` exit 0 を確かめて続行する
+  3. ⚠️ **このときは §7-3 と同じく「何が一緒に変わるか（🚫 の解除など）」を報告に書く**
+- ⭐ **バッチ1を 12-11 の cron（03:37 JST・遅れうる）より前に push できれば、この衝突はほぼ起きない**（cron が新規カードのページを書き換えるのは 12-11 の `legality` 反転が最初の見込み）
+
+### 7-3. ⚠️ 発売日 2026-12-11 との関係
+
+| 局面 | スナップショット | 理由 |
+|---|---|---|
+| **バッチ1（1A・1B）** | ⭐ **12-05 のまま固定**（`2026-12-05T11:31:50.666Z`） | HEAD の生成物はこのスナップショットから作られている（§2 冒頭で実測）＝**手順0が0件になる**。新規カードはまだ `{"STANDARD":{"limit":0}}` なので **🚫 は 262ページのまま変わらないのが正**（V9） |
+| **バッチ2の着手時（1回だけ）** | ⭐ **取り直す**（下記） | 12-11 以降は API の `legality` が反転し、cron がそれを公開している。**古いスナップショットで回すと 🚫 を戻す差分が出る**（#138 の逆向き） |
+| バッチ2・3 の途中 | 取り直した値で固定 | バッチの途中で取り直すと無関係なドリフトが混ざる |
+
+**バッチ2の着手時の手順**（⭐ **12-11 の cron が main に push した後**）:
+
+```bash
+git fetch origin && git pull --rebase origin main      # cron の解禁コミットを取り込む（push待ち が無いことを先に確認）
+gh run list --workflow build-tournaments.yml --limit 3 # 12-11 以降の run が来て緑か（来ていなければリードに報告して止まる）
+unset GA_SNAPSHOT_MAX_AGE_MIN
+node scripts/build-card-pages.mjs                      # ⭐ 既定の60分を超えていれば取り直す（＝ featured-sets も取り直される）
+export GA_SNAPSHOT_MAX_AGE_MIN=0
+# → §7-1 の (b) 手順0。git status が updatedAt 以外 0件であること
+```
+
+- ⚠️ **手順0で差分が出たら（cron の後に API が動いた）止めて報告する**。⭐ **その差分のファイル集合と、そのサブバッチで変わるべきファイル（§8）が交わらなければ、サブバッチのファイルだけをコミットしてよい**（ドリフトは翌朝の cron に任せる）。⚠️ **交わるなら翌朝の cron を pull してから取り直す**（#153 §4-2 と同じ規則）
+- ⚠️ **英語効果文の変化に注意**: 新弾の英文は発売前後に直されやすい。バッチ1は 12-05 の英文で訳すので、**直された分は cron の `en-effect-drift` が issue（ラベル `英文変化`）を立てる**（#146）。⭐ **その issue が来たら、和訳を直す・または無害と判断したうえで `node scripts/en-effect-baseline.mjs --accept <slug>` で基準を進める**（本 issue のバッチとは別コミット）
+- ⚠️ **12-11 の `legality` 反転の確認そのもの（🚫 が 262 から減ること）は #153 §7・#152 R3 の担当**。本件では扱わない
+
+---
+
+## 8. 期待されるファイル（⭐ 設計担当が隔離ツリーで実測）
+
+**測り方**: HEAD（4a5f209a）を `git archive` で展開し、同じスナップショットで **付録Aの slug に「仮訳」（`name: "仮訳NNN"`・`effect: "仮の効果文N。"`）を入れ、1A に terms 9語を足して**、サブバッチの順に生成器5本を回した（各サブバッチの後に隔離ツリー内でコミット）。
+⭐ **仮訳でも「変わるファイルの集合」は本物の訳と同じ**（どのページに訳した名前が出るかで決まるため）。⚠️ 中身の正しさは測っていない。
+
+### 8-1. サブバッチごと（⭐ 前のサブバッチをコミットした状態からの差分）
+
+| サブバッチ | 変わるファイル数 | カードページ | セットページ | data/ | 大会 |
+|---|---:|---|---|---|---:|
+| **1A** | **76** | **60** = 1A の27 ＋ ⚠️ **1B の31**（terms 9語を足すと、未訳の英語ページにも「このカードの用語」が出るため）＋ `powercell` `servitor`（関連カードに訳名が出る） | **6**: cbl cbl-1st cblp pd-sky rec-mst rec-sky | **10**: `tl/cbl.js` `tl/cbl-1st.js` `tl/cblp.js` `tl/pd-sky.js` `tl/rec-mst.js`（新設5）・`tl-names.json` `tl-effects.json` `en-effect-baseline.json` `card-meta-index.json` `translations.js` | 0 |
+| **1B** | **45** | **31** = 1B の31（追加なし） | **5**: cbl cbl-1st cblos pd-sky rec-sky | **9**: `tl/cblos.js` `tl/rec-sky.js`（新設2）・`tl/cbl.js` `tl/cbl-1st.js` `tl/pd-sky.js`・生成 JSON 4つ | 0 |
+| **2A** | **47** | **39** = 2A の35 ＋ `beatrice-master-directive` `neos-essence` `powercell` `protocol-refactor` | **3**: cbl cbl-1st rec-mst | **5**: `tl/cbl.js`・生成 JSON 4つ | 0 |
+| **2B** | **57** | **48** = 2B の44 ＋ `delicious-pastry` `essence-accumulator` `essence-harvester` `evil-claw-calcabrina` | **4**: cbl cbl-1st pd-hmo pd-sky | **5**: `tl/cbl.js`・生成 JSON 4つ | 0 |
+| **2C** | **40** | **32** = 2C の31 ＋ `delicious-pastry` | **3**: cbl pd-hmo pd-sky | **5**: 同上 | 0 |
+| **2D** | **40** | **32** = 2D の31 ＋ `powercell` | **3**: cbl cbl-1st pd-sky | **5**: 同上 | 0 |
+| **3A** | **46** | **33** = 3A の31 ＋ `crowds-favor` `delicious-pastry` | **5**: cbl-1st cblp pd-hmo pd-sky rec-sky | **8**: `tl/pd-hmo.js`（新設）・`tl/cbl-1st.js` `tl/cblp.js` `tl/pd-sky.js`・生成 JSON 4つ | 0 |
+| **3B** | **36** | **28** = 3B の26 ＋ `powercell` `servitor` | **2**: rec-mst rec-sky | **6**: `tl/rec-mst.js` `tl/rec-sky.js`・生成 JSON 4つ | 0 |
+
+- ⭐ **8サブバッチすべてで `validate` exit 0・`card term highlights up to date — 2791 ページ / 2813 節` 不変・`和訳あり` が §8-2 の値だった**（仮訳で実測）
+- ⭐ **カードページの「追加」は機械的に予測できる**: **訳した slug ＋ `references` / `referenced_by` に訳した slug を持つカード**（＝「関連カード」節に訳名が出る）。付録Bの `expect.mjs` で再現できる（⭐ **1A を除く7サブバッチで実測と完全一致**。1A は terms の波及で 1B の31枚が加わる）
+- ⚠️ **大会ページは 0 が正（発売前）**。⚠️ **バッチ2・3 は発売後なので、新カードが大会デッキに載り始めると増える**——⭐ **着手時に `expect.mjs` で測り直し、報告に「大会 N件」と書く**（チャンピオンを訳すのはバッチ1だけなので、大会一覧・順位表の可視テキストはバッチ2以降では動かない見込み）
+- ⚠️ **バッチ2・3 はスナップショットを取り直すので、数は動きうる**（新規カードの追加・`references` の変化）。**動いたら `expect.mjs` の出力と一致することで説明する**
+
+### 8-2. 累積の指標（⭐ V1〜V5 の期待値）
+
+| 時点 | `和訳あり`（build:cards） | 未訳 | `tl-names.json` のキー | `en effect baseline in sync` | 索引の slug 数 | `meta.subtypes covers` |
+|---|---:|---:|---:|---|---:|---|
+| 起点 | 2535 | 256 | 2557 | `2540件（訳 2540 / 基準 2540）` | 2557 | 158種 |
+| 1A 後 | 2562 | 229 | 2584 | `2567件` | 2584 | 159種 |
+| **バッチ1 後** | **2593** | **198** | **2615** | **`2598件（訳 2598 / 基準 2598）`** | **2615** | **161種** |
+| 2A 後 | 2628 | 163 | 2650 | `2633件` | 2650 | 161種 |
+| 2B 後 | 2672 | 119 | 2694 | `2677件` | 2694 | 161種 |
+| 2C 後 | 2703 | 88 | 2725 | `2708件` | 2725 | 161種 |
+| **バッチ2 後** | **2734** | **57** | **2756** | **`2739件`** | **2756** | 161種 |
+| 3A 後 | 2765 | 26 | 2787 | `2770件` | 2787 | 161種 |
+| **バッチ3 後（完了）** | **2791** | **0** | **2813** | **`2796件（訳 2796 / 基準 2796）`** | **2813** | 161種 |
+
+- `card term highlights up to date — 2791 ページ / 2813 節` は**全時点で不変**（実測。未訳ページも節を持つ）
+- ⚠️ **バッチ2・3 でスナップショットが変わった場合は「起点からの増分」で読む**（新規カードが API に足されたら分母が変わる）
+
+### 8-3. セットページの訳済み件数（`grep -o 'cp-en-inline' sets/<set>/index.html | wc -l`）
+
+⭐ `cp-en-inline` は**訳したカードの行で英語名を併記する印**（未訳の行には付かない）。⚠️ 起票案 V5 の「最終 0」は逆で、**正は「最終＝そのセットの枚数」**。
+
+| セット | 枚数 | 起点 | バッチ1 後 | バッチ2 後 | バッチ3 後 |
+|---|---:|---:|---:|---:|---:|
+| `cbl` | 178 | 6 | **37** | **178** | 178 |
+| `cbl-1st` | 23 | 0 | **11** | 17 | **23** |
+| `cblos` | 7 | 0 | **7** | 7 | 7 |
+| `cblp` | 19 | 0 | **5** | 5 | **19** |
+| `pd-hmo` | 78 | 66 | 66 | 74 | **78** |
+| `pd-sky` | 80 | 49 | **66** | 73 | **80** |
+| `cblevp` | 30 | 30 | 30 | 30 | 30 |
+| `rec-mst` | 34 | 7 | **16** | 17 | **34** |
+| `rec-sky` | 36 | 10 | **23** | 23 | **36** |
+
+（起点・バッチ1 後・バッチ3 後は隔離ツリーの実ページで実測／バッチ2 後はスナップショットから計算）
+
+---
+
+## 9. 検証項目
+
+### 9-1. 各サブバッチ共通
+
+| # | 項目 | 期待値 |
+|---|---|---|
+| **V1** | 未訳枚数 | `build-card-pages.mjs` の完走サマリの `和訳あり` が **§8-2 の値**。⭐ **完了条件は「スナップショット全体で `和訳あり2791`（未訳 0）」**——新弾 prefix の未訳 0 だけで判定しない（#142 の型＝既存セットに増えた1枚を見落とす） |
+| **V2** | エントリ数 | `data/tl-names.json` のキー数が §8-2 の値。⭐ **付録Aのそのサブバッチの slug が全部入り、ほかの未訳 slug は1つも入っていない**（`comm` で突き合わせる） |
+| **V3** | 基準ファイル | `npm run validate` の成功行が **`en effect baseline in sync — <§8-2 の値>件（訳 N / 基準 N）／行動フィクスチャ 5組`** |
+| **V4** | JP 検索 | `data/card-meta-index.json` の `m` のキー数が §8-2 の値・訳した slug がすべて入る。画面: トップを日本語モードにして、そのサブバッチで訳したカードの訳名（任意の3枚）で検索すると、そのカードがヒットする |
+| **V5** | セットページ | `cp-en-inline` の数が §8-3（サブバッチの途中は付録Aから数えた値＝報告に書く） |
+| **V7** | 大会ページ | `tournaments/` の差分が `expect.mjs` の「tournaments N件」と一致（**バッチ1は 0**） |
+| **V8** | 変わったファイルの集合 | **§8-1 の表と集合・件数が一致**（`git show --name-only` を `expect.mjs` の出力＋data/ の固定ファイルと `comm`）。⭐ **手順0（§7-1 (b)）が 0件だったこと**を報告に書く |
+| **V9** | 🚫 使用禁止 | **バッチ1**: `grep -l "🚫 使用禁止" cards/*/index.html \| wc -l` が **262 のまま**（訳しても変わらない）。バッチ2・3: 着手時（取り直し後）の値から**変わらない** |
+| **V10** | `npm run validate` | **exit 0**。⭐ 成功行のうち `meta.subtypes covers all subtypes` が §8-2 の値 |
+| **V11** | 訳文の規則 | 付録Aの訳した slug について: **`flavor:` キーが 0件**／**`[REST]` `CARDNAME` が訳文に残っていない**（`grep -c`）／**同じ slug が2ファイルに無い**（`node -e` で `data/tl/*.js` のキーの重複を数えて 0） |
+
+### 9-2. バッチ1 だけの項目（terms 9語）
+
+| # | 項目 | 期待値 |
+|---|---|---|
+| **V6-a** | 用語解説とハイライト | 次の表のとおり。⭐ **「用語解説が出るページ」は英語ゲートで決まるので1A の時点で表の枚数になる**（1B のページも含む）。⭐ **「本文のハイライト」はそのカードの訳文が入って初めて出る**ので、**バッチ1の終わりに「表の全ページで `term-hl">中核語` が1以上」** |
+| **V6-b** | 中核語の誤爆 | 付録Bの `corecheck.mjs` が 9語とも **`jpOnly: []`**（＝英語にキーが無いカードの訳文に中核語が出ていない）。⚠️ 出たら、それが意図した補足（リマインダーの補い）か誤爆かを報告に書く |
+| **V6-c** | 既訳カードへの波及 | **既訳カードのページは1枚も変わらない**（§8-1 の「追加」に出る `powercell` `servitor` は関連カード節の変化で、用語ではない）。⭐ V8 の集合一致で担保される |
+
+**V6-a の表**（`grep -l 'cp-term-jp">…' cards/*/index.html | wc -l`。設計担当が仮訳＋terms 9語で実測）:
+
+| 用語解説の見出し | ページ数 | 対象 |
+|---|---:|---|
+| `コンパイル済み（compiled）` | **14** | 1A の compiled 11枚＋ベアトリーチェ3枚 |
+| `カゼッラが歌う（Casella sings）` | **18** | |
+| `アリア（aria counter）` | **9** | `casella-volant-songstress` `casella-wistful-refrain` `chromatic` `final-refrain` `kizuna-ai-virtual-artist` `skyward-requiem` `the-cantatrices-vivace` `voxilis-finale-ultimo` `waveform-barrier` |
+| `初演時（On Premiere）` | **7** | SONG の7枚 |
+| `フィナーレ（Finale）` | **2** | `angel-in-disguise` `let-my-thunder-be-heard` |
+| `ディヴォーテッド（devoted）` | **6** | 1A の devoted 6枚 |
+| `スピリット・ディソナンス（Spirit Dissonance）` | **3** | 不協和なる精霊3枚 |
+| `ソングデッキ（Song deck）` | **15** | |
+| `アンロッカブル（Unlockable）` | **2** | `kizuna-ai-virtual-artist` `skyward-requiem` |
+
+⚠️ **U1 で中核語が変わったら、見出しの文字列を読み替える**（ページ数は英語ゲートで決まるので変わらない）。
+
+### 9-3. 破壊試験（⭐ 基準: **そのサブバッチの完成状態から1点だけ戻す**。`git archive HEAD` の隔離ツリーで行い、作業ツリーで壊さない）
+
+| # | 壊し方 | 期待値（⭐ 設計担当が隔離ツリーで実測・1A＋1B の完成状態で） | 守っている項目 |
+|---|---|---|---|
+| **B1** | `en-effect-baseline.mjs --sync` を飛ばす（基準を HEAD に戻す） | `validate` **exit 1**・`EN EFFECT BASELINE` の節に「`node scripts/en-effect-baseline.mjs --sync を実行して…`」 | V3 |
+| **B2** | `gen-tl-json.mjs` を飛ばす（`tl-names.json` / `tl-effects.json` を戻す） | `validate` **exit 1**・`STALE GENERATED JSON` に2ファイル（⭐ 基準の照合も同時に落ちる） | V2 |
+| **B3** | `gen-card-meta-index.mjs` を飛ばす（索引を戻す） | ⚠️ **`validate` は exit 0 のまま**（索引の消費側は fail-open＝#139 の5度目）。⭐ **識別できる信号は2つ**: `meta.subtypes covers all subtypes` が **161 → 158種**（⚠️ **バッチ1の間だけ**。バッチ2以降は動かない）／**索引の slug 数**（V4） | V4 |
+| **B4** | `build-card-pages.mjs` を飛ばす（`cards/` `sets/` を戻す） | ⚠️ **`validate` は exit 0 のまま**（`card term highlights` は**訳文のあるページ**しか見ない＝未訳のままのページは素通り）。⭐ **識別できるのは V1（`和訳あり`）・V5（`cp-en-inline`）・V8（集合）** | V1・V5・V8 |
+| **B5** | 1A で、ある compiled カードの訳文の「コンパイル済み」を別の語に替える | ⚠️ **用語解説は消えない**（英語ゲート）・**本文の `term-hl">コンパイル済み` だけが 0 になる**（§5-1-c の `chromatic` の実測と同じ型） | V6-a のハイライト側 |
+| **B6** | 英語に `aria` が無いカード（例 `aiss-yustera`）の訳文に「アリア」を入れる | `corecheck.mjs` の `aria.jpOnly` に `aiss-yustera`・そのページに用語解説 `アリア（aria counter）` が **0 → 1**（§5-1-c の実測） | V6-b |
+
+- ⚠️ ⭐ **B3・B4・B5 は「落ちない側」が期待値に入っている**。**どの項目がどの壊し方を受け持つかを分けるために置いている**（CLAUDE.md の6度の教訓）
+- ⭐ **B1〜B4 はバッチ1で1回やれば足りる**（手順が同じ）。B5・B6 もバッチ1だけ
+- ⭐ 復旧は**原本を退避して `cp` で戻す**（`git checkout --` を使わない＝#108）。各ケースの後に隔離ツリーの `git status --short` を確かめる
+
+---
+
+## 10. 判断済み事項（design）
+
+| # | 判断 | 理由 |
+|---|---|---|
+| D1 | **バッチ1＝チャンピオン＋新キーワードを英語に含むカード（58枚）**。44枚を超えるので **1A / 1B に分ける** | 起票案の方針。⭐ **9語とも英語に当たるカードは全部バッチ1**＝terms が後続バッチのページを動かさない |
+| D2 | 8ファイル・主 prefix の優先順は `meta.sets` の並び | #73 §2-5 の流儀。#153 で決めた並びと揃う |
+| D3 | terms のキー9つ（`aria` は基語・`devoted` は `devoted to …` を含む・`unlockable`） | 既存の `omen` / `charge` / `sheen` と同じ「基語キー＋`jp` にカウンター名」の型。`unlock` ではなく `unlockable` にしたのは、`unlocks the Song deck`（Casella Lv1）を用語として拾わないため（そちらは `song deck` で拾える） |
+| D4 | `Lineage` 系・`Aenean Progression` は terms に足さない | 既存 `lineage` が拾う／#73 §2-2 で形容詞は入れないと決定済み |
+| D5 | フィナーレの区切り記号は `**フィナーレ**——` | 同じ能力語ハーモナイズの既訳多数派 |
+| D6 | バッチ1 は 12-05 のスナップショットのまま回す（取り直さない） | HEAD がこのスナップショットから作られていることを実測した＝手順0が0件で始められる。発売前の英文の直しは #146 の cron が拾う |
+| D7 | バッチ2の着手は 12-11 の cron を取り込んでから | 新規カードのページを cron（解禁）と和訳の両方が書き換えるので、先に取り込まないと rebase で衝突する |
+| D8 | `meta.subtypes` / `meta.types` の訳語（#153）は変えない | 訳文と一致させられる（ソングカード・プログラムカード）。ユーザー了承は「直してよい」であって「直す」ではない |
+| D9 | MELODY の訳文は「メロディ」（既訳多数派）。`meta.subtypes.MELODY`（旋律）は触らない | 既訳の実績優先（§6-1）。辞書との不一致は既存の状態で、本件の範囲外（§12） |
+
+## 11. ユーザーに確認したいこと（⭐ **バッチ1の前に要る**）
+
+| # | 問い | 既定（このまま実装される） |
+|---|---|---|
+| **U1** | **terms 9語の中核語**（§5-1 の表）。⚠️ **中核語は訳文のゲートなので、公開後に変えると全訳文の字面を直すことになる** | 表のとおり。とくに迷う2つ: **K6 `devoted`** = 案 **ディヴォーテッド**（既訳の状態語 `ディスタント` `ハインダード` `エフェメラル` と同じカタカナ）／代案 **帰依**（「あなたがファウストに帰依しているなら」と読みやすい）。**K4 `on premiere`** = 案 **初演時**（`登場時` と同じ形）／代案 プレミア時 |
+| **U2** | **Casella の読み** | **カゼッラ**（『神曲』由来の既訳がイタリア語読み）。代案 カセラ |
+| **U3** | **Kizuna AI ほか固有名詞**（§5-3） | **キズナアイ**（公式表記）・ファウスト・ガニエダ・エレクトラ・ヴォクシリス |
+| **U4** | **SONG の曲名7枚の訳し方**（§5-4） | **案A: 意味のある句は和訳・造語と音楽用語はカタカナ** |
+| **U5** | **`Protocol/…` 19枚の訳し方**（§5-4） | **案A: 「プロトコル／アウェイクン」（カタカナ音写）** |
+| **U6** | チャンピオン10枚の名前（§5-2） | 表のとおり |
+
+### 未決事項（実装には影響しない）
+
+- バッチ2・3 の公開日（ユーザー判断。発売後に順次）
+- 12-11 の cron が遅れ・欠けた場合のバッチ2の着手（§7-3。リードが run の一覧で確かめて判断）
+
+## 12. このバッチに混ぜないもの・派生候補
+
+| 項目 | 扱い |
+|---|---|
+| `terms.marked` の `desc` が「そのユニットの状態」と書いている（今回の `devotions-guidance` は `Target object becomes marked. (Objects stay marked …)`） | ⚠️ **本件では直さない**（既存の terms を言い換えない）。訳文は英語どおり「オブジェクト」と書く。⭐ **派生候補**（#140 のトゥルーサイトと同型）——起票は承認時に判断 |
+| `meta.subtypes.MELODY`＝「旋律」と訳文の「メロディ」31件の不一致 | 本件では直さない（D9）。⭐ **派生候補** |
+| #149（区切り記号）・#145（TRANSLATION.md） | 本件では統一しない（§6-1・§6-3） |
+| 英語効果文の変化（`英文変化` issue） | 本件のバッチとは別コミットで扱う（§7-3） |
+
+---
+
+## 付録A. サブバッチごとの slug 一覧（⭐ **これが正**）
+
+（2026-12-05 のスナップショットから §4-1 の規則で機械的に作った。「置き場」は §3 の優先順で決めたファイル）
+
+### A-1A. サブバッチ 1A（27枚）
+
+| slug | 英語名 | 置き場 | タイプ |
+|---|---|---|---|
+| `beatrice-cybernetic-catalyst` | Beatrice, Cybernetic Catalyst | `cbl.js` | CHAMPION |
+| `beatrice-master-directive` | Beatrice, Master Directive | `cbl.js` | CHAMPION |
+| `beatrice-program-architect` | Beatrice, Program Architect | `cbl.js` | CHAMPION |
+| `casella-skys-cantatrice` | Casella, Sky's Cantatrice | `cbl.js` | CHAMPION |
+| `casella-volant-songstress` | Casella, Volant Songstress | `cbl.js` | CHAMPION |
+| `casella-wistful-refrain` | Casella, Wistful Refrain | `cbl.js` | CHAMPION |
+| `corrupted-farmhand` | Corrupted Farmhand | `cblp.js` | ALLY |
+| `cpu-bot` | CPU Bot | `cbl.js` | ALLY |
+| `decompile-program` | Decompile Program | `cbl.js` | ACTION |
+| `devotions-guidance` | Devotion's Guidance | `cblp.js` | ACTION |
+| `directors-terminal` | Director's Terminal | `rec-mst.js` | REGALIA/ITEM |
+| `extract-consciousness` | Extract Consciousness | `cblp.js` | ACTION |
+| `ganiedas-memories` | Ganieda's Memories | `cblp.js` | UNIQUE/PHANTASIA |
+| `hiemal-droid` | Hiemal Droid | `rec-mst.js` | ALLY |
+| `instantiation` | Instantiation | `cbl.js` | ACTION |
+| `machine-assembler` | Machine Assembler | `rec-mst.js` | REGALIA/ITEM |
+| `override-access` | Override Access | `rec-mst.js` | ACTION |
+| `pious-devotee` | Pious Devotee | `pd-sky.js` | ALLY |
+| `programmatica-prime` | Programmatica Prime | `cbl-1st.js` | REGALIA/ITEM |
+| `protocol-recursion` | Protocol/RECURSION | `rec-mst.js` | PHANTASIA |
+| `protocol-virus` | Protocol/VIRUS | `rec-mst.js` | PHANTASIA |
+| `show-devotion` | Show Devotion | `cblp.js` | ACTION |
+| `singularity-directive` | Singularity Directive | `cbl-1st.js` | UNIQUE/PHANTASIA |
+| `spirit-of-dissonant-fire` | Spirit of Dissonant Fire | `cbl.js` | CHAMPION |
+| `spirit-of-dissonant-water` | Spirit of Dissonant Water | `cbl.js` | CHAMPION |
+| `spirit-of-dissonant-wind` | Spirit of Dissonant Wind | `cbl.js` | CHAMPION |
+| `spirit-of-trials` | Spirit of Trials | `cbl.js` | CHAMPION |
+
+### A-1B. サブバッチ 1B（31枚）
+
+| slug | 英語名 | 置き場 | タイプ |
+|---|---|---|---|
+| `aiss-yustera` | Aiss Yustera | `cblos.js` | UNLOCKABLE/ACTION |
+| `amped-bandmate` | Amped Bandmate | `cbl.js` | ALLY |
+| `angel-in-disguise` | Angel in Disguise | `cbl.js` | UNLOCKABLE/ACTION |
+| `angelic-barrette` | Angelic Barrette | `pd-sky.js` | REGALIA/ITEM |
+| `casellas-encore` | Casella's Encore | `cbl.js` | ACTION |
+| `casellas-indomitable-hymn` | Casella's Indomitable Hymn | `rec-sky.js` | ACTION |
+| `casellas-poise` | Casella's Poise | `cbl.js` | PHANTASIA |
+| `casellas-prelude` | Casella's Prelude | `cbl.js` | ACTION |
+| `chromatic` | Chromatic | `cblos.js` | UNLOCKABLE/ACTION |
+| `coruscant-iem` | Coruscant IEM | `cbl.js` | REGALIA/ITEM |
+| `electra-stormlight-beacon` | Electra, Stormlight Beacon | `cbl-1st.js` | REGALIA/ITEM |
+| `final-refrain` | Final Refrain | `rec-sky.js` | UNIQUE/PHANTASIA |
+| `flaring-cadenza` | Flaring Cadenza | `cbl.js` | ACTION |
+| `foreses-confession` | Forese's Confession | `cbl.js` | ACTION |
+| `half-angels-echo` | Half Angel's Echo | `cbl.js` | REGALIA/ITEM |
+| `kizuna-ai-virtual-artist` | Kizuna AI, Virtual Artist | `cbl.js` | UNIQUE/PHANTASIA/ALLY |
+| `let-my-thunder-be-heard` | Let My Thunder Be Heard | `cblos.js` | UNLOCKABLE/ACTION |
+| `opening-refrain` | Opening Refrain | `pd-sky.js` | ACTION |
+| `re-spark` | Re:Spark | `cbl.js` | UNLOCKABLE/ACTION |
+| `scherzo-con-brio` | Scherzo Con Brio | `cbl.js` | ACTION |
+| `shockbreaker-escort` | Shockbreaker Escort | `cbl.js` | ALLY |
+| `skyward-requiem` | Skyward Requiem | `cblos.js` | UNLOCKABLE/ACTION |
+| `songstress-incantation` | Songstress' Incantation | `cbl.js` | ACTION |
+| `sweet-pink-parfait` | Sweet Pink Parfait | `cbl.js` | UNLOCKABLE/ACTION |
+| `the-cantatrices-vivace` | The Cantatrice's Vivace | `rec-sky.js` | ACTION |
+| `thunderbolt-oratorio` | Thunderbolt Oratorio | `cbl.js` | ACTION |
+| `vitrifying-ballad` | Vitrifying Ballad | `cbl.js` | ACTION |
+| `volant-songs-call` | Volant Song's Call | `rec-sky.js` | ACTION |
+| `voxilis-finale-ultimo` | Voxilis Finale Ultimo | `cbl-1st.js` | ACTION |
+| `voxilis-progression` | Voxilis Progression | `pd-sky.js` | ACTION |
+| `waveform-barrier` | Waveform Barrier | `cbl.js` | ACTION |
+
+### A-2A. サブバッチ 2A（35枚）
+
+| slug | 英語名 | 置き場 | タイプ |
+|---|---|---|---|
+| `ciriatto-turbine-overdroid` | Ciriatto, Turbine Overdroid | `cbl.js` | UNIQUE/ALLY |
+| `cognoid-cycler` | Cognoid Cycler | `cbl.js` | REGALIA/ALLY |
+| `cognoid-energizer` | Cognoid Energizer | `cbl.js` | REGALIA/ALLY |
+| `cognoid-revitalizer` | Cognoid Revitalizer | `cbl.js` | REGALIA/ALLY |
+| `construct-slime` | Construct Slime | `cbl.js` | ALLY |
+| `electech-slime` | ElecTech Slime | `cbl.js` | ALLY |
+| `essence-accumulator` | Essence Accumulator | `cbl.js` | ALLY |
+| `essence-harvester` | Essence Harvester | `cbl.js` | ALLY |
+| `evil-claw-calcabrina` | Evil Claw-Calcabrina | `cbl.js` | ALLY |
+| `evil-claw-malacoda` | Evil Claw-Malacoda | `cbl.js` | ALLY |
+| `gustfront-birdroid` | Gustfront Birdroid | `cbl.js` | ALLY |
+| `hydrocycler-droid` | Hydrocycler Droid | `cbl.js` | ALLY |
+| `hydrofilter-biroid` | Hydrofilter Biroid | `cbl.js` | ALLY |
+| `hyperram-hydroid` | HyperRAM Hydroid | `cbl.js` | ALLY |
+| `incinerator-drone` | Incinerator Drone | `cbl.js` | ALLY |
+| `progenerator-overseer` | Progenerator Overseer | `cbl.js` | ALLY |
+| `protocol-awaken` | Protocol/AWAKEN | `cbl.js` | PHANTASIA |
+| `protocol-blitz` | Protocol/BLITZ | `cbl.js` | PHANTASIA |
+| `protocol-force` | Protocol/FORCE | `cbl.js` | PHANTASIA |
+| `protocol-freeze` | Protocol/FREEZE | `cbl.js` | PHANTASIA |
+| `protocol-immune` | Protocol/IMMUNE | `cbl.js` | PHANTASIA |
+| `protocol-memory` | Protocol/MEMORY | `cbl.js` | PHANTASIA |
+| `protocol-overheat` | Protocol/OVERHEAT | `cbl.js` | PHANTASIA |
+| `protocol-scale` | Protocol/SCALE | `cbl.js` | PHANTASIA |
+| `protocol-selfdestruct` | Protocol/SELFDESTRUCT | `cbl.js` | PHANTASIA |
+| `protocol-upgrade` | Protocol/UPGRADE | `cbl.js` | PHANTASIA |
+| `protocol-vigor` | Protocol/VIGOR | `cbl.js` | PHANTASIA |
+| `pyroshot-rover` | Pyroshot Rover | `cbl.js` | ALLY |
+| `ram-droid` | RAM Droid | `cbl.js` | ALLY |
+| `rocketflare-drone` | Rocketflare Drone | `cbl.js` | ALLY |
+| `servitor` | Servitor | `cbl.js` | TOKEN/ALLY |
+| `sting-prowler` | Sting Prowler | `cbl.js` | ALLY |
+| `torchlock-drone` | Torchlock Drone | `cbl.js` | ALLY |
+| `unstable-bot` | Unstable Bot | `cbl.js` | ALLY |
+| `windshield-crawler` | Windshield Crawler | `cbl.js` | ALLY |
+
+### A-2B. サブバッチ 2B（44枚）
+
+| slug | 英語名 | 置き場 | タイプ |
+|---|---|---|---|
+| `aenean-frostbite` | Aenean Frostbite | `cbl.js` | ACTION |
+| `aenean-guiding-breeze` | Aenean Guiding Breeze | `cbl.js` | ACTION |
+| `aenean-immolation` | Aenean Immolation | `cbl.js` | ACTION |
+| `aenean-splintering-rime` | Aenean Splintering Rime | `cbl.js` | ACTION |
+| `aenean-whirled-ward` | Aenean Whirled Ward | `cbl.js` | ACTION |
+| `aerodrift` | Aerodrift | `cbl.js` | ACTION |
+| `amped-striker` | Amped Striker | `cbl.js` | ALLY |
+| `automaton-processor` | Automaton Processor | `cbl.js` | ITEM |
+| `auxiliary-power` | Auxiliary Power | `cbl.js` | ACTION |
+| `avaritas-mire` | Avarita’s Mire | `cbl.js` | UNIQUE/DOMAIN |
+| `bianca-opulent-portress` | Bianca, Opulent Portress | `cbl.js` | UNIQUE/ALLY |
+| `bitter-union` | Bitter Union | `cbl.js` | ACTION |
+| `blighthearted-sojourn` | Blighthearted Sojourn | `cbl.js` | UNIQUE/PHANTASIA |
+| `blistering-haze` | Blistering Haze | `cbl.js` | ACTION |
+| `blistering-insight` | Blistering Insight | `cbl.js` | ACTION |
+| `blood-offering` | Blood Offering | `cbl.js` | ACTION |
+| `cafe-host` | Cafe Host | `cbl.js` | ALLY |
+| `capacitor-core` | Capacitor Core | `cbl.js` | ITEM |
+| `charon-limbus-operator` | Charon, Limbus Operator | `cbl.js` | UNIQUE/ALLY |
+| `charred-reminder` | Charred Reminder | `cbl.js` | PHANTASIA |
+| `ciacco-cerberus-butcher` | Ciacco, Cerberus Butcher | `cbl.js` | UNIQUE/ALLY |
+| `cinders-of-conflict` | Cinders of Conflict | `cbl.js` | ACTION |
+| `cocytean-relic` | Cocytean Relic | `cbl.js` | REGALIA/ITEM |
+| `condense-aura` | Condense Aura | `cbl.js` | ACTION |
+| `contrapasso-sequence` | Contrapasso Sequence | `cbl.js` | UNIQUE/PHANTASIA |
+| `cremate` | Cremate | `cbl.js` | ACTION |
+| `curious-prodigy` | Curious Prodigy | `cbl.js` | ALLY |
+| `curious-synthesizer` | Curious Synthesizer | `cbl.js` | ALLY |
+| `deflect-projectiles` | Deflect Projectiles | `cbl.js` | ACTION |
+| `deploy-the-future` | Deploy the Future | `cbl.js` | ACTION |
+| `divergent-horizon` | Divergent Horizon | `cbl.js` | ACTION |
+| `essence-cultivation` | Essence Cultivation | `cbl.js` | ACTION |
+| `filmtech-s` | FilmTech S | `cbl.js` | ITEM |
+| `geryon-paradox-synthesis` | Geryon, Paradox Synthesis | `cbl.js` | UNIQUE/ALLY |
+| `lapith-of-higher-ground` | Lapith, Of Higher Ground | `cbl.js` | UNIQUE/ALLY |
+| `limbus-district-outskirts` | Limbus, District Outskirts | `cbl.js` | UNIQUE/DOMAIN |
+| `lucan-reactive-generator` | Lucan, Reactive Generator | `cbl.js` | UNIQUE/DOMAIN |
+| `maundy-veltech-chief` | Maundy, VelTech Chief | `cbl.js` | UNIQUE/ALLY |
+| `neos-essence` | Neos Essence | `cbl.js` | TOKEN/PHANTASIA |
+| `plasmatech-pistol` | PlasmaTech Pistol | `cbl.js` | ITEM |
+| `stratum-affluent-heights` | Stratum, Affluent Heights | `cbl.js` | UNIQUE/DOMAIN |
+| `veltech-deadeye` | VelTech Deadeye | `cbl.js` | ALLY |
+| `veltech-salesperson` | VelTech Salesperson | `cbl.js` | ALLY |
+| `veltech-technician` | VelTech Technician | `cbl.js` | ALLY |
+
+### A-2C. サブバッチ 2C（31枚）
+
+| slug | 英語名 | 置き場 | タイプ |
+|---|---|---|---|
+| `elysian-vector-manifestor` | Elysian Vector Manifestor | `cbl.js` | ALLY |
+| `embertrail-executioner` | Embertrail Executioner | `cbl.js` | ALLY |
+| `empowering-vortex` | Empowering Vortex | `cbl.js` | ACTION |
+| `enhancing-bubble` | Enhancing Bubble | `cbl.js` | ACTION |
+| `enthusiastic-concertgoers` | Enthusiastic Concertgoers | `cbl.js` | ALLY |
+| `exia-elemental` | Exia Elemental | `cbl.js` | ALLY |
+| `first-mistake` | First Mistake | `cbl.js` | ACTION |
+| `galvanic-necklace` | Galvanic Necklace | `cbl.js` | ITEM |
+| `harmonious-fractal` | Harmonious Fractal | `cbl.js` | PHANTASIA |
+| `heated-ravager` | Heated Ravager | `cbl.js` | ALLY |
+| `hydromantic-clarity` | Hydromantic Clarity | `cbl.js` | ACTION |
+| `ice-cream-sundae` | Ice Cream Sundae | `cbl.js` | ITEM |
+| `idyll-quarter` | Idyll Quarter | `cbl.js` | DOMAIN |
+| `ignitive-synthwright` | Ignitive Synthwright | `cbl.js` | ALLY |
+| `in-vitro-nostalgia` | In Vitro Nostalgia | `cbl.js` | ACTION |
+| `klutzy-waiter` | Klutzy Waiter | `cbl.js` | ALLY |
+| `leviathan-irruption` | Leviathan Irruption | `cbl.js` | ATTACK |
+| `libero-shredder` | Libero Shredder | `cbl.js` | ALLY |
+| `lightnings-premonition` | Lightning's Premonition | `cbl.js` | ACTION |
+| `limpid-bladehand` | Limpid Bladehand | `cbl.js` | ALLY |
+| `machinists-ward` | Machinist's Ward | `cbl.js` | ACTION |
+| `mechanized-showdown` | Mechanized Showdown | `cbl.js` | ACTION |
+| `memory-extraction` | Memory Extraction | `cbl.js` | ACTION |
+| `mindfrost` | Mindfrost | `cbl.js` | ACTION |
+| `moles-mark` | Mole's Mark | `cbl.js` | PHANTASIA |
+| `morbid-curiosity` | Morbid Curiosity | `cbl.js` | ACTION |
+| `multistroke-flash` | Multistroke Flash | `cbl.js` | ATTACK |
+| `orphanage-caretaker` | Orphanage Caretaker | `cbl.js` | ALLY |
+| `parallelization-barrier` | Parallelization Barrier | `cbl.js` | ACTION |
+| `pericardium-fractal` | Pericardium Fractal | `cbl.js` | PHANTASIA |
+| `phlebotomize` | Phlebotomize | `cbl.js` | ACTION |
+
+### A-2D. サブバッチ 2D（31枚）
+
+| slug | 英語名 | 置き場 | タイプ |
+|---|---|---|---|
+| `pocket-incinerator` | Pocket Incinerator | `cbl.js` | REGALIA/ITEM |
+| `preemptive-ward` | Preemptive Ward | `cbl.js` | ACTION |
+| `prismatic-bolt` | Prismatic Bolt | `cbl.js` | ACTION |
+| `purging-interference` | Purging Interference | `cbl.js` | UNIQUE/PHANTASIA |
+| `request-refund` | Request Refund | `cbl.js` | ACTION |
+| `rippling-songwarden` | Rippling Songwarden | `cbl.js` | ALLY |
+| `rising-amplitude` | Rising Amplitude | `cbl.js` | ACTION |
+| `salvation-in-ruin` | Salvation in Ruin | `cbl.js` | ACTION |
+| `salvations-dominion` | Salvation's Dominion | `cbl.js` | PHANTASIA/DOMAIN |
+| `scherzo-prestissimo` | Scherzo Prestissimo | `cbl.js` | ACTION |
+| `sinister-divulgence` | Sinister Divulgence | `cbl.js` | ACTION |
+| `sordelles-optimization` | Sordelle's Optimization | `cbl.js` | UNIQUE/PHANTASIA |
+| `spellbreaking-clash` | Spellbreaking Clash | `cbl.js` | ACTION |
+| `spellshield-double` | Spellshield: Double | `cbl.js` | ACTION |
+| `spellweaver-mentor` | Spellweaver Mentor | `cbl.js` | ALLY |
+| `stirred-sentiments` | Stirred Sentiments | `cbl.js` | PHANTASIA |
+| `stoke-the-flames` | Stoke the Flames | `cbl.js` | ACTION |
+| `stratus-deflector` | Stratus Deflector | `cbl.js` | REGALIA/ITEM |
+| `system-recovery` | System Recovery | `cbl.js` | ACTION |
+| `transient-surgeblade` | Transient Surgeblade | `cbl.js` | ALLY |
+| `trial-wayfinder` | Trial Wayfinder | `cbl.js` | REGALIA/ITEM |
+| `tributary-stifle` | Tributary Stifle | `cbl.js` | ACTION |
+| `twinsicle` | Twinsicle | `cbl.js` | ITEM |
+| `twirling-performer` | Twirling Performer | `cbl.js` | ALLY |
+| `unbidden-transfusion` | Unbidden Transfusion | `cbl.js` | ACTION |
+| `unfettered-optimism` | Unfettered Optimism | `cbl.js` | ACTION |
+| `urgent-evacuation` | Urgent Evacuation | `cbl.js` | ACTION |
+| `vaporwave-anointer` | Vaporwave Anointer | `cbl.js` | ALLY |
+| `vocal-warm-up` | Vocal Warm Up | `cbl.js` | PHANTASIA |
+| `voracious-trainee` | Voracious Trainee | `cbl.js` | ALLY |
+| `windswept-slash` | Windswept Slash | `cbl.js` | ATTACK |
+
+### A-3A. サブバッチ 3A（31枚）
+
+| slug | 英語名 | 置き場 | タイプ |
+|---|---|---|---|
+| `arclight-onslaught` | Arclight Onslaught | `cbl-1st.js` | ATTACK |
+| `avatar-of-harmonia` | Avatar of Harmonia | `cbl-1st.js` | UNIQUE/PHANTASIA/ALLY |
+| `azraels-sacrifice` | Azrael's Sacrifice | `pd-hmo.js` | ACTION |
+| `chains-of-absolution` | Chains of Absolution | `cbl-1st.js` | ACTION |
+| `creepy-pie` | Creepy Pie | `cblp.js` | ITEM |
+| `debrided-emanation` | Debrided Emanation | `cbl-1st.js` | UNIQUE/PHANTASIA |
+| `dielectric-prelate` | Dielectric Prelate | `pd-sky.js` | ALLY |
+| `electrostatic-discharge` | Electrostatic Discharge | `pd-sky.js` | ACTION |
+| `elysian-role-model` | Elysian Role Model | `pd-hmo.js` | ALLY |
+| `feed-the-hungry` | Feed the Hungry | `cblp.js` | ACTION |
+| `greater-boon-of-cinderplanning` | Greater Boon of Cinderplanning | `cblp.js` | GREATER BOON |
+| `greater-boon-of-elysian-blood` | Greater Boon of Elysian Blood | `pd-hmo.js` | GREATER BOON |
+| `greater-boon-of-faust` | Greater Boon of Faust | `cblp.js` | GREATER BOON |
+| `greater-boon-of-prospecting` | Greater Boon of Prospecting | `cblp.js` | GREATER BOON |
+| `greater-boon-of-pyric-renewal` | Greater Boon of Pyric Renewal | `cblp.js` | GREATER BOON |
+| `greater-boon-of-rakko` | Greater Boon of Rakko | `cblp.js` | GREATER BOON |
+| `greater-boon-of-virelai` | Greater Boon of Virelai | `pd-sky.js` | GREATER BOON |
+| `lesser-boon-of-cinderplanning` | Lesser Boon of Cinderplanning | `cblp.js` | LESSER BOON |
+| `lesser-boon-of-faust` | Lesser Boon of Faust | `cblp.js` | LESSER BOON |
+| `lesser-boon-of-impetus` | Lesser Boon of Impetus | `cblp.js` | LESSER BOON |
+| `lesser-boon-of-incitement` | Lesser Boon of Incitement | `cblp.js` | LESSER BOON |
+| `lesser-boon-of-marksmen` | Lesser Boon of Marksmen | `cblp.js` | LESSER BOON |
+| `lesser-boon-of-recycling` | Lesser Boon of Recycling | `cblp.js` | LESSER BOON |
+| `lesser-boon-of-suited` | Lesser Boon of Suited | `cblp.js` | LESSER BOON |
+| `master-cerebral-equalizer` | Master Cerebral Equalizer | `cbl-1st.js` | REGALIA/ITEM |
+| `raziels-storm` | Raziel's Storm | `pd-sky.js` | ACTION |
+| `safeguard-templar` | Safeguard Templar | `pd-hmo.js` | ALLY |
+| `sonic-boom-thunders-echo` | Sonic Boom, Thunder's Echo | `pd-sky.js` | REGALIA/ITEM |
+| `sound-barrier` | Sound Barrier | `pd-sky.js` | ACTION |
+| `statius-absolving-keeper` | Statius, Absolving Keeper | `cbl-1st.js` | UNIQUE/ALLY |
+| `surging-allegro` | Surging Allegro | `pd-sky.js` | ACTION |
+
+### A-3B. サブバッチ 3B（26枚）
+
+| slug | 英語名 | 置き場 | タイプ |
+|---|---|---|---|
+| `breezy-consonance` | Breezy Consonance | `rec-sky.js` | ACTION |
+| `collateral-overload` | Collateral Overload | `rec-mst.js` | ACTION |
+| `cryonic-quadroid` | Cryonic Quadroid | `rec-mst.js` | ALLY |
+| `discorp-administrator-card` | DisCorp Administrator Card | `rec-mst.js` | REGALIA/ITEM |
+| `discorp-retainer` | DisCorp Retainer | `rec-mst.js` | ALLY |
+| `emboldened-cadet` | Emboldened Cadet | `rec-sky.js` | ALLY |
+| `enjoining-melody` | Enjoining Melody | `rec-sky.js` | ACTION |
+| `glittering-penlight` | Glittering Penlight | `rec-sky.js` | REGALIA/ITEM |
+| `gusty-fan` | Gusty Fan | `rec-sky.js` | ALLY |
+| `hiemal-disruption-droid` | Hiemal Disruption Droid | `rec-mst.js` | ALLY |
+| `hypothermic-biroid` | Hypothermic Biroid | `rec-mst.js` | ALLY |
+| `machine-replicator` | Machine Replicator | `rec-mst.js` | REGALIA/ITEM |
+| `modular-armaton` | Modular Armaton | `rec-mst.js` | ALLY |
+| `protocol-aggression` | Protocol/AGGRESSION | `rec-mst.js` | PHANTASIA |
+| `protocol-cloud` | Protocol/CLOUD | `rec-mst.js` | PHANTASIA |
+| `protocol-duplication` | Protocol/DUPLICATION | `rec-mst.js` | PHANTASIA |
+| `protocol-firewall` | Protocol/FIREWALL | `rec-mst.js` | PHANTASIA |
+| `protocol-protection` | Protocol/PROTECTION | `rec-mst.js` | PHANTASIA |
+| `protocol-refactor` | Protocol/REFACTOR | `rec-mst.js` | PHANTASIA |
+| `sapiential-codex` | Sapiential Codex | `rec-sky.js` | REGALIA/ITEM |
+| `simple-bot` | Simple Bot | `rec-mst.js` | ALLY |
+| `stifling-refutation` | Stifling Refutation | `rec-sky.js` | ACTION |
+| `surveillance-module` | Surveillance Module | `rec-mst.js` | REGALIA/ITEM |
+| `tailwind-vestal` | Tailwind Vestal | `rec-sky.js` | ALLY |
+| `virgilian-prime` | Virgilian Prime | `rec-mst.js` | UNIQUE/PHANTASIA/ALLY |
+| `wavelength-projector` | Wavelength Projector | `rec-sky.js` | REGALIA/ITEM |
+
+---
+
+## 付録B. 計測スクリプト（⚠️ コミットしない。`tmp/dev/154/` 等に置いて実行する）
+
+### B-1. `expect.mjs` — 変わるはずのファイルを予測する（V7・V8）
+
+```js
+// usage: node expect.mjs <root> <slugsFile>   slugsFile = 付録Aのそのサブバッチの slug を1行1つ
+//   予測するのは「訳した slug」「関連カードに訳した slug が出るカード」「訳した slug を収録するセット」「訳した slug を含む大会デッキ」の4つ
+//   ⚠️ 1A は terms 9語の波及で 1B の31ページが加わる（§8-1）——このスクリプトは terms の波及を見ない
+import fs from "fs"; import path from "path";
+const [root, listFile] = process.argv.slice(2);
+const B = new Set(fs.readFileSync(listFile, "utf8").split(/\s+/).filter(Boolean));
+const snap = JSON.parse(fs.readFileSync(path.join(root, "tmp/api-cache/cards-snapshot.json")));
+const cards = new Set(B); const sets = new Set();
+for (const c of snap.cards) {
+  for (const l of [c.references || [], c.referenced_by || []]) for (const r of l) if (B.has(r.slug)) cards.add(c.slug);
+  if (B.has(c.slug)) for (const e of c.editions) sets.add(e.set.prefix.toLowerCase().replace(/\s+/g, "-"));
+}
+const tdir = path.join(root, "tournaments"); const tour = [];
+for (const id of fs.readdirSync(tdir)) { const f = path.join(tdir, id, "decks.html"); if (!fs.existsSync(f)) continue;
+  const s = fs.readFileSync(f, "utf8"); if ([...B].some((x) => s.includes(`/cards/${x}/`))) tour.push(id); }
+console.log(`slugs ${B.size} / cards ${cards.size}（追加: ${[...cards].filter((x) => !B.has(x)).sort().join(" ") || "なし"}） / sets ${sets.size}（${[...sets].sort().join(" ")}） / tournaments ${tour.length}`);
+```
+
+設計時の出力（2026-12-05 のスナップショット）: 1B `cards 31（追加: なし） / sets 5` ／ 2A `cards 39（追加: beatrice-master-directive neos-essence powercell protocol-refactor） / sets 3` ／ 3B `cards 28（追加: powercell servitor） / sets 2`。**tournaments は全サブバッチで 0**
+
+### B-2. `corecheck.mjs` — 中核語の誤爆を数える（V6-b）
+
+```js
+// usage: node corecheck.mjs <root>
+//   (a) en: 英語効果文にキーが当たるカード数（＝用語解説が出るはずの枚数）
+//   (b) jpOnly: 和訳の効果文に中核語があるのに英語にキーが無いカード（＝訳文ゲートだけで採られる＝誤ハイライトの疑い）
+import fs from "fs"; import path from "path"; import vm from "vm";
+const root = process.argv[2];
+const ctx = { window: {} }; vm.createContext(ctx);
+vm.runInContext(fs.readFileSync(path.join(root, "data/translations.js"), "utf8"), ctx);
+const terms = ctx.window.GA_I18N.terms;
+const KEYS = ["compiled", "casella sings", "aria", "on premiere", "finale", "devoted", "spirit dissonance", "song deck", "unlockable"];
+const e = JSON.parse(fs.readFileSync(path.join(root, "data/tl-effects.json"), "utf8")).e;
+const cards = JSON.parse(fs.readFileSync(path.join(root, "tmp/api-cache/cards-snapshot.json"), "utf8")).cards;
+const esc = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+const out = {};
+for (const k of KEYS) {
+  const t = terms[k]; if (!t) { out[k] = "terms に無い"; continue; }
+  const core = t.jp.split("（")[0]; const re = new RegExp("\\b" + esc(k));
+  const en = cards.filter((c) => re.test(String(c.effect || "").replace(/\*/g, "").toLowerCase()));
+  const enSet = new Set(en.map((c) => c.slug));
+  const jpOnly = Object.entries(e).filter(([s, v]) => String(v).replace(/\*/g, "").includes(core) && !enSet.has(s)).map(([s]) => s);
+  out[k] = { core, en: en.length, jpOnly };
+}
+console.log(JSON.stringify(out, null, 1));
+```
+
+設計時の出力（仮訳・全8サブバッチ投入後）: `en` は §2-3 の表と同じ（14 / 18 / 9 / 7 / 2 / 6 / 3 / 15 / 2）、**`jpOnly` は9語とも `[]`**
