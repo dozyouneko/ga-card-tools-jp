@@ -5582,7 +5582,7 @@
   </url>
   <url>
     <loc>https://ga-card-tools-jp.pages.dev/sets/rdo/</loc>
-    <lastmod>2026-11-18</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
@@ -5606,13 +5606,13 @@
   </url>
   <url>
     <loc>https://ga-card-tools-jp.pages.dev/sets/rdopd/</loc>
-    <lastmod>2026-11-18</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://ga-card-tools-jp.pages.dev/sets/rdoevp/</loc>
-    <lastmod>2026-11-18</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
@@ -5726,7 +5726,7 @@
   </url>
   <url>
     <loc>https://ga-card-tools-jp.pages.dev/sets/p25/</loc>
-    <lastmod>2026-11-18</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
@@ -5798,7 +5798,7 @@
   </url>
   <url>
     <loc>https://ga-card-tools-jp.pages.dev/sets/alc/</loc>
-    <lastmod>2026-11-18</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
@@ -5810,13 +5810,13 @@
   </url>
   <url>
     <loc>https://ga-card-tools-jp.pages.dev/sets/alcsd/</loc>
-    <lastmod>2026-11-18</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://ga-card-tools-jp.pages.dev/sets/p24/</loc>
-    <lastmod>2026-11-18</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
@@ -5852,13 +5852,13 @@
   </url>
   <url>
     <loc>https://ga-card-tools-jp.pages.dev/sets/doa-alter/</loc>
-    <lastmod>2026-11-18</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://ga-card-tools-jp.pages.dev/sets/doasd/</loc>
-    <lastmod>2026-11-18</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
@@ -5882,13 +5882,13 @@
   </url>
   <url>
     <loc>https://ga-card-tools-jp.pages.dev/sets/doa-1st/</loc>
-    <lastmod>2026-11-18</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://ga-card-tools-jp.pages.dev/sets/doap/</loc>
-    <lastmod>2026-08-24</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
@@ -5907,6 +5907,60 @@
   <url>
     <loc>https://ga-card-tools-jp.pages.dev/sets/demo22/</loc>
     <lastmod>2025-03-07</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://ga-card-tools-jp.pages.dev/sets/cbl/</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://ga-card-tools-jp.pages.dev/sets/cbl-1st/</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://ga-card-tools-jp.pages.dev/sets/cblevp/</loc>
+    <lastmod>2026-10-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://ga-card-tools-jp.pages.dev/sets/cblos/</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://ga-card-tools-jp.pages.dev/sets/cblp/</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://ga-card-tools-jp.pages.dev/sets/pd-hmo/</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://ga-card-tools-jp.pages.dev/sets/pd-sky/</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://ga-card-tools-jp.pages.dev/sets/rec-mst/</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://ga-card-tools-jp.pages.dev/sets/rec-sky/</loc>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
@@ -6067,6 +6121,12 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://ga-card-tools-jp.pages.dev/cards/aenean-frostbite/</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://ga-card-tools-jp.pages.dev/cards/aenean-frostlance/</loc>
     <lastmod>2026-08-21</lastmod>
     <changefreq>monthly</changefreq>
@@ -6079,8 +6139,20 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://ga-card-tools-jp.pages.dev/cards/aenean-guiding-breeze/</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://ga-card-tools-jp.pages.dev/cards/aenean-guttering-flames/</loc>
     <lastmod>2026-08-21</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://ga-card-tools-jp.pages.dev/cards/aenean-immolation/</loc>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
@@ -6115,6 +6187,12 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://ga-card-tools-jp.pages.dev/cards/aenean-splintering-rime/</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://ga-card-tools-jp.pages.dev/cards/aenean-swelling-gusts/</loc>
     <lastmod>2026-08-21</lastmod>
     <changefreq>monthly</changefreq>
@@ -6135,6 +6213,18 @@
   <url>
     <loc>https://ga-card-tools-jp.pages.dev/cards/aenean-ward/</loc>
     <lastmod>2026-08-21</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://ga-card-tools-jp.pages.dev/cards/aenean-whirled-ward/</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://ga-card-tools-jp.pages.dev/cards/aerodrift/</loc>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
@@ -6207,6 +6297,12 @@
   <url>
     <loc>https://ga-card-tools-jp.pages.dev/cards/airship-engineer/</loc>
     <lastmod>2025-01-20</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://ga-card-tools-jp.pages.dev/cards/aiss-yustera/</loc>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
@@ -6337,6 +6433,18 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://ga-card-tools-jp.pages.dev/cards/amped-bandmate/</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://ga-card-tools-jp.pages.dev/cards/amped-striker/</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://ga-card-tools-jp.pages.dev/cards/anathemas-end/</loc>
     <lastmod>2025-01-21</lastmod>
     <changefreq>monthly</changefreq>
@@ -6351,6 +6459,18 @@
   <url>
     <loc>https://ga-card-tools-jp.pages.dev/cards/angel-attendant/</loc>
     <lastmod>2026-04-02</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://ga-card-tools-jp.pages.dev/cards/angel-in-disguise/</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://ga-card-tools-jp.pages.dev/cards/angelic-barrette/</loc>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
@@ -6549,6 +6669,12 @@
   <url>
     <loc>https://ga-card-tools-jp.pages.dev/cards/archon-broadsword/</loc>
     <lastmod>2026-08-20</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://ga-card-tools-jp.pages.dev/cards/arclight-onslaught/</loc>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
@@ -6859,8 +6985,26 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://ga-card-tools-jp.pages.dev/cards/automaton-processor/</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://ga-card-tools-jp.pages.dev/cards/auxiliary-power/</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://ga-card-tools-jp.pages.dev/cards/avalon-cursed-isle/</loc>
     <lastmod>2025-01-21</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://ga-card-tools-jp.pages.dev/cards/avaritas-mire/</loc>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
@@ -6879,6 +7023,12 @@
   <url>
     <loc>https://ga-card-tools-jp.pages.dev/cards/avatar-of-genbu/</loc>
     <lastmod>2026-04-02</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://ga-card-tools-jp.pages.dev/cards/avatar-of-harmonia/</loc>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
@@ -6915,6 +7065,12 @@
   <url>
     <loc>https://ga-card-tools-jp.pages.dev/cards/azrael-archangel-of-materia/</loc>
     <lastmod>2026-04-02</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://ga-card-tools-jp.pages.dev/cards/azraels-sacrifice/</loc>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
@@ -7159,6 +7315,24 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://ga-card-tools-jp.pages.dev/cards/beatrice-cybernetic-catalyst/</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://ga-card-tools-jp.pages.dev/cards/beatrice-master-directive/</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://ga-card-tools-jp.pages.dev/cards/beatrice-program-architect/</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://ga-card-tools-jp.pages.dev/cards/beckon-attention/</loc>
     <lastmod>2026-04-02</lastmod>
     <changefreq>monthly</changefreq>
@@ -7267,6 +7441,12 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://ga-card-tools-jp.pages.dev/cards/bianca-opulent-portress/</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://ga-card-tools-jp.pages.dev/cards/biding-cinquedea/</loc>
     <lastmod>2025-12-05</lastmod>
     <changefreq>monthly</changefreq>
@@ -7305,6 +7485,12 @@
   <url>
     <loc>https://ga-card-tools-jp.pages.dev/cards/bishops-cross/</loc>
     <lastmod>2025-12-05</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://ga-card-tools-jp.pages.dev/cards/bitter-union/</loc>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
@@ -7435,6 +7621,12 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://ga-card-tools-jp.pages.dev/cards/blighthearted-sojourn/</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://ga-card-tools-jp.pages.dev/cards/blightroot/</loc>
     <lastmod>2025-01-21</lastmod>
     <changefreq>monthly</changefreq>
@@ -7465,6 +7657,18 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://ga-card-tools-jp.pages.dev/cards/blistering-haze/</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://ga-card-tools-jp.pages.dev/cards/blistering-insight/</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://ga-card-tools-jp.pages.dev/cards/blistering-insurgent/</loc>
     <lastmod>2026-08-21</lastmod>
     <changefreq>monthly</changefreq>
@@ -7485,6 +7689,12 @@
   <url>
     <loc>https://ga-card-tools-jp.pages.dev/cards/blood-dragons-pact/</loc>
     <lastmod>2026-04-02</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://ga-card-tools-jp.pages.dev/cards/blood-offering/</loc>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
@@ -7611,6 +7821,12 @@
   <url>
     <loc>https://ga-card-tools-jp.pages.dev/cards/breaths-coloratura/</loc>
     <lastmod>2026-08-21</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://ga-card-tools-jp.pages.dev/cards/breezy-consonance/</loc>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
@@ -7771,6 +7987,12 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://ga-card-tools-jp.pages.dev/cards/cafe-host/</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://ga-card-tools-jp.pages.dev/cards/calamity-cannon/</loc>
     <lastmod>2026-08-20</lastmod>
     <changefreq>monthly</changefreq>
@@ -7827,6 +8049,12 @@
   <url>
     <loc>https://ga-card-tools-jp.pages.dev/cards/capacitance-x-psycho/</loc>
     <lastmod>2026-08-21</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://ga-card-tools-jp.pages.dev/cards/capacitor-core/</loc>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
@@ -7905,6 +8133,48 @@
   <url>
     <loc>https://ga-card-tools-jp.pages.dev/cards/cascading-round/</loc>
     <lastmod>2025-01-21</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://ga-card-tools-jp.pages.dev/cards/casella-skys-cantatrice/</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://ga-card-tools-jp.pages.dev/cards/casella-volant-songstress/</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://ga-card-tools-jp.pages.dev/cards/casella-wistful-refrain/</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://ga-card-tools-jp.pages.dev/cards/casellas-encore/</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://ga-card-tools-jp.pages.dev/cards/casellas-indomitable-hymn/</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://ga-card-tools-jp.pages.dev/cards/casellas-poise/</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://ga-card-tools-jp.pages.dev/cards/casellas-prelude/</loc>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
@@ -8059,6 +8329,12 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://ga-card-tools-jp.pages.dev/cards/chains-of-absolution/</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://ga-card-tools-jp.pages.dev/cards/chalice-of-blood/</loc>
     <lastmod>2025-01-21</lastmod>
     <changefreq>monthly</changefreq>
@@ -8185,6 +8461,18 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://ga-card-tools-jp.pages.dev/cards/charon-limbus-operator/</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://ga-card-tools-jp.pages.dev/cards/charred-reminder/</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://ga-card-tools-jp.pages.dev/cards/chasing-shadows/</loc>
     <lastmod>2026-04-02</lastmod>
     <changefreq>monthly</changefreq>
@@ -8239,6 +8527,12 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://ga-card-tools-jp.pages.dev/cards/chromatic/</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://ga-card-tools-jp.pages.dev/cards/chronowarp/</loc>
     <lastmod>2025-07-24</lastmod>
     <changefreq>monthly</changefreq>
@@ -8247,6 +8541,12 @@
   <url>
     <loc>https://ga-card-tools-jp.pages.dev/cards/chrysalis-hazy-caterpillar/</loc>
     <lastmod>2025-07-24</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://ga-card-tools-jp.pages.dev/cards/ciacco-cerberus-butcher/</loc>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
@@ -8283,6 +8583,18 @@
   <url>
     <loc>https://ga-card-tools-jp.pages.dev/cards/cinderbloom-tender/</loc>
     <lastmod>2025-01-20</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://ga-card-tools-jp.pages.dev/cards/cinders-of-conflict/</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://ga-card-tools-jp.pages.dev/cards/ciriatto-turbine-overdroid/</loc>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
@@ -8407,6 +8719,30 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://ga-card-tools-jp.pages.dev/cards/cocytean-relic/</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://ga-card-tools-jp.pages.dev/cards/cognoid-cycler/</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://ga-card-tools-jp.pages.dev/cards/cognoid-energizer/</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://ga-card-tools-jp.pages.dev/cards/cognoid-revitalizer/</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://ga-card-tools-jp.pages.dev/cards/coiled-fatestone/</loc>
     <lastmod>2025-03-07</lastmod>
     <changefreq>monthly</changefreq>
@@ -8415,6 +8751,12 @@
   <url>
     <loc>https://ga-card-tools-jp.pages.dev/cards/collapsing-trap/</loc>
     <lastmod>2025-01-20</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://ga-card-tools-jp.pages.dev/cards/collateral-overload/</loc>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
@@ -8487,6 +8829,12 @@
   <url>
     <loc>https://ga-card-tools-jp.pages.dev/cards/condemning-evisceration/</loc>
     <lastmod>2025-12-05</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://ga-card-tools-jp.pages.dev/cards/condense-aura/</loc>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
@@ -8575,6 +8923,12 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://ga-card-tools-jp.pages.dev/cards/construct-slime/</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://ga-card-tools-jp.pages.dev/cards/consumption-ring/</loc>
     <lastmod>2025-07-24</lastmod>
     <changefreq>monthly</changefreq>
@@ -8583,6 +8937,12 @@
   <url>
     <loc>https://ga-card-tools-jp.pages.dev/cards/contraband-revolver/</loc>
     <lastmod>2026-08-20</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://ga-card-tools-jp.pages.dev/cards/contrapasso-sequence/</loc>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
@@ -8707,8 +9067,20 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://ga-card-tools-jp.pages.dev/cards/corrupted-farmhand/</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://ga-card-tools-jp.pages.dev/cards/corsair-captain/</loc>
     <lastmod>2025-07-24</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://ga-card-tools-jp.pages.dev/cards/coruscant-iem/</loc>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
@@ -8791,6 +9163,12 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://ga-card-tools-jp.pages.dev/cards/cpu-bot/</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://ga-card-tools-jp.pages.dev/cards/crackling-incineration/</loc>
     <lastmod>2025-12-05</lastmod>
     <changefreq>monthly</changefreq>
@@ -8823,6 +9201,18 @@
   <url>
     <loc>https://ga-card-tools-jp.pages.dev/cards/creeping-torment/</loc>
     <lastmod>2025-01-19</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://ga-card-tools-jp.pages.dev/cards/creepy-pie/</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://ga-card-tools-jp.pages.dev/cards/cremate/</loc>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
@@ -8935,6 +9325,12 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://ga-card-tools-jp.pages.dev/cards/cryonic-quadroid/</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://ga-card-tools-jp.pages.dev/cards/crystal-accretion/</loc>
     <lastmod>2025-12-05</lastmod>
     <changefreq>monthly</changefreq>
@@ -8997,6 +9393,18 @@
   <url>
     <loc>https://ga-card-tools-jp.pages.dev/cards/cure-the-flesh/</loc>
     <lastmod>2025-01-18</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://ga-card-tools-jp.pages.dev/cards/curious-prodigy/</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://ga-card-tools-jp.pages.dev/cards/curious-synthesizer/</loc>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
@@ -9127,8 +9535,20 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://ga-card-tools-jp.pages.dev/cards/debrided-emanation/</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://ga-card-tools-jp.pages.dev/cards/decaying-reproach/</loc>
     <lastmod>2026-04-02</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://ga-card-tools-jp.pages.dev/cards/decompile-program/</loc>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
@@ -9153,6 +9573,12 @@
   <url>
     <loc>https://ga-card-tools-jp.pages.dev/cards/defenders-maul/</loc>
     <lastmod>2026-08-20</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://ga-card-tools-jp.pages.dev/cards/deflect-projectiles/</loc>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
@@ -9213,6 +9639,12 @@
   <url>
     <loc>https://ga-card-tools-jp.pages.dev/cards/deploy-gunshield/</loc>
     <lastmod>2025-01-21</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://ga-card-tools-jp.pages.dev/cards/deploy-the-future/</loc>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
@@ -9285,6 +9717,12 @@
   <url>
     <loc>https://ga-card-tools-jp.pages.dev/cards/devoted-martyr/</loc>
     <lastmod>2025-07-24</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://ga-card-tools-jp.pages.dev/cards/devotions-guidance/</loc>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
@@ -9409,6 +9847,12 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://ga-card-tools-jp.pages.dev/cards/dielectric-prelate/</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://ga-card-tools-jp.pages.dev/cards/diffusive-block/</loc>
     <lastmod>2025-01-21</lastmod>
     <changefreq>monthly</changefreq>
@@ -9439,6 +9883,12 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://ga-card-tools-jp.pages.dev/cards/directors-terminal/</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://ga-card-tools-jp.pages.dev/cards/direwolf/</loc>
     <lastmod>2025-03-07</lastmod>
     <changefreq>monthly</changefreq>
@@ -9465,6 +9915,18 @@
   <url>
     <loc>https://ga-card-tools-jp.pages.dev/cards/discordia-harp-of-malice/</loc>
     <lastmod>2025-01-21</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://ga-card-tools-jp.pages.dev/cards/discorp-administrator-card/</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://ga-card-tools-jp.pages.dev/cards/discorp-retainer/</loc>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
@@ -9537,6 +9999,12 @@
   <url>
     <loc>https://ga-card-tools-jp.pages.dev/cards/distort-reality/</loc>
     <lastmod>2026-04-02</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://ga-card-tools-jp.pages.dev/cards/divergent-horizon/</loc>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
@@ -9817,6 +10285,24 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://ga-card-tools-jp.pages.dev/cards/electech-slime/</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://ga-card-tools-jp.pages.dev/cards/electra-stormlight-beacon/</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://ga-card-tools-jp.pages.dev/cards/electrostatic-discharge/</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://ga-card-tools-jp.pages.dev/cards/elucidate-plans/</loc>
     <lastmod>2026-04-02</lastmod>
     <changefreq>monthly</changefreq>
@@ -9847,8 +10333,20 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://ga-card-tools-jp.pages.dev/cards/elysian-role-model/</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://ga-card-tools-jp.pages.dev/cards/elysian-test-subject/</loc>
     <lastmod>2026-08-21</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://ga-card-tools-jp.pages.dev/cards/elysian-vector-manifestor/</loc>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
@@ -9883,8 +10381,20 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://ga-card-tools-jp.pages.dev/cards/embertrail-executioner/</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://ga-card-tools-jp.pages.dev/cards/emberwrath-witch/</loc>
     <lastmod>2026-04-02</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://ga-card-tools-jp.pages.dev/cards/emboldened-cadet/</loc>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
@@ -9951,6 +10461,12 @@
   <url>
     <loc>https://ga-card-tools-jp.pages.dev/cards/empowering-tincture/</loc>
     <lastmod>2025-01-19</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://ga-card-tools-jp.pages.dev/cards/empowering-vortex/</loc>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
@@ -10033,6 +10549,18 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://ga-card-tools-jp.pages.dev/cards/enhancing-bubble/</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://ga-card-tools-jp.pages.dev/cards/enjoining-melody/</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://ga-card-tools-jp.pages.dev/cards/enrage/</loc>
     <lastmod>2025-02-04</lastmod>
     <changefreq>monthly</changefreq>
@@ -10059,6 +10587,12 @@
   <url>
     <loc>https://ga-card-tools-jp.pages.dev/cards/enthralling-visage/</loc>
     <lastmod>2025-01-22</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://ga-card-tools-jp.pages.dev/cards/enthusiastic-concertgoers/</loc>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
@@ -10147,8 +10681,26 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://ga-card-tools-jp.pages.dev/cards/essence-accumulator/</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://ga-card-tools-jp.pages.dev/cards/essence-crucible/</loc>
     <lastmod>2026-04-02</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://ga-card-tools-jp.pages.dev/cards/essence-cultivation/</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://ga-card-tools-jp.pages.dev/cards/essence-harvester/</loc>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
@@ -10255,6 +10807,18 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://ga-card-tools-jp.pages.dev/cards/evil-claw-calcabrina/</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://ga-card-tools-jp.pages.dev/cards/evil-claw-malacoda/</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://ga-card-tools-jp.pages.dev/cards/exalted-dorumegian-throne/</loc>
     <lastmod>2025-01-21</lastmod>
     <changefreq>monthly</changefreq>
@@ -10299,6 +10863,12 @@
   <url>
     <loc>https://ga-card-tools-jp.pages.dev/cards/exhilarating-plume/</loc>
     <lastmod>2026-08-21</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://ga-card-tools-jp.pages.dev/cards/exia-elemental/</loc>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
@@ -10395,6 +10965,12 @@
   <url>
     <loc>https://ga-card-tools-jp.pages.dev/cards/extortion-scheme/</loc>
     <lastmod>2025-01-21</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://ga-card-tools-jp.pages.dev/cards/extract-consciousness/</loc>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
@@ -10591,6 +11167,12 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://ga-card-tools-jp.pages.dev/cards/feed-the-hungry/</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://ga-card-tools-jp.pages.dev/cards/felicitous-flock/</loc>
     <lastmod>2025-03-07</lastmod>
     <changefreq>monthly</changefreq>
@@ -10669,6 +11251,18 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://ga-card-tools-jp.pages.dev/cards/filmtech-s/</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://ga-card-tools-jp.pages.dev/cards/final-refrain/</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://ga-card-tools-jp.pages.dev/cards/final-stroke/</loc>
     <lastmod>2025-01-21</lastmod>
     <changefreq>monthly</changefreq>
@@ -10725,6 +11319,12 @@
   <url>
     <loc>https://ga-card-tools-jp.pages.dev/cards/fireworks-display/</loc>
     <lastmod>2025-01-18</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://ga-card-tools-jp.pages.dev/cards/first-mistake/</loc>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
@@ -10851,6 +11451,12 @@
   <url>
     <loc>https://ga-card-tools-jp.pages.dev/cards/flared-iridescence/</loc>
     <lastmod>2025-12-05</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://ga-card-tools-jp.pages.dev/cards/flaring-cadenza/</loc>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
@@ -11055,6 +11661,12 @@
   <url>
     <loc>https://ga-card-tools-jp.pages.dev/cards/forese-fervid-cantor/</loc>
     <lastmod>2026-08-21</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://ga-card-tools-jp.pages.dev/cards/foreses-confession/</loc>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
@@ -11539,8 +12151,20 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://ga-card-tools-jp.pages.dev/cards/galvanic-necklace/</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://ga-card-tools-jp.pages.dev/cards/galvanizing-gale/</loc>
     <lastmod>2026-01-30</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://ga-card-tools-jp.pages.dev/cards/ganiedas-memories/</loc>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
@@ -11643,6 +12267,12 @@
   <url>
     <loc>https://ga-card-tools-jp.pages.dev/cards/genuflecting-execution/</loc>
     <lastmod>2025-12-05</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://ga-card-tools-jp.pages.dev/cards/geryon-paradox-synthesis/</loc>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
@@ -11769,6 +12399,12 @@
   <url>
     <loc>https://ga-card-tools-jp.pages.dev/cards/glimmering-refusal/</loc>
     <lastmod>2025-03-07</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://ga-card-tools-jp.pages.dev/cards/glittering-penlight/</loc>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
@@ -11923,6 +12559,12 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://ga-card-tools-jp.pages.dev/cards/greater-boon-of-cinderplanning/</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://ga-card-tools-jp.pages.dev/cards/greater-boon-of-connection/</loc>
     <lastmod>2026-08-16</lastmod>
     <changefreq>monthly</changefreq>
@@ -11941,8 +12583,20 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://ga-card-tools-jp.pages.dev/cards/greater-boon-of-elysian-blood/</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://ga-card-tools-jp.pages.dev/cards/greater-boon-of-enki/</loc>
     <lastmod>2026-04-02</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://ga-card-tools-jp.pages.dev/cards/greater-boon-of-faust/</loc>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
@@ -11989,8 +12643,26 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://ga-card-tools-jp.pages.dev/cards/greater-boon-of-prospecting/</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://ga-card-tools-jp.pages.dev/cards/greater-boon-of-proxia/</loc>
     <lastmod>2026-08-16</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://ga-card-tools-jp.pages.dev/cards/greater-boon-of-pyric-renewal/</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://ga-card-tools-jp.pages.dev/cards/greater-boon-of-rakko/</loc>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
@@ -12009,6 +12681,12 @@
   <url>
     <loc>https://ga-card-tools-jp.pages.dev/cards/greater-boon-of-the-underdog/</loc>
     <lastmod>2026-04-02</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://ga-card-tools-jp.pages.dev/cards/greater-boon-of-virelai/</loc>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
@@ -12091,6 +12769,12 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://ga-card-tools-jp.pages.dev/cards/gustfront-birdroid/</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://ga-card-tools-jp.pages.dev/cards/gustguard-bastion/</loc>
     <lastmod>2026-01-30</lastmod>
     <changefreq>monthly</changefreq>
@@ -12105,6 +12789,12 @@
   <url>
     <loc>https://ga-card-tools-jp.pages.dev/cards/gusttech-shield/</loc>
     <lastmod>2026-08-21</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://ga-card-tools-jp.pages.dev/cards/gusty-fan/</loc>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
@@ -12145,6 +12835,12 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://ga-card-tools-jp.pages.dev/cards/half-angels-echo/</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://ga-card-tools-jp.pages.dev/cards/halocline-scout/</loc>
     <lastmod>2025-01-20</lastmod>
     <changefreq>monthly</changefreq>
@@ -12171,6 +12867,12 @@
   <url>
     <loc>https://ga-card-tools-jp.pages.dev/cards/hardy-veteran/</loc>
     <lastmod>2026-08-21</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://ga-card-tools-jp.pages.dev/cards/harmonious-fractal/</loc>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
@@ -12249,6 +12951,12 @@
   <url>
     <loc>https://ga-card-tools-jp.pages.dev/cards/heartsong-reclamation/</loc>
     <lastmod>2026-04-02</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://ga-card-tools-jp.pages.dev/cards/heated-ravager/</loc>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
@@ -12369,6 +13077,18 @@
   <url>
     <loc>https://ga-card-tools-jp.pages.dev/cards/hide-in-bush/</loc>
     <lastmod>2025-01-21</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://ga-card-tools-jp.pages.dev/cards/hiemal-disruption-droid/</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://ga-card-tools-jp.pages.dev/cards/hiemal-droid/</loc>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
@@ -12511,8 +13231,26 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://ga-card-tools-jp.pages.dev/cards/hydrocycler-droid/</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://ga-card-tools-jp.pages.dev/cards/hydrofilter-biroid/</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://ga-card-tools-jp.pages.dev/cards/hydroguard-retainer/</loc>
     <lastmod>2025-01-19</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://ga-card-tools-jp.pages.dev/cards/hydromantic-clarity/</loc>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
@@ -12523,8 +13261,26 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://ga-card-tools-jp.pages.dev/cards/hyperram-hydroid/</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://ga-card-tools-jp.pages.dev/cards/hypothermia/</loc>
     <lastmod>2025-01-19</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://ga-card-tools-jp.pages.dev/cards/hypothermic-biroid/</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://ga-card-tools-jp.pages.dev/cards/ice-cream-sundae/</loc>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
@@ -12543,6 +13299,12 @@
   <url>
     <loc>https://ga-card-tools-jp.pages.dev/cards/idle-thoughts/</loc>
     <lastmod>2025-01-19</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://ga-card-tools-jp.pages.dev/cards/idyll-quarter/</loc>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
@@ -12573,6 +13335,12 @@
   <url>
     <loc>https://ga-card-tools-jp.pages.dev/cards/ignition-draw/</loc>
     <lastmod>2025-12-05</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://ga-card-tools-jp.pages.dev/cards/ignitive-synthwright/</loc>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
@@ -12709,6 +13477,12 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://ga-card-tools-jp.pages.dev/cards/in-vitro-nostalgia/</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://ga-card-tools-jp.pages.dev/cards/incandescent-reliquary/</loc>
     <lastmod>2025-03-07</lastmod>
     <changefreq>monthly</changefreq>
@@ -12747,6 +13521,12 @@
   <url>
     <loc>https://ga-card-tools-jp.pages.dev/cards/incinerated-templar/</loc>
     <lastmod>2025-07-24</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://ga-card-tools-jp.pages.dev/cards/incinerator-drone/</loc>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
@@ -12891,6 +13671,12 @@
   <url>
     <loc>https://ga-card-tools-jp.pages.dev/cards/inspiring-call/</loc>
     <lastmod>2025-01-21</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://ga-card-tools-jp.pages.dev/cards/instantiation/</loc>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
@@ -13177,6 +13963,18 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://ga-card-tools-jp.pages.dev/cards/kizuna-ai-virtual-artist/</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://ga-card-tools-jp.pages.dev/cards/klutzy-waiter/</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://ga-card-tools-jp.pages.dev/cards/kongming-ascetic-vice/</loc>
     <lastmod>2025-12-08</lastmod>
     <changefreq>monthly</changefreq>
@@ -13293,6 +14091,12 @@
   <url>
     <loc>https://ga-card-tools-jp.pages.dev/cards/languid-toadtroll/</loc>
     <lastmod>2025-07-24</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://ga-card-tools-jp.pages.dev/cards/lapith-of-higher-ground/</loc>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
@@ -13417,6 +14221,12 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://ga-card-tools-jp.pages.dev/cards/lesser-boon-of-cinderplanning/</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://ga-card-tools-jp.pages.dev/cards/lesser-boon-of-distance/</loc>
     <lastmod>2026-04-02</lastmod>
     <changefreq>monthly</changefreq>
@@ -13453,6 +14263,12 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://ga-card-tools-jp.pages.dev/cards/lesser-boon-of-faust/</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://ga-card-tools-jp.pages.dev/cards/lesser-boon-of-flock/</loc>
     <lastmod>2026-08-16</lastmod>
     <changefreq>monthly</changefreq>
@@ -13461,6 +14277,18 @@
   <url>
     <loc>https://ga-card-tools-jp.pages.dev/cards/lesser-boon-of-fractals/</loc>
     <lastmod>2026-08-16</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://ga-card-tools-jp.pages.dev/cards/lesser-boon-of-impetus/</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://ga-card-tools-jp.pages.dev/cards/lesser-boon-of-incitement/</loc>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
@@ -13479,6 +14307,12 @@
   <url>
     <loc>https://ga-card-tools-jp.pages.dev/cards/lesser-boon-of-knox/</loc>
     <lastmod>2026-04-02</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://ga-card-tools-jp.pages.dev/cards/lesser-boon-of-marksmen/</loc>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
@@ -13555,6 +14389,12 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://ga-card-tools-jp.pages.dev/cards/lesser-boon-of-recycling/</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://ga-card-tools-jp.pages.dev/cards/lesser-boon-of-refuge/</loc>
     <lastmod>2026-08-16</lastmod>
     <changefreq>monthly</changefreq>
@@ -13587,6 +14427,12 @@
   <url>
     <loc>https://ga-card-tools-jp.pages.dev/cards/lesser-boon-of-shou/</loc>
     <lastmod>2026-04-02</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://ga-card-tools-jp.pages.dev/cards/lesser-boon-of-suited/</loc>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
@@ -13639,6 +14485,24 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://ga-card-tools-jp.pages.dev/cards/let-my-thunder-be-heard/</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://ga-card-tools-jp.pages.dev/cards/leviathan-irruption/</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://ga-card-tools-jp.pages.dev/cards/libero-shredder/</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://ga-card-tools-jp.pages.dev/cards/library-witch/</loc>
     <lastmod>2025-01-19</lastmod>
     <changefreq>monthly</changefreq>
@@ -13653,6 +14517,12 @@
   <url>
     <loc>https://ga-card-tools-jp.pages.dev/cards/light-the-hunt/</loc>
     <lastmod>2025-03-07</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://ga-card-tools-jp.pages.dev/cards/lightnings-premonition/</loc>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
@@ -13681,6 +14551,12 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://ga-card-tools-jp.pages.dev/cards/limbus-district-outskirts/</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://ga-card-tools-jp.pages.dev/cards/liminal-guide/</loc>
     <lastmod>2025-07-24</lastmod>
     <changefreq>monthly</changefreq>
@@ -13695,6 +14571,12 @@
   <url>
     <loc>https://ga-card-tools-jp.pages.dev/cards/limitless-slime/</loc>
     <lastmod>2025-01-19</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://ga-card-tools-jp.pages.dev/cards/limpid-bladehand/</loc>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
@@ -13855,6 +14737,12 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://ga-card-tools-jp.pages.dev/cards/lucan-reactive-generator/</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://ga-card-tools-jp.pages.dev/cards/lucca-gateway-manager/</loc>
     <lastmod>2026-08-21</lastmod>
     <changefreq>monthly</changefreq>
@@ -13993,8 +14881,26 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://ga-card-tools-jp.pages.dev/cards/machine-assembler/</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://ga-card-tools-jp.pages.dev/cards/machine-replicator/</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://ga-card-tools-jp.pages.dev/cards/machined-monstrosity/</loc>
     <lastmod>2025-01-19</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://ga-card-tools-jp.pages.dev/cards/machinists-ward/</loc>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
@@ -14227,6 +15133,12 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://ga-card-tools-jp.pages.dev/cards/master-cerebral-equalizer/</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://ga-card-tools-jp.pages.dev/cards/mastermind-scheme/</loc>
     <lastmod>2025-01-21</lastmod>
     <changefreq>monthly</changefreq>
@@ -14251,6 +15163,12 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://ga-card-tools-jp.pages.dev/cards/maundy-veltech-chief/</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://ga-card-tools-jp.pages.dev/cards/meadowbloom-dryad/</loc>
     <lastmod>2025-01-19</lastmod>
     <changefreq>monthly</changefreq>
@@ -14259,6 +15177,12 @@
   <url>
     <loc>https://ga-card-tools-jp.pages.dev/cards/mechanical-hare/</loc>
     <lastmod>2025-01-20</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://ga-card-tools-jp.pages.dev/cards/mechanized-showdown/</loc>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
@@ -14313,6 +15237,12 @@
   <url>
     <loc>https://ga-card-tools-jp.pages.dev/cards/memorite-shardwing/</loc>
     <lastmod>2025-12-05</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://ga-card-tools-jp.pages.dev/cards/memory-extraction/</loc>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
@@ -14443,6 +15373,12 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://ga-card-tools-jp.pages.dev/cards/mindfrost/</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://ga-card-tools-jp.pages.dev/cards/minister-of-ceremony/</loc>
     <lastmod>2025-03-07</lastmod>
     <changefreq>monthly</changefreq>
@@ -14539,8 +15475,20 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://ga-card-tools-jp.pages.dev/cards/modular-armaton/</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://ga-card-tools-jp.pages.dev/cards/modulating-cadence/</loc>
     <lastmod>2025-03-07</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://ga-card-tools-jp.pages.dev/cards/moles-mark/</loc>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
@@ -14577,6 +15525,12 @@
   <url>
     <loc>https://ga-card-tools-jp.pages.dev/cards/moonveil-android/</loc>
     <lastmod>2025-05-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://ga-card-tools-jp.pages.dev/cards/morbid-curiosity/</loc>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
@@ -14631,6 +15585,12 @@
   <url>
     <loc>https://ga-card-tools-jp.pages.dev/cards/mourning-veilbound/</loc>
     <lastmod>2025-12-05</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://ga-card-tools-jp.pages.dev/cards/multistroke-flash/</loc>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
@@ -14847,6 +15807,12 @@
   <url>
     <loc>https://ga-card-tools-jp.pages.dev/cards/neos-elemental/</loc>
     <lastmod>2025-01-20</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://ga-card-tools-jp.pages.dev/cards/neos-essence/</loc>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
@@ -15103,6 +16069,12 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://ga-card-tools-jp.pages.dev/cards/opening-refrain/</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://ga-card-tools-jp.pages.dev/cards/oppressive-presence/</loc>
     <lastmod>2026-11-18</lastmod>
     <changefreq>monthly</changefreq>
@@ -15187,6 +16159,12 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://ga-card-tools-jp.pages.dev/cards/orphanage-caretaker/</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://ga-card-tools-jp.pages.dev/cards/otherworldly-possessions/</loc>
     <lastmod>2026-04-02</lastmod>
     <changefreq>monthly</changefreq>
@@ -15247,6 +16225,12 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://ga-card-tools-jp.pages.dev/cards/override-access/</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://ga-card-tools-jp.pages.dev/cards/overwhelming-swing/</loc>
     <lastmod>2025-01-21</lastmod>
     <changefreq>monthly</changefreq>
@@ -15303,6 +16287,12 @@
   <url>
     <loc>https://ga-card-tools-jp.pages.dev/cards/pantheon-barrier/</loc>
     <lastmod>2026-04-02</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://ga-card-tools-jp.pages.dev/cards/parallelization-barrier/</loc>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
@@ -15421,6 +16411,12 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://ga-card-tools-jp.pages.dev/cards/pericardium-fractal/</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://ga-card-tools-jp.pages.dev/cards/perilous-mend/</loc>
     <lastmod>2025-12-05</lastmod>
     <changefreq>monthly</changefreq>
@@ -15463,6 +16459,12 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://ga-card-tools-jp.pages.dev/cards/phlebotomize/</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://ga-card-tools-jp.pages.dev/cards/photic-blade/</loc>
     <lastmod>2026-04-02</lastmod>
     <changefreq>monthly</changefreq>
@@ -15483,6 +16485,12 @@
   <url>
     <loc>https://ga-card-tools-jp.pages.dev/cards/piercing-aetherfuel/</loc>
     <lastmod>2026-08-20</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://ga-card-tools-jp.pages.dev/cards/pious-devotee/</loc>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
@@ -15529,6 +16537,12 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://ga-card-tools-jp.pages.dev/cards/plasmatech-pistol/</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://ga-card-tools-jp.pages.dev/cards/plated-bullet/</loc>
     <lastmod>2026-08-20</lastmod>
     <changefreq>monthly</changefreq>
@@ -15555,6 +16569,12 @@
   <url>
     <loc>https://ga-card-tools-jp.pages.dev/cards/plutus-fortunes-favor/</loc>
     <lastmod>2026-08-21</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://ga-card-tools-jp.pages.dev/cards/pocket-incinerator/</loc>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
@@ -15793,6 +16813,12 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://ga-card-tools-jp.pages.dev/cards/preemptive-ward/</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://ga-card-tools-jp.pages.dev/cards/pride-of-demiourgos/</loc>
     <lastmod>2026-08-16</lastmod>
     <changefreq>monthly</changefreq>
@@ -15843,6 +16869,12 @@
   <url>
     <loc>https://ga-card-tools-jp.pages.dev/cards/priscilla-lost-spirit/</loc>
     <lastmod>2025-01-20</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://ga-card-tools-jp.pages.dev/cards/prismatic-bolt/</loc>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
@@ -15907,6 +16939,18 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://ga-card-tools-jp.pages.dev/cards/progenerator-overseer/</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://ga-card-tools-jp.pages.dev/cards/programmatica-prime/</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://ga-card-tools-jp.pages.dev/cards/promising-recruit/</loc>
     <lastmod>2025-01-20</lastmod>
     <changefreq>monthly</changefreq>
@@ -15957,6 +17001,120 @@
   <url>
     <loc>https://ga-card-tools-jp.pages.dev/cards/proto-key-crest/</loc>
     <lastmod>2025-12-05</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://ga-card-tools-jp.pages.dev/cards/protocol-aggression/</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://ga-card-tools-jp.pages.dev/cards/protocol-awaken/</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://ga-card-tools-jp.pages.dev/cards/protocol-blitz/</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://ga-card-tools-jp.pages.dev/cards/protocol-cloud/</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://ga-card-tools-jp.pages.dev/cards/protocol-duplication/</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://ga-card-tools-jp.pages.dev/cards/protocol-firewall/</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://ga-card-tools-jp.pages.dev/cards/protocol-force/</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://ga-card-tools-jp.pages.dev/cards/protocol-freeze/</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://ga-card-tools-jp.pages.dev/cards/protocol-immune/</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://ga-card-tools-jp.pages.dev/cards/protocol-memory/</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://ga-card-tools-jp.pages.dev/cards/protocol-overheat/</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://ga-card-tools-jp.pages.dev/cards/protocol-protection/</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://ga-card-tools-jp.pages.dev/cards/protocol-recursion/</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://ga-card-tools-jp.pages.dev/cards/protocol-refactor/</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://ga-card-tools-jp.pages.dev/cards/protocol-scale/</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://ga-card-tools-jp.pages.dev/cards/protocol-selfdestruct/</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://ga-card-tools-jp.pages.dev/cards/protocol-upgrade/</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://ga-card-tools-jp.pages.dev/cards/protocol-vigor/</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://ga-card-tools-jp.pages.dev/cards/protocol-virus/</loc>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
@@ -16027,6 +17185,12 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://ga-card-tools-jp.pages.dev/cards/purging-interference/</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://ga-card-tools-jp.pages.dev/cards/purging-tempest/</loc>
     <lastmod>2025-07-24</lastmod>
     <changefreq>monthly</changefreq>
@@ -16071,6 +17235,12 @@
   <url>
     <loc>https://ga-card-tools-jp.pages.dev/cards/pyrolysis-sage/</loc>
     <lastmod>2026-08-21</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://ga-card-tools-jp.pages.dev/cards/pyroshot-rover/</loc>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
@@ -16249,6 +17419,12 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://ga-card-tools-jp.pages.dev/cards/ram-droid/</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://ga-card-tools-jp.pages.dev/cards/rampant-bladehand/</loc>
     <lastmod>2026-08-21</lastmod>
     <changefreq>monthly</changefreq>
@@ -16327,6 +17503,12 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://ga-card-tools-jp.pages.dev/cards/raziels-storm/</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://ga-card-tools-jp.pages.dev/cards/razor-broadhead/</loc>
     <lastmod>2025-01-21</lastmod>
     <changefreq>monthly</changefreq>
@@ -16347,6 +17529,12 @@
   <url>
     <loc>https://ga-card-tools-jp.pages.dev/cards/razorvine/</loc>
     <lastmod>2025-01-21</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://ga-card-tools-jp.pages.dev/cards/re-spark/</loc>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
@@ -16663,6 +17851,12 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://ga-card-tools-jp.pages.dev/cards/request-refund/</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://ga-card-tools-jp.pages.dev/cards/rescue-the-heir/</loc>
     <lastmod>2025-03-07</lastmod>
     <changefreq>monthly</changefreq>
@@ -16861,8 +18055,20 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://ga-card-tools-jp.pages.dev/cards/rippling-songwarden/</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://ga-card-tools-jp.pages.dev/cards/riptide-slash/</loc>
     <lastmod>2025-01-20</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://ga-card-tools-jp.pages.dev/cards/rising-amplitude/</loc>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
@@ -16905,6 +18111,12 @@
   <url>
     <loc>https://ga-card-tools-jp.pages.dev/cards/rocket-jump/</loc>
     <lastmod>2025-01-21</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://ga-card-tools-jp.pages.dev/cards/rocketflare-drone/</loc>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
@@ -17101,6 +18313,12 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://ga-card-tools-jp.pages.dev/cards/safeguard-templar/</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://ga-card-tools-jp.pages.dev/cards/sage-protection/</loc>
     <lastmod>2025-03-07</lastmod>
     <changefreq>monthly</changefreq>
@@ -17115,6 +18333,18 @@
   <url>
     <loc>https://ga-card-tools-jp.pages.dev/cards/salamanders-breath/</loc>
     <lastmod>2025-11-02</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://ga-card-tools-jp.pages.dev/cards/salvation-in-ruin/</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://ga-card-tools-jp.pages.dev/cards/salvations-dominion/</loc>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
@@ -17139,6 +18369,12 @@
   <url>
     <loc>https://ga-card-tools-jp.pages.dev/cards/sanguine-goblet/</loc>
     <lastmod>2025-01-21</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://ga-card-tools-jp.pages.dev/cards/sapiential-codex/</loc>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
@@ -17263,6 +18499,18 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://ga-card-tools-jp.pages.dev/cards/scherzo-con-brio/</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://ga-card-tools-jp.pages.dev/cards/scherzo-prestissimo/</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://ga-card-tools-jp.pages.dev/cards/scholarly-nettle/</loc>
     <lastmod>2026-10-16</lastmod>
     <changefreq>monthly</changefreq>
@@ -17324,7 +18572,7 @@
   </url>
   <url>
     <loc>https://ga-card-tools-jp.pages.dev/cards/scry-the-skies/</loc>
-    <lastmod>2025-01-21</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
@@ -17511,6 +18759,12 @@
   <url>
     <loc>https://ga-card-tools-jp.pages.dev/cards/servile-possessions/</loc>
     <lastmod>2025-07-24</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://ga-card-tools-jp.pages.dev/cards/servitor/</loc>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
@@ -17743,8 +18997,20 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://ga-card-tools-jp.pages.dev/cards/shockbreaker-escort/</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://ga-card-tools-jp.pages.dev/cards/shout-at-your-pets/</loc>
     <lastmod>2025-01-21</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://ga-card-tools-jp.pages.dev/cards/show-devotion/</loc>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
@@ -17905,6 +19171,12 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://ga-card-tools-jp.pages.dev/cards/simple-bot/</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://ga-card-tools-jp.pages.dev/cards/simple-slime/</loc>
     <lastmod>2026-04-02</lastmod>
     <changefreq>monthly</changefreq>
@@ -17929,8 +19201,20 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://ga-card-tools-jp.pages.dev/cards/singularity-directive/</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://ga-card-tools-jp.pages.dev/cards/sinister-composure/</loc>
     <lastmod>2026-04-02</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://ga-card-tools-jp.pages.dev/cards/sinister-divulgence/</loc>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
@@ -18015,6 +19299,12 @@
   <url>
     <loc>https://ga-card-tools-jp.pages.dev/cards/skirting-step/</loc>
     <lastmod>2025-01-21</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://ga-card-tools-jp.pages.dev/cards/skyward-requiem/</loc>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
@@ -18235,6 +19525,18 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://ga-card-tools-jp.pages.dev/cards/songstress-incantation/</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://ga-card-tools-jp.pages.dev/cards/sonic-boom-thunders-echo/</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://ga-card-tools-jp.pages.dev/cards/soothing-disillusion/</loc>
     <lastmod>2025-01-21</lastmod>
     <changefreq>monthly</changefreq>
@@ -18253,6 +19555,12 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://ga-card-tools-jp.pages.dev/cards/sordelles-optimization/</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://ga-card-tools-jp.pages.dev/cards/sorrowcaller/</loc>
     <lastmod>2025-01-21</lastmod>
     <changefreq>monthly</changefreq>
@@ -18261,6 +19569,12 @@
   <url>
     <loc>https://ga-card-tools-jp.pages.dev/cards/soultrace-tessellation/</loc>
     <lastmod>2025-12-05</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://ga-card-tools-jp.pages.dev/cards/sound-barrier/</loc>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
@@ -18331,6 +19645,12 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://ga-card-tools-jp.pages.dev/cards/spellbreaking-clash/</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://ga-card-tools-jp.pages.dev/cards/spellshield-arcane/</loc>
     <lastmod>2025-01-21</lastmod>
     <changefreq>monthly</changefreq>
@@ -18339,6 +19659,12 @@
   <url>
     <loc>https://ga-card-tools-jp.pages.dev/cards/spellshield-astra/</loc>
     <lastmod>2025-01-21</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://ga-card-tools-jp.pages.dev/cards/spellshield-double/</loc>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
@@ -18363,6 +19689,12 @@
   <url>
     <loc>https://ga-card-tools-jp.pages.dev/cards/spellward-scepter/</loc>
     <lastmod>2025-07-24</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://ga-card-tools-jp.pages.dev/cards/spellweaver-mentor/</loc>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
@@ -18421,6 +19753,24 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://ga-card-tools-jp.pages.dev/cards/spirit-of-dissonant-fire/</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://ga-card-tools-jp.pages.dev/cards/spirit-of-dissonant-water/</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://ga-card-tools-jp.pages.dev/cards/spirit-of-dissonant-wind/</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://ga-card-tools-jp.pages.dev/cards/spirit-of-fire/</loc>
     <lastmod>2025-01-19</lastmod>
     <changefreq>monthly</changefreq>
@@ -18471,6 +19821,12 @@
   <url>
     <loc>https://ga-card-tools-jp.pages.dev/cards/spirit-of-slime/</loc>
     <lastmod>2025-01-20</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://ga-card-tools-jp.pages.dev/cards/spirit-of-trials/</loc>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
@@ -18542,7 +19898,7 @@
   </url>
   <url>
     <loc>https://ga-card-tools-jp.pages.dev/cards/spurn-to-ash/</loc>
-    <lastmod>2025-01-18</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
@@ -18637,6 +19993,12 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://ga-card-tools-jp.pages.dev/cards/statius-absolving-keeper/</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://ga-card-tools-jp.pages.dev/cards/staves-x-ultra/</loc>
     <lastmod>2026-08-21</lastmod>
     <changefreq>monthly</changefreq>
@@ -18703,6 +20065,12 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://ga-card-tools-jp.pages.dev/cards/stifling-refutation/</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://ga-card-tools-jp.pages.dev/cards/stifling-trap/</loc>
     <lastmod>2025-01-21</lastmod>
     <changefreq>monthly</changefreq>
@@ -18721,8 +20089,26 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://ga-card-tools-jp.pages.dev/cards/sting-prowler/</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://ga-card-tools-jp.pages.dev/cards/stirred-sentiments/</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://ga-card-tools-jp.pages.dev/cards/stocked-outpost/</loc>
     <lastmod>2026-04-02</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://ga-card-tools-jp.pages.dev/cards/stoke-the-flames/</loc>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
@@ -18801,6 +20187,18 @@
   <url>
     <loc>https://ga-card-tools-jp.pages.dev/cards/strategic-warfare/</loc>
     <lastmod>2025-01-21</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://ga-card-tools-jp.pages.dev/cards/stratum-affluent-heights/</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://ga-card-tools-jp.pages.dev/cards/stratus-deflector/</loc>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
@@ -18997,6 +20395,12 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://ga-card-tools-jp.pages.dev/cards/surging-allegro/</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://ga-card-tools-jp.pages.dev/cards/surging-bolt/</loc>
     <lastmod>2025-01-20</lastmod>
     <changefreq>monthly</changefreq>
@@ -19039,6 +20443,12 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://ga-card-tools-jp.pages.dev/cards/surveillance-module/</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://ga-card-tools-jp.pages.dev/cards/surveillance-stone/</loc>
     <lastmod>2025-01-18</lastmod>
     <changefreq>monthly</changefreq>
@@ -19059,6 +20469,12 @@
   <url>
     <loc>https://ga-card-tools-jp.pages.dev/cards/sweet-ambrosia/</loc>
     <lastmod>2025-01-21</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://ga-card-tools-jp.pages.dev/cards/sweet-pink-parfait/</loc>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
@@ -19159,6 +20575,12 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://ga-card-tools-jp.pages.dev/cards/system-recovery/</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://ga-card-tools-jp.pages.dev/cards/table-straight/</loc>
     <lastmod>2026-04-02</lastmod>
     <changefreq>monthly</changefreq>
@@ -19185,6 +20607,12 @@
   <url>
     <loc>https://ga-card-tools-jp.pages.dev/cards/taiji-of-crystal-strategems/</loc>
     <lastmod>2025-01-19</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://ga-card-tools-jp.pages.dev/cards/tailwind-vestal/</loc>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
@@ -19327,6 +20755,12 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://ga-card-tools-jp.pages.dev/cards/the-cantatrices-vivace/</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://ga-card-tools-jp.pages.dev/cards/the-constellatory-spire/</loc>
     <lastmod>2025-01-21</lastmod>
     <changefreq>monthly</changefreq>
@@ -19425,6 +20859,12 @@
   <url>
     <loc>https://ga-card-tools-jp.pages.dev/cards/thronekeeper-bullfrog/</loc>
     <lastmod>2025-07-24</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://ga-card-tools-jp.pages.dev/cards/thunderbolt-oratorio/</loc>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
@@ -19627,6 +21067,12 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://ga-card-tools-jp.pages.dev/cards/torchlock-drone/</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://ga-card-tools-jp.pages.dev/cards/torpid-fractal/</loc>
     <lastmod>2025-01-21</lastmod>
     <changefreq>monthly</changefreq>
@@ -19699,6 +21145,12 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://ga-card-tools-jp.pages.dev/cards/transient-surgeblade/</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://ga-card-tools-jp.pages.dev/cards/treacle-drowned-mouse/</loc>
     <lastmod>2025-12-05</lastmod>
     <changefreq>monthly</changefreq>
@@ -19729,8 +21181,20 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://ga-card-tools-jp.pages.dev/cards/trial-wayfinder/</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://ga-card-tools-jp.pages.dev/cards/triboelectric-fortification/</loc>
     <lastmod>2026-08-21</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://ga-card-tools-jp.pages.dev/cards/tributary-stifle/</loc>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
@@ -19897,8 +21361,20 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://ga-card-tools-jp.pages.dev/cards/twinsicle/</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://ga-card-tools-jp.pages.dev/cards/twinstar-tonic/</loc>
     <lastmod>2026-04-02</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://ga-card-tools-jp.pages.dev/cards/twirling-performer/</loc>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
@@ -19953,6 +21429,12 @@
   <url>
     <loc>https://ga-card-tools-jp.pages.dev/cards/umbral-tithe/</loc>
     <lastmod>2025-01-18</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://ga-card-tools-jp.pages.dev/cards/unbidden-transfusion/</loc>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
@@ -20017,6 +21499,12 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://ga-card-tools-jp.pages.dev/cards/unfettered-optimism/</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://ga-card-tools-jp.pages.dev/cards/unforgotten-will/</loc>
     <lastmod>2026-04-02</lastmod>
     <changefreq>monthly</changefreq>
@@ -20049,6 +21537,12 @@
   <url>
     <loc>https://ga-card-tools-jp.pages.dev/cards/unruled-bereavement/</loc>
     <lastmod>2026-08-21</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://ga-card-tools-jp.pages.dev/cards/unstable-bot/</loc>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
@@ -20091,6 +21585,12 @@
   <url>
     <loc>https://ga-card-tools-jp.pages.dev/cards/uplifting-rogation/</loc>
     <lastmod>2026-10-16</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://ga-card-tools-jp.pages.dev/cards/urgent-evacuation/</loc>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
@@ -20203,6 +21703,12 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://ga-card-tools-jp.pages.dev/cards/vaporwave-anointer/</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://ga-card-tools-jp.pages.dev/cards/varicose-amplification/</loc>
     <lastmod>2026-08-21</lastmod>
     <changefreq>monthly</changefreq>
@@ -20275,6 +21781,12 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://ga-card-tools-jp.pages.dev/cards/veltech-deadeye/</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://ga-card-tools-jp.pages.dev/cards/veltech-gear-hoarder/</loc>
     <lastmod>2026-08-21</lastmod>
     <changefreq>monthly</changefreq>
@@ -20289,6 +21801,18 @@
   <url>
     <loc>https://ga-card-tools-jp.pages.dev/cards/veltech-qa-tester/</loc>
     <lastmod>2026-08-21</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://ga-card-tools-jp.pages.dev/cards/veltech-salesperson/</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://ga-card-tools-jp.pages.dev/cards/veltech-technician/</loc>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
@@ -20431,6 +21955,12 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://ga-card-tools-jp.pages.dev/cards/virgilian-prime/</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://ga-card-tools-jp.pages.dev/cards/viridescent-aetherstreak/</loc>
     <lastmod>2025-07-24</lastmod>
     <changefreq>monthly</changefreq>
@@ -20455,8 +21985,26 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://ga-card-tools-jp.pages.dev/cards/vitrifying-ballad/</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://ga-card-tools-jp.pages.dev/cards/vocal-warm-up/</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://ga-card-tools-jp.pages.dev/cards/voids-cloak/</loc>
     <lastmod>2026-04-02</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://ga-card-tools-jp.pages.dev/cards/volant-songs-call/</loc>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
@@ -20491,6 +22039,12 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://ga-card-tools-jp.pages.dev/cards/voracious-trainee/</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://ga-card-tools-jp.pages.dev/cards/vorpal-sword/</loc>
     <lastmod>2025-12-05</lastmod>
     <changefreq>monthly</changefreq>
@@ -20499,6 +22053,18 @@
   <url>
     <loc>https://ga-card-tools-jp.pages.dev/cards/votive-runeblade/</loc>
     <lastmod>2025-07-24</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://ga-card-tools-jp.pages.dev/cards/voxilis-finale-ultimo/</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://ga-card-tools-jp.pages.dev/cards/voxilis-progression/</loc>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
@@ -20593,8 +22159,20 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://ga-card-tools-jp.pages.dev/cards/waveform-barrier/</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://ga-card-tools-jp.pages.dev/cards/wavekeepers-bond/</loc>
     <lastmod>2025-12-05</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://ga-card-tools-jp.pages.dev/cards/wavelength-projector/</loc>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
@@ -20851,6 +22429,12 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://ga-card-tools-jp.pages.dev/cards/windshield-crawler/</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://ga-card-tools-jp.pages.dev/cards/windspire-crest/</loc>
     <lastmod>2025-03-07</lastmod>
     <changefreq>monthly</changefreq>
@@ -20865,6 +22449,12 @@
   <url>
     <loc>https://ga-card-tools-jp.pages.dev/cards/windstrike-soldier/</loc>
     <lastmod>2026-08-21</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://ga-card-tools-jp.pages.dev/cards/windswept-slash/</loc>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>

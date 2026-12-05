@@ -1,5 +1,93 @@
 [
   {
+    "image": "/featured-sets/images/CBL.png",
+    "name": ".asphodel/cantabile",
+    "uuid": "DaB8egYtsJ",
+    "sets": [
+      {
+        "created_at": "2026-12-05T00:43:21.492+00:00",
+        "id": "b27af6edca",
+        "language": "EN",
+        "last_update": "2026-12-05T00:43:21.492+00:00",
+        "name": ".asphodel/cantabile",
+        "prefix": "CBL",
+        "release_date": "2026-12-11T00:00:00"
+      },
+      {
+        "created_at": "2026-12-05T00:43:21.492+00:00",
+        "id": "dca81bbe8",
+        "language": "EN",
+        "last_update": "2026-12-05T00:43:21.492+00:00",
+        "name": ".asphodel/cantabile First Edition",
+        "prefix": "CBL 1st",
+        "release_date": "2026-12-11T00:00:00"
+      },
+      {
+        "created_at": "2026-12-05T00:43:21.492+00:00",
+        "id": "91cec614df",
+        "language": "EN",
+        "last_update": "2026-12-05T00:43:21.492+00:00",
+        "name": ".asphodel/cantabile Event Pack",
+        "prefix": "CBLEVP",
+        "release_date": "2026-12-11T00:00:00"
+      },
+      {
+        "created_at": "2026-12-05T00:43:21.492+00:00",
+        "id": "a01ad76168",
+        "language": "EN",
+        "last_update": "2026-12-05T00:43:21.492+00:00",
+        "name": ".asphodel/cantabile: Opus Spotlights",
+        "prefix": "CBLOS",
+        "release_date": "2026-12-11T00:00:00"
+      },
+      {
+        "created_at": "2026-12-05T00:43:21.492+00:00",
+        "id": "8eee62bc9",
+        "language": "EN",
+        "last_update": "2026-12-05T00:43:21.492+00:00",
+        "name": ".asphodel/cantabile: Pantheon",
+        "prefix": "CBLP",
+        "release_date": "2026-12-11T00:00:00"
+      },
+      {
+        "created_at": "2026-12-05T00:43:21.492+00:00",
+        "id": "41e491eba9",
+        "language": "EN",
+        "last_update": "2026-12-05T00:43:21.492+00:00",
+        "name": "Pantheon Deck Hemomancer",
+        "prefix": "PD-HMO",
+        "release_date": "2026-12-11T00:00:00"
+      },
+      {
+        "created_at": "2026-12-05T00:43:21.492+00:00",
+        "id": "cdce7e7763",
+        "language": "EN",
+        "last_update": "2026-12-05T00:43:21.492+00:00",
+        "name": "Pantheon Deck Sky’s Cantatrice",
+        "prefix": "PD-SKY",
+        "release_date": "2026-12-11T00:00:00"
+      },
+      {
+        "created_at": "2026-12-05T00:43:21.492+00:00",
+        "id": "325ab0eb3f",
+        "language": "EN",
+        "last_update": "2026-12-05T00:43:21.492+00:00",
+        "name": "Re:Collection Master Directive",
+        "prefix": "ReC-MST",
+        "release_date": "2026-12-11T00:00:00"
+      },
+      {
+        "created_at": "2026-12-05T00:43:21.492+00:00",
+        "id": "09949ed9b4",
+        "language": "EN",
+        "last_update": "2026-12-05T00:43:21.492+00:00",
+        "name": "Re:Collection Sky's Cantatrice",
+        "prefix": "ReC-SKY",
+        "release_date": "2026-12-11T00:00:00"
+      }
+    ]
+  },
+  {
     "image": "/featured-sets/images/PRD.png",
     "name": ".asphodel/paradise",
     "uuid": "gzXew51qTM",
@@ -392,49 +480,6 @@
         "name": "Fractured Crown: Armaments",
         "prefix": "FTCA",
         "release_date": "2023-08-25T00:00:00"
-      }
-    ]
-  },
-  {
-    "image": "/featured-sets/images/DOA.png",
-    "name": "Dawn of Ashes",
-    "uuid": "kZFLg89KfS",
-    "sets": [
-      {
-        "created_at": "2023-01-01T12:00:00+00:00",
-        "id": "qJQf0KvMlM",
-        "language": "EN",
-        "last_update": "2025-01-18T17:40:17.152+00:00",
-        "name": "Dawn of Ashes First Edition",
-        "prefix": "DOA 1st",
-        "release_date": "2023-01-01T00:00:00"
-      },
-      {
-        "created_at": "2023-04-28T12:00:00+00:00",
-        "id": "0ytSM0g3IQ",
-        "language": "EN",
-        "last_update": "2025-01-18T17:40:17.152+00:00",
-        "name": "Dawn of Ashes Alter Edition",
-        "prefix": "DOA Alter",
-        "release_date": "2023-04-28T00:00:00"
-      },
-      {
-        "created_at": "2023-01-01T12:00:00+00:00",
-        "id": "hkfYLCbmRJ",
-        "language": "EN",
-        "last_update": "2025-01-18T17:40:17.152+00:00",
-        "name": "Dawn of Ashes Prelude",
-        "prefix": "DOAp",
-        "release_date": "2023-01-01T00:00:00"
-      },
-      {
-        "created_at": "2023-04-28T12:00:00+00:00",
-        "id": "LD4LDYXx1k",
-        "language": "EN",
-        "last_update": "2025-01-18T17:40:17.152+00:00",
-        "name": "Dawn of Ashes Starter Decks",
-        "prefix": "DOASD",
-        "release_date": "2023-04-28T00:00:00"
       }
     ]
   }
