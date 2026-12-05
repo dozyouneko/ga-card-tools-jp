@@ -15,6 +15,15 @@ window.GA_I18N = {
     // エキスパンション（セット／版ごとに分割。発売日の新しい順。label 末尾に略語を付す）
     // prefixes は API の prefix パラメータ。1エントリ＝1prefix。新セットは先頭付近に追記。
     sets: [
+      { label: ".asphodel/cantabile（CBL）", prefixes: ["CBL"] },
+      { label: ".asphodel/cantabile 1st Ed.（CBL 1st）", prefixes: ["CBL 1st"] },
+      { label: ".asphodel/cantabile: Opus Spotlights（CBLOS）", prefixes: ["CBLOS"] },
+      { label: ".asphodel/cantabile: Pantheon（CBLP）", prefixes: ["CBLP"] },
+      { label: "Pantheon Deck Hemomancer（PD-HMO）", prefixes: ["PD-HMO"] },
+      { label: "Pantheon Deck Sky's Cantatrice（PD-SKY）", prefixes: ["PD-SKY"] },
+      { label: ".asphodel/cantabile Event Pack（CBLEVP）", prefixes: ["CBLEVP"] },
+      { label: "Re:Collection Master Directive（ReC-MST）", prefixes: ["ReC-MST"] },
+      { label: "Re:Collection Sky's Cantatrice（ReC-SKY）", prefixes: ["ReC-SKY"] },
       { label: "Distorted Reflections Alter Ed.（DTR Alter）", prefixes: ["DTR Alter"] },
       { label: ".asphodel/paradise（PRD）", prefixes: ["PRD"] },
       { label: ".asphodel/paradise 1st Ed.（PRD 1st）", prefixes: ["PRD 1st"] },
@@ -95,9 +104,9 @@ window.GA_I18N = {
       CHAMPION: "チャンピオン", DOMAIN: "ドメイン",
       // Boon(パンテオン専用・#4)。訳語は data/tl/rdop.js のカード名の訳に合わせる
       // (「アストラエウスの大いなる恩恵」「アルテミスの小さな恩恵」)
-      "GREATER BOON": "大いなる恩恵", ITEM: "アイテム", "LESSER BOON": "小さな恩恵",
-      PHANTASIA: "ファンタジア", REGALIA: "レガリア", TOKEN: "トークン",
-      UNIQUE: "ユニーク", WEAPON: "ウェポン",
+      "GREATER BOON": "大いなる恩恵", ITEM: "アイテム", "LESSER BOON": "小さな恩恵", MASTERY: "マスタリー",
+      PHANTASIA: "ファンタジア", REGALIA: "レガリア", STATUS: "ステータス", TOKEN: "トークン",
+      UNIQUE: "ユニーク", UNLOCKABLE: "アンロッカブル", WEAPON: "ウェポン",
     },
     subtypes: {
       ACCESSORY: "アクセサリ", ADJUVANT: "助剤", AENEAN: "アエネアン", AETHERCHARGE: "エーテルチャージ", AETHERWING: "エーテルウィング",
@@ -118,11 +127,11 @@ window.GA_I18N = {
       LIZARD: "トカゲ", MAGE: "メイジ", MAP: "地図", MARKET: "市場", MAUL: "大槌", MELODY: "旋律",
       MEMORITE: "メモライト", MONKEY: "猿", MOUSE: "鼠", MUSHROOM: "キノコ", OBELISK: "オベリスク",
       OCEAN: "大海", PARTY: "パーティ", PAWN: "ポーン", PHOENIX: "不死鳥", PHONE: "フォン", POLEARM: "長柄武器",
-      POTION: "ポーション", POWERCELL: "パワーセル", QUEEN: "クイーン", RABBIT: "兎", RACCOON: "ラクーン",
+      POTION: "ポーション", POWERCELL: "パワーセル", PROGRAM: "プログラム", QUEEN: "クイーン", RABBIT: "兎", RACCOON: "ラクーン",
       RANGER: "レンジャー", REACTION: "リアクション", RESONATOR: "レゾネーター", RHINO: "サイ", RING: "指輪", RIVER: "川", ROBE: "ローブ",
       ROOK: "ルーク", ROOT: "根", RUINS: "遺跡", SCEPTER: "笏", SCRIPTURE: "聖典", SELKIE: "セルキー",
       SERPENT: "大蛇", SETTLEMENT: "集落", SHADOW: "影", SHARD: "破片", SHEEP: "羊", SHENJU: "神獣", SHIELD: "盾",
-      SIEGEABLE: "攻城可能", SKILL: "スキル", SLIME: "スライム", SOLVENT: "溶剤", SPECTER: "スペクター",
+      SIEGEABLE: "攻城可能", SIGNATURE: "シグネチャー", SKILL: "スキル", SLIME: "スライム", SOLVENT: "溶剤", SONG: "ソング", SPECTER: "スペクター",
       SPELL: "呪文", SPIRE: "尖塔", SPIRIT: "スピリット", SQUIRREL: "リス", STAFF: "杖", SUITED: "スーテッド",
       SWORD: "剣", TAMER: "テイマー", THRONE: "玉座", TIGER: "虎", TRIAL: "試練", TURTLE: "亀",
       ULTIMATE: "アルティメット", UNICORN: "ユニコーン", VEHICLE: "車両", VELTECH: "ヴェルテック", WAND: "ワンド", WARRIOR: "ウォリアー", WEASEL: "イタチ",
