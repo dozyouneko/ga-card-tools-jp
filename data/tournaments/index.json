@@ -1,10 +1,22 @@
 {
-  "updatedAt": "2026-12-05T01:20:13.941Z",
+  "updatedAt": "2026-12-06T00:31:33.281Z",
   "scan": {
     "minId": 46500,
-    "maxId": 72887
+    "maxId": 72984
   },
   "events": [
+    {
+      "id": 72875,
+      "name": "CMB PAR - Store Champs",
+      "category": "store-championships",
+      "format": "standard",
+      "startAt": "2026-12-04T23:30:00.000Z",
+      "season": null,
+      "country": "NZ",
+      "host": "Card Merchant Blenheim",
+      "playerCount": 14,
+      "deckCount": 14
+    },
     {
       "id": 70804,
       "name": "Manta Store Champs Nov 29th",
