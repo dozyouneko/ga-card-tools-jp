@@ -2,7 +2,7 @@
 // .asphodel/cantabile（CBL）日本語訳。translations.js の後に読み込む。
 // 複数 prefix に収録されるカードは CBL > CBL 1st > CBLOS > CBLP > PD-HMO > PD-SKY > CBLEVP > ReC-MST > ReC-SKY の
 // 最初に当たる1ファイルにだけ書く（#154 設計書 §3）。訳語は設計書 §5、書き方は §6（フレーバーは訳さない）。
-// #154 サブバッチ1A（27枚）のうち本ファイルは13枚・サブバッチ1B（31枚）のうち18枚・サブバッチ2A（35枚）の全35枚・サブバッチ2B（44枚）の全44枚。
+// #154 サブバッチ1A（27枚）のうち本ファイルは13枚・サブバッチ1B（31枚）のうち18枚・サブバッチ2A（35枚）の全35枚・サブバッチ2B（44枚）の全44枚・サブバッチ2C（31枚）の全31枚。
 window.GA_I18N = window.GA_I18N || { meta: {}, terms: {}, cards: {} };
 window.GA_I18N.cards = Object.assign(window.GA_I18N.cards || {}, {
 
@@ -894,6 +894,250 @@ window.GA_I18N.cards = Object.assign(window.GA_I18N.cards || {}, {
     name: "ヴェルテックの技術者",
     effect:
       "**登場時：** (2)を支払ってよい。そうしたなら、あなたの墓地から、リザーブコスト2以下のヴェルテックのアイテムカードを最大1枚場に戻す。",
+  },
+
+  // ===== #154 サブバッチ2C（31枚・語族外の続き） =====
+
+  // Elysian Vector Manifestor  [ALLY]  WIND  MAGE/ELYSIAN/HUMAN
+  "elysian-vector-manifestor": {
+    name: "エリュシオンのベクトル顕現者",
+    effect:
+      "**エリュシオンオーラ**、**ステルス**\n\n" +
+      "[ダンテボーナス] あなたのリコレクションフェイズの開始時に、あなたのマテリアルデッキから非チャンピオンのカードを1枚マテリアライズする。この能力は1回のみ誘発する。",
+  },
+
+  // Embertrail Executioner  [ALLY]  FIRE  ASSASSIN/HUMAN
+  "embertrail-executioner": {
+    name: "火跡の処刑人",
+    effect:
+      "「火跡の処刑人」がアライを攻撃している限り、「火跡の処刑人」は+2[パワー]を得る。\n\n" +
+      "**キル時：** 対象のチャンピオンに2点のダメージを与える。",
+  },
+
+  // Empowering Vortex  [ACTION]  WIND  CLERIC/MAGE/SPELL
+  "empowering-vortex": {
+    name: "力を与えるヴォルテックス",
+    effect:
+      "1つ選ぶ——\n• 対象のアライを**サプレス**する。*（オブジェクトを**サプレス**するには、それを追放し、次のエンドフェイズ開始時にオーナーのコントロール下で戦場に戻す。）*\n• **エンパワー3**。*（このターンにあなたが次に起動するスペルカードは、あなたのチャンピオンが+3レベルを得たものとして起動・解決する。）*",
+  },
+
+  // Enhancing Bubble  [ACTION]  WATER  SPELL
+  "enhancing-bubble": {
+    name: "強化の泡",
+    effect:
+      "[クラスボーナス] このカードは起動コストが1少なくなる。\n\n" +
+      "対象の人間でないアライに**バフカウンター**を1個置く。その後、あなたの墓地から**フローティングメモリー**を持つカードを1枚追放してよい。そうしたなら、そのアライに**バフカウンター**をもう1個置き、カードを1枚あなたのメモリーに引く。",
+  },
+
+  // Enthusiastic Concertgoers  [ALLY]  EXALTED  WARRIOR/RESONATOR/HUMAN
+  "enthusiastic-concertgoers": {
+    name: "熱心な観客",
+    effect:
+      "[カセラボーナス] **登場時：** 「熱心な観客」がトークンでないなら、「熱心な観客」のトークンコピーを2つ**召喚**する。",
+  },
+
+  // Exia Elemental  [ALLY]  EXIA  MAGE/WARRIOR/ELEMENTAL
+  "exia-elemental": {
+    name: "エクシア・エレメンタル",
+    effect:
+      "このカードは、あなたのチャンピオンに置かれたダメージカウンター4個につき、起動コストが1少なくなる。\n\n" +
+      "あなたのチャンピオンがダメージを受けるたび、「エクシア・エレメンタル」はターン終了時まで+**X**[パワー]を得る。**X**はその量。\n\n" +
+      "**登場時：** スペルとして、対象のユニットに4点のダメージを与える。",
+  },
+
+  // First Mistake  [ACTION]  NORM  RANGER/SKILL
+  "first-mistake": {
+    name: "最初の過ち",
+    effect:
+      "あなたの手札からカードを1枚デッキの一番下に置いてよい。そうしたなら、カードを1枚引く。\n\n" +
+      "**フローティングメモリー** *（メモリーコストの支払い中に、このカードを墓地から追放してそのコストの1点分の支払いに充ててよい。）*",
+  },
+
+  // Galvanic Necklace  [ITEM]  ARCANE  WARRIOR/ACCESSORY
+  "galvanic-necklace": {
+    name: "電流のネックレス",
+    effect:
+      "**チャンピオンリンク**\n\n" +
+      "「電流のネックレス」は、**スタティックカウンター**が2個置かれた状態で場に出る。\n\n" +
+      "[クラスボーナス] **登場時：** あなたの**インフルエンス**が6以下なら、カードを1枚引く。",
+  },
+
+  // Harmonious Fractal  [PHANTASIA]  WATER  CLERIC/FRACTAL/HARMONY
+  "harmonious-fractal": {
+    name: "和合のフラクタル",
+    effect:
+      "**リザーブ可能** *（リザーブコストの支払い中に、このオブジェクトをレストして、そのコストの(1)分を支払ってよい。）*\n\n" +
+      "**ハーモナイズ**——**登場時：** このターンにあなたがメロディカードを起動している場合、**グリンプス3**し、**リカバー3**する。",
+  },
+
+  // Heated Ravager  [ALLY]  FIRE  WARRIOR/HUMAN
+  "heated-ravager": {
+    name: "熱き略奪者",
+    effect:
+      "[クラスボーナス] **攻撃時：** 防御側ユニットのコントローラーはカードを1枚自分のメモリーに引く。そうしたなら、この攻撃は+3[パワー]を得る。",
+  },
+
+  // Hydromantic Clarity  [ACTION]  WATER  CLERIC/MAGE/SKILL
+  "hydromantic-clarity": {
+    name: "水術の明晰",
+    effect:
+      "**エンパワーX**。**X**は、あなたの墓地にある水エレメントのカードの枚数。**X**は最大4である。\n\n" +
+      "[クラスボーナス] **フローティングメモリー** *（メモリーコストの支払い中に、このカードを墓地から追放してそのコストの1点分の支払いに充ててよい。）*",
+  },
+
+  // Ice Cream Sundae  [ITEM]  NORM  CLERIC/FOOD
+  "ice-cream-sundae": {
+    name: "アイスクリームサンデー",
+    effect:
+      "あなたのエンドフェイズの開始時に、あなたが「アイスクリームサンデー」を所有していないなら、それをサクリファイスする。そうしたとき、あなたの手札からカードを3枚あなたのメモリーに置く。",
+  },
+
+  // Idyll Quarter  [DOMAIN]  NORM  GUARDIAN/SIEGEABLE/SETTLEMENT
+  "idyll-quarter": {
+    name: "牧歌の街区",
+    effect:
+      "*（**シージアブル**——このドメインは攻撃できる。耐久カウンターを取り除く形でダメージを受ける。）*\n\n" +
+      "あなたのエンドフェイズの開始時に、ドメインカードを求めて**スカベンジ3**する。この方法でカードを**スカベンジ**したなら、「牧歌の街区」はこの能力を失う。",
+  },
+
+  // Ignitive Synthwright  [ALLY]  FIRE  WARRIOR/RESONATOR/HUMAN
+  "ignitive-synthwright": {
+    name: "点火のシンセ職人",
+    effect:
+      "**チャンピオンヒット時：** ターン終了時まで、あなたがコントロールするハーモニーおよび／またはメロディの発生源が与えるダメージは軽減不能である。\n\n" +
+      "**フローティングメモリー** *（メモリーコストの支払い中に、このカードを墓地から追放してそのコストの1点分の支払いに充ててよい。）*",
+  },
+
+  // In Vitro Nostalgia  [ACTION]  NORM  CLERIC/SKILL/MELODY
+  "in-vitro-nostalgia": {
+    name: "インビトロ・ノスタルジア",
+    effect:
+      "あなたの墓地にあるすべてのカードをランダムな順番であなたのデッキの一番下に置く。「インビトロ・ノスタルジア」を追放する。\n\n" +
+      "**エフェメレート →** (6) *（あなたはこのコストを支払って、このカードを墓地から起動してよい。この方法で起動されたアクションカードは、エフェクトスタック上で**エフェメラル**になる。）*",
+  },
+
+  // Klutzy Waiter  [ALLY]  FIRE  CLERIC/KITCHEN/HUMAN
+  "klutzy-waiter": {
+    name: "ドジな給仕",
+    effect:
+      "**登場時：** 美味なるペイストリー・トークンを1体**召喚**する。その後、**D6**の結果が偶数なら、「ドジな給仕」をレストし、食料のアイテムを1つサクリファイスする。そうしたとき、対象のユニットに4点のダメージを与える。",
+  },
+
+  // Leviathan Irruption  [ATTACK]  EXALTED  WARRIOR/SWORD
+  "leviathan-irruption": {
+    name: "リヴァイアサンの突入",
+    effect:
+      "[クラスボーナス] **ヒット時：** あなたの墓地から**フローティングメモリー**を持つカードを最大3枚追放する。この方法で追放したカードの枚数に応じて——\n• 1枚以上——攻撃者をウェイクアップする。\n• 2枚以上——カードを2枚引く。\n• 3枚——このターン、攻撃者の次の攻撃は+6[パワー]を得る。",
+  },
+
+  // Libero Shredder  [ALLY]  NORM  CLERIC/RESONATOR/HUMAN
+  "libero-shredder": {
+    name: "リベロ・シュレッダー",
+    effect:
+      "[レベル1以上] あなたがハーモニーまたはメロディのカードを起動するたび、「リベロ・シュレッダー」をレストしてよい。そうしたなら、「リベロ・シュレッダー」の各**登場時**能力を誘発する。\n\n" +
+      "**登場時：** あなたがコントロールしていない、リザーブコストが2以下のアドバンスドエレメントでない対象のファンタジアを最大1つ破壊する。",
+  },
+
+  // Lightning's Premonition  [ACTION]  ARCANE  CLERIC/MAGE/SPELL
+  "lightnings-premonition": {
+    name: "稲妻の予兆",
+    effect:
+      "このカードを起動する際、そのエレメント条件を無視してよい。そうしたなら、このカードは起動コストが2多くなる。\n\n" +
+      "カードを1枚あなたのメモリーに引く。「稲妻の予兆」を追放する。",
+  },
+
+  // Limpid Bladehand  [ALLY]  WATER  WARRIOR/HUMAN
+  "limpid-bladehand": {
+    name: "澄んだ剣使い",
+    effect:
+      "**トゥルーサイト**\n\n" +
+      "「澄んだ剣使い」が**ステルス**を持つユニットを攻撃している限り、それは+1[パワー]を得る。\n\n" +
+      "[クラスボーナス] **フローティングメモリー**",
+  },
+
+  // Machinist's Ward  [ACTION]  NORM  SKILL/REACTION
+  "machinists-ward": {
+    name: "機械工の守り",
+    effect:
+      "[クラスボーナス] このカードの起動がオートマトンのアライを対象とする場合、このカードは起動コストが2少なくなる。\n\n" +
+      "対象のアライは、ターン終了時まで**オムニシュラウド**を得る。*（**オムニシュラウド**を持つオブジェクトは、起動、マテリアライズ、トリガーの対象にできない。）*",
+  },
+
+  // Mechanized Showdown  [ACTION]  NORM  SKILL
+  "mechanized-showdown": {
+    name: "機械化の対決",
+    effect:
+      "対象の人間でないアライをウェイクアップする。ターン終了時まで、そのアライはチャンピオンを攻撃できない。",
+  },
+
+  // Memory Extraction  [ACTION]  WATER  CLERIC/SPELL
+  "memory-extraction": {
+    name: "メモリーの摘出",
+    effect:
+      "アドバンスドエレメントでないカード名を1つ選ぶ。対象の対戦相手は自分のメモリーにあるすべてのカードを公開する。選ばれた名前を持つカードが1枚以上この方法で公開されたなら、その対戦相手はそのうち1枚を捨てる。\n\n" +
+      "**フローティングメモリー**",
+  },
+
+  // Mindfrost  [ACTION]  WATER  CLERIC/MAGE/SPELL
+  "mindfrost": {
+    name: "精神の霜",
+    effect:
+      "[クラスボーナス] 対象の対戦相手は、自分の次のリコレクションフェイズの解決中にリコレクトするカードが2枚少なくなる。*（どのカードをリコレクトするかはそのプレイヤーが選ぶ。）*\n\n" +
+      "カードを1枚あなたのメモリーに引く。",
+  },
+
+  // Mole's Mark  [PHANTASIA]  NORM  RANGER/SPELL
+  "moles-mark": {
+    name: "モグラの刻印",
+    effect:
+      "**登場時：** 対象のユニットは**マーク状態**になる。*（ユニットは、そのコントローラーのターン開始時まで**マーク状態**のままである。）*\n\n" +
+      "[クラスボーナス] **マーク状態**のユニットが各ターンに初めて発生源からダメージを受けるたび、その発生源のコントローラーは**グリンプス2**し、**リカバー2**する。",
+  },
+
+  // Morbid Curiosity  [ACTION]  NORM  CLERIC/SKILL
+  "morbid-curiosity": {
+    name: "病的な好奇心",
+    effect:
+      "オートマトン、エリュシオン、またはプログラムのカードを求めて**スカベンジ8**する。*（ある量を**スカベンジ**するには、その枚数のカードを公開するか指定されたカードを公開するまで、デッキの一番上からカードを公開する。指定されたカードを手札に入れ、残りをランダムな順番でデッキの一番下に置く。）*",
+  },
+
+  // Multistroke Flash  [ATTACK]  ARCANE  WARRIOR/SWORD
+  "multistroke-flash": {
+    name: "連撃の閃光",
+    effect:
+      "**マルチストライク2** *（この攻撃を宣言する際、対象を最大2つ追加で割り当ててよい。）*\n\n" +
+      "[クラスボーナス] 攻撃者がちょうど1体のユニットを攻撃している限り、「連撃の閃光」は+3[パワー]を得る。",
+  },
+
+  // Orphanage Caretaker  [ALLY]  WIND  MAGE/HUMAN
+  "orphanage-caretaker": {
+    name: "孤児院の世話係",
+    effect:
+      "**登場時：** エリュシオンの被験体・トークンを1体**召喚**する。",
+  },
+
+  // Parallelization Barrier  [ACTION]  WIND  SKILL/REACTION
+  "parallelization-barrier": {
+    name: "並列化の障壁",
+    effect:
+      "このターン、対象のユニットに与えられる次の2+**X**点のダメージを軽減する。**X**は、あなたがコントロールするプログラムのオブジェクトの数。\n\n" +
+      "**フローティングメモリー** *（メモリーコストの支払い中に、このカードを墓地から追放してそのコストの1点分の支払いに充ててよい。）*",
+  },
+
+  // Pericardium Fractal  [PHANTASIA]  EXIA  MAGE/ELYSIAN/FRACTAL
+  "pericardium-fractal": {
+    name: "心膜のフラクタル",
+    effect:
+      "**エリュシオンオーラ**、**リザーブ可能**\n\n" +
+      "[クラスボーナス] **登場時：** あなたのチャンピオンに置かれたダメージカウンターの数に応じて——\n• 14個以下——アエネアン・スペルカードを求めて**スカベンジ7**する。\n• 15個——**エンパワー7**。このターンにあなたが次に起動するアエネアン・スペルカードは、起動コストが2少なくなる。\n• 16個以上——**リカバー7**。",
+  },
+
+  // Phlebotomize  [ACTION]  EXIA  MAGE/AENEAN/SPELL
+  "phlebotomize": {
+    name: "瀉血",
+    effect:
+      "**エフィシェンシー** *（このカードの起動コストは**LV**少なくなる。**LV**はあなたのチャンピオンのレベルを指す。）*\n\n" +
+      "1つ選ぶ——\n• **リカバー6**。\n• 対象のユニットに6点のダメージを与える。",
   },
 
 });
