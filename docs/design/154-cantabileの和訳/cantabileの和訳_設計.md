@@ -6,7 +6,8 @@
 
 | 日付 | 版 | 内容 |
 |---|---|---|
-| 2026-12-06 | **1.9** | **バッチ2全体（2A d76646dc・2A′ a063634e・2B d823571e・2B′ 607ca792・2C 86441e18・2D 8c99bdbb・2D′ 42d1a5f9）の再判定合格を受けた設計確認**（§13-5）。⭐ **公開前に直す点は無い**。⭐ **設計担当の独立確認**: `origin/main..HEAD` の配信物は **158ファイル**（カード147＝バッチ2の141 slug ＋ 追加6〈`beatrice-master-directive` `powercell` `protocol-refactor`（2A）・`delicious-pastry`（2B/2C）・`statius-absolving-keeper`（2B′）・`beatrice-program-architect`（2D′・公開済み1Aの文面修正）〉＝**集合が §8-1・§9 の各行の和と一致**／セット5／data 6）・作業ツリー（＝HEAD）で `validate` exit 0・`en effect baseline in sync — 2739件`・`2791 ページ / 2813 節`・🚫 は origin・HEAD とも **262**。§6-5 の表の後続該当（起動コスト軽減・`wake up`・`can't wake up`・タウント・`and/or`）が 2B〜2D で守られていることを `tl-effects.json` で確認。Q1〜Q8・参考2〜4 は §13-4 のとおり（変更なし）。⭐ **push 時の注意（12-10 までなら §7-4 不要・判別子）と、バッチ3 への段取り**を §13-5 に書いた。U9 は ✅（リードの回答＝推奨どおり・2B′ で実装済み）。§5-4 の `Pocket Incinerator` の注記「3B」を「2D」に訂正（§13-4 の積み残し） |
+| 2026-12-06 | **1.10** | **バッチ3（3A 3d8910dd・3B 817fc3b0）のレビュー不合格（M1-1〜M1-3・軽微・差し戻し1往復目）と確認事項 C1 に回答**（§13-6）。⭐ **C1: `master-cerebral-equalizer` を直す**——1.8 の §6-5 が指示した「手札とメモリーを合わせて7枚になるまでカードを**選び**」は、選んでも枚数が減らないので「7枚選ぶ」（英語 `all but seven` の逆）と読める＝**設計担当の書き誤り**。`all but N` の既訳の型（5件すべて「N を除く(いて)すべて」）を当て「手札とメモリーを合わせた**カードのうち、7枚を除くすべてを選び**」にする（D22）。前例 `aenean-repudiation`（公開済み・`prd.js`）は動詞が「捨てる」で曖昧さが無いので**揃えない**。§6-5 の例外行を動詞で2つに分けた。⭐ **M1-1〜M1-3 は指摘どおり**（トークンコピー／オートマトンのアライ／非トークンの）。§6-5 の表に3行追加。⭐ **全256枚を全数検索して同型の取り残しは上の4枚だけ**（`enthusiastic-concertgoers` の「トークンでない」は `isn't a token`＝述語で別の型）。範囲外の少数派は直さない（D23）。⭐ 修正は**追補 3B′ の1コミット・4エントリ6箇所**（§9-8）。**変わるファイルは8件**を `817fc3b0` の隔離ツリーで実測（V30〜V33）。ユーザー確認不要（D15） |
+| 2026-12-06 | 1.9 | **バッチ2全体（2A d76646dc・2A′ a063634e・2B d823571e・2B′ 607ca792・2C 86441e18・2D 8c99bdbb・2D′ 42d1a5f9）の再判定合格を受けた設計確認**（§13-5）。⭐ **公開前に直す点は無い**。⭐ **設計担当の独立確認**: `origin/main..HEAD` の配信物は **158ファイル**（カード147＝バッチ2の141 slug ＋ 追加6〈`beatrice-master-directive` `powercell` `protocol-refactor`（2A）・`delicious-pastry`（2B/2C）・`statius-absolving-keeper`（2B′）・`beatrice-program-architect`（2D′・公開済み1Aの文面修正）〉＝**集合が §8-1・§9 の各行の和と一致**／セット5／data 6）・作業ツリー（＝HEAD）で `validate` exit 0・`en effect baseline in sync — 2739件`・`2791 ページ / 2813 節`・🚫 は origin・HEAD とも **262**。§6-5 の表の後続該当（起動コスト軽減・`wake up`・`can't wake up`・タウント・`and/or`）が 2B〜2D で守られていることを `tl-effects.json` で確認。Q1〜Q8・参考2〜4 は §13-4 のとおり（変更なし）。⭐ **push 時の注意（12-10 までなら §7-4 不要・判別子）と、バッチ3 への段取り**を §13-5 に書いた。U9 は ✅（リードの回答＝推奨どおり・2B′ で実装済み）。§5-4 の `Pocket Incinerator` の注記「3B」を「2D」に訂正（§13-4 の積み残し） |
 | 2026-12-06 | 1.8 | **2A′〜2D のレビュー不合格（M1-1・軽微・差し戻し1往復目）の確認事項2つに回答**（§13-4）。⭐ **`and/or` の訳し方を §6-5 の表に明記**（3A・3B が従う）: 2つの名詞・領域をつなぐ `X and/or Y` は「**XまたはY**」（訳済み全カードの `and/or` 45箇所のうち **37**。「両方またはいずれか」4・「および／または」2 は少数）。例外は2つだけ——**`all but N cards from … hand and/or memory`（合算して数える）は「手札とメモリーを合わせて」**（`aenean-repudiation`）、**3つ以上の列挙 `A, B, and/or C` は「A・B・Cから」**（`seraphic-legions-descent`）。⭐ **全数を数えた**: 「両方またはいずれか」は `data/tl/` 全体で **4箇所＝すべて cbl.js**（1A `beatrice-program-architect`・2B `veltech-salesperson` `contrapasso-sequence`・2D `stoke-the-flames`）、「および／または」は **2箇所**（2C `ignitive-synthwright`・PRD `zena-echo-weaver`）。**ほかの取り残しは無い**。⭐ **確認事項1＝`beatrice-program-architect`（公開済み）も同じ修正コミットで直す**（D20）／**確認事項2＝`ignitive-synthwright` も「または」に揃える**（D19。`Harmony` と `Melody` の対の既訳は「ハーモニーまたはメロディ」**22** 対「および／または」1）／`zena-echo-weaver`（PRD・本件の範囲外）は**直さない**（D21・§12）。⭐ 修正は**追補「2D′」の1コミット・5文字列**（§9-7）。**変わるファイルは7件**を `8c99bdbb` の隔離ツリーで実測（V26）。いずれも**既訳の実測で機械的に決まる揃え＝ユーザー確認不要**（D15 と同じ） |
 | 2026-12-06 | 1.7 | **2A′（a063634e）・2B（d823571e）の進捗コメントの確認事項 Q1〜Q3 に回答**（§13-3）。⚠️ **新キーワード `Exalted Resonance` が §2-3 の9語から漏れていた**（スナップショット全体で3枚・すべて新規＝`divergent-horizon`（2B）・`salvation-in-ruin`（2D）・`statius-absolving-keeper`（3A））。⭐ **漏れた理由を特定**: 1.0 の抽出は「太字スパンに既訳 `terms` のキーが `\b`＋前方一致で当たるか」で判定したため、**既存キー `exalted`（エレメントの用語）が `Exalted Resonance` の先頭に当たり、既知として落ちた**（K10 `active memory` が既存 `memory` に当たって落ちたのと同じ型）。⭐ **全256枚を「太字スパン全体がキーと一致するか」で洗い直した**（§2-3-a）——**新規の漏れは `Exalted Resonance` の1語だけ**。⏳ **ユーザー確認 U9**: 訳語（推奨「エグザルテッド・レゾナンス」）と terms の11語目に足すか（推奨: 足す）。⭐ **足す場合は追補「2B′」（terms 1行だけ・別コミット）**とし、**4ファイル**を隔離ツリーで実測（§9-6）・**2C 40／2D 40／3A 46 は不変**も実測。Q2・Q3（委任範囲の訳）は**そのまま**。2C は U9 を待たずに進めてよい |
 | 2026-12-06 | 1.6 | **サブバッチ 2A（d76646dc）のレビュー合格を受けた設計確認**（§13-2）。2A は §5・§6 に適合。⭐ **規則を2つ明文化した**（2B〜3B が従う）: **§6-5「同じ英文・同じ英単語に既訳があれば、その多数派に揃える」**（リマインダー文・定型文は**英文が同じ既訳の多数派**、カード名は**同じ英単語の既訳**。§5-4 の「直結／の」より優先）と、**§5-4 の追記**（一般語のカード名の訳し分け・Birdroid・Essence・Drone）。⭐ **確定した書き方4つ**（§6-5 の表。いずれも既訳の実測で機械的に決まる＝ユーザー確認不要）: 起動コストの軽減は「**起動コストが(N)少なくなる**」（34 対 1）／`Discard this card from your hand:` は「**このカードを手札から捨てる：**」（7 対 0）／タウントのリマインダー（`this ally must be targeted…`）は**主語なしの4件の形**／`wake up`＝**ウェイクアップする**（PRD 8 対 0）・`can't wake up`＝**アウェイクにならない**（7/11）。⭐ **2A の3枚をこれに揃える追補「2A′」を、2B の前に別コミットで行う**（§9-5・D16。**5ファイル**を隔離ツリーで実測・2A′ の後でも 2B の期待値 **57 は不変**を実測）。付録B に B-3 `samename.mjs`・B-4 `samephrase.mjs` を追加 |
@@ -26,7 +27,7 @@
 | U7 `Active Memory` を terms に足すか／U8 `Virgilian Prime` の訳 | ✅ **U7＝足す（1B で実装済み）／U8＝ウェルギリウス・プライム**（issue #154 のリードのコメント・1B の実装に反映済み） |
 | バッチ2（2A〜2D 141枚・⭐ **1.5: 12-05 の固定スナップショットのまま今から**） | ✅ **全体がレビュー合格・設計確認済み**（1.9・§13-5。2A d76646dc／2A′ a063634e／2B d823571e／2B′ 607ca792／2C 86441e18／2D 8c99bdbb／2D′ 42d1a5f9）。⭐ **公開前に直す点なし** → ⏳ **リードの承認・push 待ち**（D14。12-10 までなら §7-2 のみ・12-11 以降は §7-4） |
 | U9 `Exalted Resonance` の訳語・terms に足すか（1.7） | ✅ **エグザルテッド・レゾナンス・terms に足す**（リードの回答＝推奨 (a)。追補 2B′ 607ca792 で実装済み） |
-| バッチ3（3A・3B 57枚） | ⏳ **バッチ2の push の後に `実装待ち`**（§13-5 の段取り） |
+| バッチ3（3A・3B 57枚） | 🔧 **3A 3d8910dd・3B 817fc3b0 実装済み → レビュー不合格（M1・軽微・1往復目）** → ⏳ **追補 3B′（§9-8・1.10）の実装待ち** |
 | 完了条件: スナップショット全体の未訳 0（`和訳あり2791`） | ⏳ |
 
 ---
@@ -480,8 +481,11 @@ CBL > CBL 1st > CBLOS > CBLP > PD-HMO > PD-SKY > CBLEVP > ReC-MST > ReC-SKY
 | `wake up`（他動詞・「〜をウェイクアップする」） | 「**ウェイクアップする**」 | 全体で「ウェイクアップする/し」34 対「アウェイクにする/し」37 と**割れている**が、⭐ **PRD 系は ウェイクアップ 8 対 0**（§6-1 で PRD に揃える） | `breezy-consonance` `condense-aura` `emboldened-cadet` `leviathan-irruption` `mechanized-showdown`（2A の `protocol-awaken` `protocol-vigor` は適用済み） |
 | `can't wake up` | 「**アウェイクにならない**」 | **7**／ウェイクアップしない 3／ウェイクアップできない 1 | `aenean-frostbite` `twinsicle` |
 | ⭐ **1.8** `X and/or Y`（2つの名詞・属性・領域をつなぐ。`from your hand and/or memory` `Animal and/or Beast allies` `Harmony and/or Melody cards` `top and/or bottom` ほか） | 「**XまたはY**」（例「あなたの**手札またはメモリー**から」「**オートマトンまたはプログラム**のオブジェクト」「**ハーモニーまたはメロディ**の」）。⚠️ **「両方またはいずれか」「および／または」は使わない** | 訳済み全カードの `and/or` **45箇所**（12-05 のスナップショット・HEAD `8c99bdbb`）: **「または」37**／「両方またはいずれか」4（すべて cbl.js＝本件）／「および／または」2（`ignitive-synthwright`＝本件・`zena-echo-weaver`）／例外2（下の2行）。`from your hand and/or memory` に限ると **「手札またはメモリー」14**（本件を除く） | 3A `lesser-boon-of-suited`（`from your hand and/or memory`）・`avatar-of-harmonia`（`Harmony and/or Melody cards` ×2） |
-| ⭐ **1.8** `all but N cards from … hand and/or memory`（手札とメモリーを**合算して**N枚を残す） | 「（自分の）**手札とメモリーを合わせて**…」 | **1 対 0**（`aenean-repudiation`「自分の手札とメモリーを合わせて7枚になるまでカードを捨てる」）。⚠️ 「または」にすると「手札かメモリーのどちらか一方で7枚」と読めて**意味が変わる** | 3A `master-cerebral-equalizer`（`chooses all but seven cards from their hand and/or memory and puts them on the bottom …`。骨格は aenean-repudiation、差分「選び、好きな順番でデッキの一番下に置く」を足す） |
+| ⭐ **1.8** `all but N cards from … hand and/or memory`（手札とメモリーを**合算して**N枚を残す）。⭐ **1.10 で動詞により2つに分けた**（D22） | **動詞が `discards`**: 「（自分の）**手札とメモリーを合わせて**N枚になるまでカードを捨てる」／⭐ **1.10 動詞が `chooses` 等（捨てない＝手札の枚数が減らない）**: 「（自分の）**手札とメモリーを合わせたカードのうち、N枚を除くすべてを**選び…」 | `discards` は **1 対 0**（`aenean-repudiation`）。⚠️ 「または」にすると「手札かメモリーのどちらか一方で7枚」と読めて**意味が変わる**。⭐ **1.10**: 「7枚になるまで」は**捨てるたびに枚数が減る動詞でだけ成立する**——「選ぶ」に付けると「**7枚選ぶ**」（`all but seven` の逆）と読める（バッチ3レビューの C1）。「N を除くすべて」は `all but N` の既訳の型（`fated-keepsake`「6点を除くすべてを軽減する」・`water-barrier`「1点を除くすべてを軽減する」／「除いてすべて」3） | 3A `master-cerebral-equalizer`（`chooses all but seven …`）＝⭐ **1.10 で後者の形に直す**（追補 3B′・§9-8） |
 | ⭐ **1.8** `from your hand, memory, and/or graveyard`（3つ以上の列挙） | 「あなたの**手札・メモリー・墓地から**」 | **1 対 0**（`seraphic-legions-descent`） | 3B `virgilian-prime` |
+| ⭐ **1.10** `token copy` | 「**トークンコピー**」（中黒なし） | **6 対 4**（PRD `lesser-boon-of-proxia` を含む・本件 2C/2D も） | 3B `machine-replicator` `protocol-duplication`＝追補 3B′ |
+| ⭐ **1.10** `Automaton ally`（キーワード `Automaton Ally Link` 以外） | 「**オートマトンのアライ**」 | **35 対 5** | 3B `machine-replicator`＝追補 3B′ |
+| ⭐ **1.10** `non-token X`（修飾語） | 「**非トークンの**X」 | **5 対 2**（既訳はすべて「非トークンの◯◯」の形）。⚠️ 述語 `isn't a token` は「トークンでない」のまま（別の型） | 3A `greater-boon-of-pyric-renewal`＝追補 3B′ |
 
 ## 7. 手順
 
@@ -851,6 +855,32 @@ node -e "console.log(JSON.parse(require('fs').readFileSync('tmp/api-cache/cards-
 - 破壊試験は置かない（1B′・2A′・2B′ と同じ。文字列の置き換えだけで、検査に関わる構造を変えない）
 - ⭐ beatrice を含めない場合（リードが D20 を覆したとき）は **6件**（beatrice のページが外れる）
 
+### 9-8. ⭐ 追補 3B′（1.10・バッチ3のレビュー M1-1〜M1-3 の修正と C1。⭐ **1コミット**）
+
+**やること**: 次の **4エントリ・6箇所**を置き換える → §7-1 の (d) 生成器5本（`export GA_SNAPSHOT_MAX_AGE_MIN=0`）→ `updatedAt` 1行だけを確かめて戻す → `validate` → 1コミット → 報告 → `レビュー待ち`
+
+| ファイル | slug（サブバッチ） | 置き換える前 | 置き換えた後 | 箇所数 |
+|---|---|---|---|---|
+| `data/tl/rec-mst.js` | `machine-replicator`（3B・M1-1/M1-2） | `対象のトークンのオートマトン・アライのトークン・コピーを1体` | `対象のトークンのオートマトンのアライのトークンコピーを1体` | 1 |
+| `data/tl/rec-mst.js` | `protocol-duplication`（3B・M1-1） | `リンクしているアライのトークン・コピーを1体` | `リンクしているアライのトークンコピーを1体` | 1 |
+| `data/tl/cblp.js` | `greater-boon-of-pyric-renewal`（3A・M1-3） | `トークンでないファンタジア` | `非トークンのファンタジア` | **2**（「…コントロールする◯◯は」と「…コントロールする◯◯の数」） |
+| `data/tl/cbl-1st.js` | `master-cerebral-equalizer`（3A・C1＝D22） | `自分の手札とメモリーを合わせて7枚になるまでカードを選び、` | `自分の手札とメモリーを合わせたカードのうち、7枚を除くすべてを選び、` | 1 |
+
+- ⚠️ **これ以外の文字列は触らない**。とくに `enthusiastic-concertgoers`（2C）の「『熱心な観客』が**トークンでない**なら」は英語が `isn't a token`（述語）で **M1-3 の `non-token`（修飾語）とは別の型**＝直さない／`contrapasso-sequence`（2B）の「オートマトンでないアライ」は英語が `non-Automaton`（`non-token` ではない・既訳の前例なし）＝直さない
+- ⚠️ `aenean-repudiation`（`prd.js`・公開済み）は**直さない**（D22。「捨てる」なので曖昧さが無い）
+- ⭐ 機械的に置き換えるなら「置き換える前」の文字列の出現数が上の箇所数と一致することを先に確かめる（`split(語).length-1`）
+
+**期待値**（⭐ 設計担当が `817fc3b0`（3B 済み＝HEAD）を `git archive` で展開し、12-05 のスナップショット（`2026-12-05T11:31:50.666Z`）＋ featured-sets をコピー、`GA_SNAPSHOT_MAX_AGE_MIN=0` で手順0（差分 `updatedAt` 1行だけ＝0件）→ 上の置き換え → 生成器5本で実測した）:
+
+| # | 項目 | 期待値 |
+|---|---|---|
+| **V30** | 変わったファイル | **8件ちょうど**: `data/tl/rec-mst.js`・`data/tl/cblp.js`・`data/tl/cbl-1st.js`・`data/tl-effects.json`・`cards/machine-replicator/index.html`・`cards/protocol-duplication/index.html`・`cards/greater-boon-of-pyric-renewal/index.html`・`cards/master-cerebral-equalizer/index.html`（`git diff --stat` で **19 insertions / 19 deletions**）。⚠️ `tl-names.json`・`en-effect-baseline.json`（`--sync` は「追加 0 / 削除 0」）・`card-meta-index.json`・`translations.js`・セットページ・大会・`index.html`・`sitemap.xml` は**変わらない** |
+| **V31** | 判別子（⭐ 基準は `817fc3b0`。カードページで `grep -o <語> \| wc -l`） | `machine-replicator`: `トークン・コピー` **4→0**・`トークンコピー` **0→4**・`オートマトン・アライ` **4→0**・`オートマトンのアライ` **0→4**／`protocol-duplication`: `トークン・コピー` **4→0**・`トークンコピー` **0→4**／`greater-boon-of-pyric-renewal`: `トークンでない` **5→0**・`非トークンのファンタジア` **0→5**／`master-cerebral-equalizer`: `7枚になるまで` **1→0**・`7枚を除くすべて` **0→1** |
+| **V32** | 取り残し（全数・`data/tl/*.js`） | `トークン・コピー` **6→4**（残る4は rec-brv・dtr・mrc・dtr-1st＝本件の範囲外・D23）／`オートマトン・アライ` **6→5**（残る5は mrc-alter 4・prd 1＝範囲外・D23）／`トークンでない` **5→3**（残る3は rec-brv・prxy＝範囲外、cbl の `enthusiastic-concertgoers`＝述語で別の型）／`非トークン` **5→7**／⭐ **本件の256枚の中**では `トークン・コピー`・`オートマトン・アライ`・修飾語の `トークンでない` が **0** |
+| **V33** | 不変の指標 | `validate` **exit 0**・`和訳あり2791`・`en effect baseline in sync — 2796件（訳 2796 / 基準 2796）／行動フィクスチャ 5組`・`meta.subtypes covers all subtypes — 161種`・`card term highlights up to date — 2791 ページ / 2813 節` |
+
+- 破壊試験は置かない（1B′・2A′・2B′・2D′ と同じ。文字列の置き換えだけ）
+
 ## 10. 判断済み事項（design）
 
 | # | 判断 | 理由 |
@@ -876,6 +906,8 @@ node -e "console.log(JSON.parse(require('fs').readFileSync('tmp/api-cache/cards-
 | D19 | ⭐ **1.8**: `ignitive-synthwright` の「ハーモニーおよび／またはメロディ」は「**ハーモニーまたはメロディ**」に揃える（レビューの確認事項2） | §6-5 の「同じ英文」で見ると `Harmony and/or Melody` の既訳は `zena-echo-weaver` の1件（および／または）だが、⭐ **訳し分けを決めているのは接続の `and/or` であって名詞ではない**。接続の型で見ると「または」**37 対 2**、名詞の対で見ても「ハーモニーまたはメロディ」**22 対 1**（`Harmony or Melody` の既訳）。1件の前例に合わせると本件の訳だけが少数派に寄る。既訳の実測で機械的に決まる＝**ユーザー確認不要**（D15） |
 | D20 | ⭐ **1.8**: 公開済みの 1A `beatrice-program-architect` も**追補 2D′ の同じコミットで直す**（レビューの確認事項1） | ①直さないと、`and/or` を「両方またはいずれか」と訳す既訳が**本件の公開済み1枚だけ**残る（M1-1 で揃えた3枚と同じ英文 `from your hand and/or memory`） ②同じ `cbl.js`・波及はカードページ1枚＝**V26 で7件**（含めないと6件）③意味は同じで文面だけの揃え＝**公開済みでも直してよい種類**（D16 の「公開前に直れば足りる」は未公開分の話で、公開済みを残せという意味ではない）④バッチ2の公開と同じ push で出るので、**利用者からは「バッチ2の公開で揃った」1回の変化**に見える |
 | D21 | ⭐ **1.8**: `zena-echo-weaver`（PRD・`prd.js`）の「および／または」は**本件では直さない** | 本件（cantabile の和訳）の範囲外のファイル＝M7。意味は正しく、利用者の害は「1枚だけ言い回しが違う」に留まる。⭐ **単独では起票しない**——**次に `prd.js` を触るタスク**で §6-5 の表に合わせる（§12 に記録） |
+| D22 | ⭐ **1.10**: `master-cerebral-equalizer` を「手札とメモリーを合わせた**カードのうち、7枚を除くすべてを選び**」に直す（バッチ3レビューの C1）。`aenean-repudiation`（`prd.js`・公開済み）は**揃えない** | ①英語 `chooses all but seven` は「7枚を**残して**残りを全部選ぶ」。1.8 の §6-5 が指示した「7枚になるまでカードを選び」は、**選んでも手札の枚数が減らない**ので「7枚選ぶ」とも読め、**意味が逆になりうる**（利用者が対戦で取り違える種類） ②「N を除くすべて」は `all but N` の既訳の型（`fated-keepsake` `water-barrier` ほか計5件が「N点を除く(いて)すべて」）＝**新しい訳語の決定ではなく既訳の型の適用**＝ユーザー確認不要（D15） ③`aenean-repudiation` は動詞が「捨てる」で、捨てるたびに枚数が減るので「7枚になるまで捨てる」に曖昧さが無い。範囲外のファイル（M7）でもあり、直す理由が無い ④§6-5 の例外行は動詞で2つに分けた（1.8 の指示が原因＝設計担当の書き誤り） |
+| D23 | ⭐ **1.10**: M1-1〜M1-3 は本件の256枚の中だけ直す。範囲外の少数派（`トークン・コピー` rec-brv・dtr・mrc・dtr-1st の4／`オートマトン・アライ` mrc-alter 4・prd 1／`トークンでない` rec-brv・prxy の2）は**直さない** | D21 と同じ（範囲外のファイル＝M7・意味は同じ）。⭐ 単独では起票しない。§12 に記録 |
 
 ## 11. ユーザーの確認結果（✅ 1.1・2026-12-05）
 
@@ -924,6 +956,7 @@ node -e "console.log(JSON.parse(require('fs').readFileSync('tmp/api-cache/cards-
 | `terms.marked` の `desc` が「そのユニットの状態」と書いている（今回の `devotions-guidance` は `Target object becomes marked. (Objects stay marked …)`） | ⚠️ **本件では直さない**（既存の terms を言い換えない）。訳文は英語どおり「オブジェクト」と書く。⭐ **派生候補**（#140 のトゥルーサイトと同型）——起票は承認時に判断 |
 | `meta.subtypes.MELODY`＝「旋律」と訳文の「メロディ」31件の不一致 | 本件では直さない（D9）。⭐ **派生候補** |
 | ⭐ 1.8: `zena-echo-weaver`（PRD）の「ハーモニー**および／または**メロディ」——§6-5 の `and/or` 行（「または」37）の唯一の取り残し | ⚠️ **本件では直さない**（D21）。**次に `prd.js` を触るタスクで揃える**（1文字列・カードページ1枚＋`tl-effects.json`＋`prd.js`） |
+| ⭐ 1.10: 範囲外の少数派の文面（`トークン・コピー` 4・`オートマトン・アライ` 5・修飾語の `トークンでない` 2。ファイルは D23） | ⚠️ **本件では直さない**（D23）。それぞれのファイルを次に触るタスクで §6-5 の表に合わせる |
 | #149（区切り記号）・#145（TRANSLATION.md） | 本件では統一しない（§6-1・§6-3） |
 | 英語効果文の変化（`英文変化` issue） | 本件のバッチとは別コミットで扱う（§7-3） |
 
@@ -1046,6 +1079,25 @@ node -e "console.log(JSON.parse(require('fs').readFileSync('tmp/api-cache/cards-
 2. 開発担当は §7-3 の「各バッチの着手前の手順」から（`push待ち` 空・`git fetch`・cron が `cards/` 等を動かしていないか・スナップショットは **12-05 固定 `2026-12-05T11:31:50.666Z`**（§7-4 を経ていればその値）・手順0＝0件）→ **3A → 3B を各1コミット**→ まとめて `レビュー待ち`（§4-2）
 3. ⭐ **§6-5 の表の後続該当を守る**: 起動コスト軽減＝`wavelength-projector`／`wake up`＝`breezy-consonance` `emboldened-cadet`（タウントは「骨格＋差分」）／`and/or`＝3A `lesser-boon-of-suited`・`avatar-of-harmonia`（「または」）・`master-cerebral-equalizer`（**「手札とメモリーを合わせて」**）・3B `virgilian-prime`（**「手札・メモリー・墓地から」**）／`statius-absolving-keeper` はキーワード行なのでリマインダーを付けない（§13-3）／`Virgilian Prime`＝ウェルギリウス・プライム（U8）
 4. ⚠️ **バッチ3 の実装中に 12-11 を越えても途中で取り直さない**（§7-3）。**push が 12-11 以降なら §7-4**（発売日を越えるので 🚫 の解除と大会ページの増加を宣言する）。完了条件は `和訳あり2791`（§8-2）
+
+### 13-6. バッチ3 のレビュー不合格（M1-1〜M1-3）と C1 への回答（1.10・2026-12-06・設計担当）
+
+⚠️ **承認ではない**。ラベルは `実装待ち` のまま（差し戻し1往復目）。
+
+| 項目 | 判断 | 根拠（設計担当の実測・12-05 スナップショット・HEAD `817fc3b0`） |
+|---|---|---|
+| **C1** `master-cerebral-equalizer` | ⭐ **直す**: 「自分の手札とメモリーを合わせた**カードのうち、7枚を除くすべてを選び**、それらを好きな順番で自分のデッキの一番下に置く」（D22） | 英語は `Each player chooses all but seven cards from their hand and/or memory and puts them on the bottom of their deck in any order.`。「7枚になるまで選ぶ」は「7枚選ぶ」と読める（**指示した 1.8 の §6-5 の誤り**）。`all but N` の既訳は5件すべて「N を除く(いて)すべて」の型＝その型を当てるだけで**新しい訳語の決定ではない**。レビュー案「7枚を残して残りすべてを選び」も意味は正しいが、既訳の型に寄せた |
+| C1 の前例 `aenean-repudiation`（`prd.js`・公開済み） | **揃えない**（D22） | 英語は `discards all but seven …`、既訳は「…合わせて7枚になるまでカードを**捨てる**」。捨てるたびに枚数が減るので曖昧さが無い。§6-5 の例外行を動詞で2つに分けた |
+| **M1-1** `token copy` | ✅ 指摘どおり「トークンコピー」 | 本件256枚で `トークン・コピー` は `machine-replicator` `protocol-duplication` の**2枚だけ**（他は `enthusiastic-concertgoers` `twinsicle` が「トークンコピー」） |
+| **M1-2** `Automaton ally` | ✅ 指摘どおり「オートマトンのアライ」 | 本件256枚で `<カタカナ>・アライ` は `machine-replicator` の**1箇所だけ**（「〜のアライ」は17枚）。`トークン・<カタカナ>` も上の2枚だけ |
+| **M1-3** `non-token` | ✅ 指摘どおり「非トークンの」 | 本件256枚で英語に `non-token` を持つのは `greater-boon-of-pyric-renewal` の**1枚だけ**（2箇所）。`トークンでない` を含むもう1枚 `enthusiastic-concertgoers` は英語が `isn't a token`（述語）＝**別の型で正しい**。既訳の「非トークン」5件はすべて「非トークンの◯◯」 |
+| 同型の取り残し（バッチ1〜3の全256枚） | ⭐ **上の4枚以外に無い** | 付録Aの256 slug の `tl-effects.json` を `トークン・コピー` `コピー・トークン` `トークンのコピー` `<カタカナ>・アライ` `トークン・<カタカナ>` `トークンでない` `トークン以外` で全数検索。範囲外の少数派は直さない（D23） |
+| 実装報告の Q1〜Q4・`sound-barrier`・参考1/2 | ✅ **レビューの所見どおり**（変更なし） | Q1（ディヴァインレリックのリマインダー）は 5 対 3 で多数派が決まっている＝§6-5 の範囲内 |
+
+- ⭐ **ユーザー確認は要らない**（いずれも既訳の多数派・既訳の型の適用＝D15）
+- ⭐ 修正は **追補 3B′ の1コミット・4エントリ6箇所**（§9-8）。変わるファイルは **8件**（V30）
+- ⭐ 再レビューで見るのは **§9-8 の V30〜V33 と、3A・3B の判定から変わっていないこと**
+- ⚠️ バッチ3 の公開は再レビュー合格＋設計確認の後（D14）。push が 12-11 以降なら §7-4
 
 ## 付録A. サブバッチごとの slug 一覧（⭐ **これが正**）
 
