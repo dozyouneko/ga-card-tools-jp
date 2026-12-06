@@ -109,7 +109,7 @@ window.GA_I18N.cards = Object.assign(window.GA_I18N.cards || {}, {
   "machine-replicator": {
     name: "機械の複製器",
     effect:
-      "[クラスボーナス] (1)、[レスト]：あなたがコントロールする、リザーブコストが1以下の対象のトークンのオートマトン・アライのトークン・コピーを1体**召喚**する。",
+      "[クラスボーナス] (1)、[レスト]：あなたがコントロールする、リザーブコストが1以下の対象のトークンのオートマトンのアライのトークンコピーを1体**召喚**する。",
   },
 
   // Modular Armaton  [ALLY]  NORM  TAMER/DISCORP/AUTOMATON
@@ -142,7 +142,7 @@ window.GA_I18N.cards = Object.assign(window.GA_I18N.cards || {}, {
     name: "プロトコル／デュプリケーション",
     effect:
       "**オートマトンアライリンク**\n\n" +
-      "**登場時：** リンクしているアライのトークン・コピーを1体**召喚**する。",
+      "**登場時：** リンクしているアライのトークンコピーを1体**召喚**する。",
   },
 
   // Protocol/FIREWALL  [PHANTASIA]  NORM  TAMER/PROGRAM
