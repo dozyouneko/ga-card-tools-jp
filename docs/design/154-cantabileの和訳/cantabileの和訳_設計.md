@@ -6,7 +6,8 @@
 
 | 日付 | 版 | 内容 |
 |---|---|---|
-| 2026-12-06 | **1.5** | **バッチ2・3 の前倒し（ユーザー決定・issue #154 のリードのコメント 2026-12-06）を反映**。⭐ **バッチ2・3 は 12-11 を待たず、12-05 の固定スナップショット（`2026-12-05T11:31:50.666Z`）のまま 2A から着手**する（§7-3 を全面改訂・D7 を D13 で置き換え）。⭐ **公開が 12-11 以降にずれた場合の push 前の手順**を §7-4 に新設（スナップショットを取り直して生成器5本を回し直す・🚫 の宣言・rebase の衝突は cron 側を取る・期待値は隔離ツリー2本で測り直す）。⭐ **公開の判断**: 各バッチとも「レビュー合格＋設計確認で問題なし」ならリードがユーザーの事前指示に基づき承認・push（§4-2・D14。**設計担当は承認しない**）。⭐ **期待値の裏取り**（§8-4）: いまの HEAD（`3fafbb24`＝`origin/main`・バッチ1公開済み・cron `5c71f453` 取り込み済み）を隔離ツリーに展開し 12-05 のスナップショットで**手順0＝差分0**、続けて 2A〜3B に仮訳を入れて生成器5本を回すと、**6サブバッチすべてで §8-1・§8-2 の値と完全一致**（ファイル数・カードページの集合・和訳あり・`en effect baseline`・`meta.subtypes`・`validate` exit 0）。1.2 の「1B′・Active Memory を足しても 2A 以降は動かない」を実測で確認した |
+| 2026-12-06 | **1.6** | **サブバッチ 2A（d76646dc）のレビュー合格を受けた設計確認**（§13-2）。2A は §5・§6 に適合。⭐ **規則を2つ明文化した**（2B〜3B が従う）: **§6-5「同じ英文・同じ英単語に既訳があれば、その多数派に揃える」**（リマインダー文・定型文は**英文が同じ既訳の多数派**、カード名は**同じ英単語の既訳**。§5-4 の「直結／の」より優先）と、**§5-4 の追記**（一般語のカード名の訳し分け・Birdroid・Essence・Drone）。⭐ **確定した書き方4つ**（§6-5 の表。いずれも既訳の実測で機械的に決まる＝ユーザー確認不要）: 起動コストの軽減は「**起動コストが(N)少なくなる**」（34 対 1）／`Discard this card from your hand:` は「**このカードを手札から捨てる：**」（7 対 0）／タウントのリマインダー（`this ally must be targeted…`）は**主語なしの4件の形**／`wake up`＝**ウェイクアップする**（PRD 8 対 0）・`can't wake up`＝**アウェイクにならない**（7/11）。⭐ **2A の3枚をこれに揃える追補「2A′」を、2B の前に別コミットで行う**（§9-5・D16。**5ファイル**を隔離ツリーで実測・2A′ の後でも 2B の期待値 **57 は不変**を実測）。付録B に B-3 `samename.mjs`・B-4 `samephrase.mjs` を追加 |
+| 2026-12-06 | 1.5 | **バッチ2・3 の前倒し（ユーザー決定・issue #154 のリードのコメント 2026-12-06）を反映**。⭐ **バッチ2・3 は 12-11 を待たず、12-05 の固定スナップショット（`2026-12-05T11:31:50.666Z`）のまま 2A から着手**する（§7-3 を全面改訂・D7 を D13 で置き換え）。⭐ **公開が 12-11 以降にずれた場合の push 前の手順**を §7-4 に新設（スナップショットを取り直して生成器5本を回し直す・🚫 の宣言・rebase の衝突は cron 側を取る・期待値は隔離ツリー2本で測り直す）。⭐ **公開の判断**: 各バッチとも「レビュー合格＋設計確認で問題なし」ならリードがユーザーの事前指示に基づき承認・push（§4-2・D14。**設計担当は承認しない**）。⭐ **期待値の裏取り**（§8-4）: いまの HEAD（`3fafbb24`＝`origin/main`・バッチ1公開済み・cron `5c71f453` 取り込み済み）を隔離ツリーに展開し 12-05 のスナップショットで**手順0＝差分0**、続けて 2A〜3B に仮訳を入れて生成器5本を回すと、**6サブバッチすべてで §8-1・§8-2 の値と完全一致**（ファイル数・カードページの集合・和訳あり・`en effect baseline`・`meta.subtypes`・`validate` exit 0）。1.2 の「1B′・Active Memory を足しても 2A 以降は動かない」を実測で確認した |
 | 2026-12-06 | 1.4 | **追補 1B′（3a51daf3）の再レビュー合格を受けた設計確認**。§9-4 の V12〜V16 と D10・D11 に適合（§13-1）。⭐ **設計担当の独立確認**: バッチ1の7ファイル（`data/tl/` の cbl・cbl-1st・cblos・cblp・pd-sky・rec-mst・rec-sky）に `コピーした` 0件・コスト句 `：**` 直後に空白なしの箇所 0件／作業ツリー（＝HEAD）で `validate` exit 0。**公開前に直す点は無し**＝`設計確認待ち` のまま（⚠️ **最終承認はユーザー**）。⭐ **push 時の rebase は衝突しない見込み**を実測（origin 側の cron コミット `5c71f453` の7ファイルとバッチ1の変更ファイルの交わり 0・新規大会 72875 のデッキに58 slug は0件＝大会ページの再生成も不要）。バッチ2以降の計画・期待値は不変 |
 | 2026-12-06 | 1.3 | **バッチ1（1A 6514d06f・1B 9f7ef706）のレビュー合格を受けた設計確認**。U1〜U8 との適合を確認した（§13）。⭐ **レビューの参考2を「バッチ1の公開前に直す」と判断**: 「カセラが歌う」のリマインダー文の `the copied card` を「**コピーした**カード」と訳した5枚を、terms の desc と同じ「**コピー元の**カード」に揃える（§5-1-b に規則を追加）。⚠️ 理由: 表向きになるのは**ソングデッキに残る元のカード**で、表向きの枚数がフィナーレ・パワー修整など**少なくとも9枚の効果の条件**になる＝「コピーして作ったカード」と読まれると仕組みを取り違える。⭐ **参考1（コスト句のコロンの後の空白）も同じ追補で直す**（既訳の多数派 827 対 57）。**Q4 は対応不要**（後続サブバッチの V6-b で見続ける）。⭐ **追補「1B′」の期待されるファイル（10件）を隔離ツリーで実測した**（§8-1・§9-4）。⚠️ レビューの「6枚」「後続バッチにも同じ文が出る」は実測で **5枚・後続バッチには0枚**（12-05 のスナップショット） |
 | 2026-12-05 | 1.2 | **サブバッチ 1A（6514d06f）の確認事項 Q1〜Q3・逸脱2件に回答**（issue #154 の開発担当の進捗コメント）。⭐ **確定**: ボーナス表記は**半角 `[…]`**（§5-2 の指定・`TRANSLATION.md` の既定・全体の多数派。§6-1「PRD に揃える」は言い回しの話で括弧の字形は含まない＝§6-1 に明記）／`Automaton Ally Link` は **`オートマトンアライリンク`**（§5-4 に追加）／`Servitor`＝**サーヴィター**・`Neos Essence`＝**ネオス・エッセンス**（委任範囲・既訳の型）／一般語のカード名17枚は委任範囲として妥当。⚠️ **§5-3 の「Virgilian＝ウェルギリウスの」は 1.0 の設計担当の書き誤りで、既訳の根拠が無かった**（`Virgilian` はスナップショット全体で `Virgilian Prime` の名前にしか出ない）→ 訂正。⏳ **ユーザー確認待ち2件**: **U7 `Active Memory` を terms の10語目に足すか**（推奨: 足す・1B で）／**U8 `Virgilian Prime` の訳**（推奨: ウェルギリウス・プライム）。⭐ **U7 で足した場合の 1B の期待値を隔離ツリーで実測した**（§8-1: **58ファイル**＝45＋13。後続サブバッチの期待値は不変）。U2 の注記の誤記（「カセラ」は不採用→「カゼッラ」は不採用）を直した |
@@ -20,7 +21,7 @@
 | §5 訳語（terms 9語・チャンピオン名・固有名詞・語族の規則） | ✅ **ユーザー確認済み**（1.1・§11 の U1〜U6） |
 | バッチ1（1A 27枚＋1B 31枚＝58枚・**12-11 より前に公開**） | ✅ **公開済み**（2026-12-06・リードがユーザーの事前指示で承認・push `5c71f453..3fafbb24`・本番到達確認済み）。⚠️ **rebase 後のハッシュ**: 1A **69a7e8be**／1B **3ad68845**／1B′ **124438cf**／設計書1.4 **3fafbb24**（本文中の 6514d06f・9f7ef706・3a51daf3 は rebase 前の値） |
 | U7 `Active Memory` を terms に足すか／U8 `Virgilian Prime` の訳 | ✅ **U7＝足す（1B で実装済み）／U8＝ウェルギリウス・プライム**（issue #154 のリードのコメント・1B の実装に反映済み） |
-| バッチ2（2A〜2D 141枚・⭐ **1.5: 12-05 の固定スナップショットのまま今から**） | ⏳ 実装待ち（2A から。§7-3） |
+| バッチ2（2A〜2D 141枚・⭐ **1.5: 12-05 の固定スナップショットのまま今から**） | 🔧 **2A 実装済み・レビュー合格・設計確認済み**（d76646dc・未公開・§13-2）／⏳ **追補 2A′（§9-5）→ 2B → 2C → 2D** |
 | バッチ3（3A・3B 57枚） | ⏳ 実装待ち |
 | 完了条件: スナップショット全体の未訳 0（`和訳あり2791`） | ⏳ |
 
@@ -266,7 +267,7 @@ CBL > CBL 1st > CBLOS > CBLP > PD-HMO > PD-SKY > CBLEVP > ReC-MST > ReC-SKY
 | 単位 | 開発担当 | レビュー | 公開 |
 |---|---|---|---|
 | バッチ1 | 1A → 1B を**サブバッチごとに1コミット**（各コミットで `validate` exit 0）。1A の後に進捗コメント、1B の後に実装報告＋`レビュー待ち` | **バッチ1をまとめて1回**（58枚） | 設計担当が承認（→ 継続）＋`push待ち` → **ユーザーが 12-11 より前に push** |
-| バッチ2 | 2A → `レビュー待ち`（**語族の規則を先に固めるため単独でレビュー**）／2B → 2C → 2D をまとめて `レビュー待ち` | 2A で1回・2B〜2D で1回 | ⭐ **1.5**: 2A は**レビュー合格＋設計確認（語族の規則）の後、公開せずに `実装待ち` で 2B へ**。2D のレビュー合格＋設計確認で問題なし → **リードが承認・push**（D14） |
+| バッチ2 | 2A → `レビュー待ち`（**語族の規則を先に固めるため単独でレビュー**）／⭐ **1.6: 追補 2A′（別コミット）**→ 2B → 2C → 2D をまとめて `レビュー待ち` | 2A で1回・**2A′〜2D で1回** | ⭐ **1.5**: 2A は**レビュー合格＋設計確認（語族の規則）の後、公開せずに `実装待ち` で 2B へ**。2D のレビュー合格＋設計確認で問題なし → **リードが承認・push**（D14） |
 | バッチ3 | 3A → 3B → `レビュー待ち` | 1回 | ⭐ **1.5**: レビュー合格＋設計確認で問題なし → **リードが承認（→ 完了）・push** → クローズ |
 
 - ⭐ **1.5（D14）: 公開の判断はユーザーの事前指示（2026-12-06・issue #154 のリードのコメント）により、各バッチとも「レビュー合格 → 設計確認で問題なし」ならリードが承認・push まで行う**。
@@ -392,6 +393,10 @@ CBL > CBL 1st > CBLOS > CBLP > PD-HMO > PD-SKY > CBLEVP > ReC-MST > ReC-SKY
 | `Aenean …` | 「アエネアンの◯◯」 | ✅ #73 §2-7 |
 | `Casella's …` | 「カセラの◯◯」 | U2 に従う |
 | `Automaton Ally Link`（新規19枚） | **`**オートマトンアライリンク**`**（中黒なしの連結） | ✅ **1.2 で確定**。既訳の `アライリンク` 21件・`ウォリアーウェポンリンク` `ソードウェポンリンク` `ユニットリンク` の型 |
+| ⭐ **1.6** 一般語のカード名（2A の確認事項1） | ⭐ **順に当てる**: ① **同じ英単語を名前に持つ既訳があれば、その訳し方に揃える**（§6-5・付録B の B-3 で引く。§5-4 の「直結／の」より優先）② 無ければ、**意味の取れる複合語は和訳**（水循環ドロイド・毒針の徘徊者・不安定なボット・構築体スライム・創生の監督者）③ **造語で意味が割れるものはカタカナ**（ロケットフレア・ドローン／トーチロック・ドローン）。⚠️ ①の「同じ英単語」は**名前の中で同じ役割**（主名詞どうし・修飾語どうし）のときだけ。役割が違えば②③で訳し、報告に書く（例: 3B の `Pocket Incinerator` の Incinerator は主名詞＝「焼却の」に揃えない） | ✅ **1.6 で確定**（委任範囲の判断基準。既訳も和訳とカタカナが混在＝配達ドロイド／ムーンヴェイル・アンドロイド） |
+| `…Birdroid` | **バードロイド**（`Trained Birdroid`＝訓練されたバードロイド に揃う） | ✅ 1.6（2A の `gustfront-birdroid`＝突風のバードロイド） |
+| `…Drone` | **ドローン**（既訳5枚: 世話係ドローン・炉のドローン・補給ドローン ほか）。修飾語に既訳があればその形（`Incinerator`＝焼却の ← 焼却のフェリンドロイド） | ✅ 1.6（2A の `incinerator-drone`＝焼却のドローン） |
+| `Essence …`（Neos Essence 以外） | **エッセンス**（既訳の多数派 4/6: エッセンスのるつぼ・エッセンスの散布・吹雪のエッセンス・グリマーエッセンスのアミュレット。⚠️「精髄」「精気」の2件は Amulet の名前だけ）。機械（オートマトンのアライ）は「〜機」（エッセンス蓄積機／エッセンス収穫機） | ✅ 1.6（2A の確認事項2。2B の `essence-cultivation`・`neos-essence` もエッセンス） |
 
 ---
 
@@ -438,6 +443,25 @@ CBL > CBL 1st > CBLOS > CBLP > PD-HMO > PD-SKY > CBLEVP > ReC-MST > ReC-SKY
 | Program card | プログラムカード | `prd-1st.js` |
 
 ---
+
+### 6-5. ⭐ 同じ英文・同じ英単語に既訳があれば、その多数派に揃える（1.6・2A のレビュー所見から）
+
+- ⭐ **リマインダー文・定型文**（`costs (N) less to activate` `Discard this card from your hand:` `wake up` 等）は、**英文が同じ（または同じ型の）既訳を数え、その多数派の文面に揃える**。§6-1 の「迷ったら多数派」を**迷わなくても毎回やる**に強めたもの
+  - 測り方は付録B の **B-4 `samephrase.mjs`**（太字を除いて英語を正規表現で当て、訳文の候補を数える）。⚠️ **自分のサブバッチの訳は除外して数える**（第4引数）
+  - ⚠️ **意味が同じでも文面が違えば揃える**（2A の参考1〜3はどれも意味は正しかったが、同じ英文の既訳が別の文面で揃っていた）
+  - 英文が既訳と**少し違う**（例 3B の `emboldened-cadet` の `this unit with taunt … Wake up units with vigor …`）なら、**多数派の形を骨格にして、英語の差分だけを足す**（`ritai-guard` の型）
+- ⭐ **カード名**は、**同じ英単語を名前に持つ既訳**を付録B の **B-3 `samename.mjs`** で引き、§5-4 の「一般語のカード名」の順で決める
+- ⭐ **割れていて多数派が決まらない**（同数・PRD とそれ以外で逆）ときは、**PRD 系（§6-1）に揃える**。それでも決まらなければ確認事項に書く
+
+**1.6 で確定した書き方**（設計担当が親コミット `8c441d8b` の `data/tl-effects.json` で実測。2B 以降に出たらこれに従う）:
+
+| 英語 | ✅ 揃える形 | 実測（同じ英文の既訳） | 後続バッチの該当（12-05 のスナップショット） |
+|---|---|---|---|
+| `This ability costs (N) less to activate for each …` | 「この能力は、…1つにつき、**起動コストが(N)少なくなる**。」 | **34**（ほか `(2)少なく起動できる` 1＝`beseeched-fatestone`）。型を広げた `costs (N) less to activate` でも「起動コストが(N)少なくなる」48 対 1 | `twirling-performer` `wavelength-projector` |
+| `Discard this card from your hand:` | 「**このカードを手札から捨てる：**」 | **7 対 0**（「あなたの手札から」は0） | なし（2A の `essence-harvester` だけ） |
+| タウントのリマインダー `While awake, this ally must be targeted before other objects you control during your opponents' attack declarations if able.` | 「*（アウェイクの間、相手の攻撃宣言時に、可能なら、あなたがコントロールする他のオブジェクトより先に対象にされなければならない。）*」（**主語なし**） | **4**（`languid-toadtroll` `rivulet-adjutant` `thronekeeper-bullfrog` `unyielding-wraithguard`）／主語つきの別形 2・1 | `veltech-salesperson`（2B・同文）／`emboldened-cadet`（3B・英文が違う＝上の「骨格＋差分」） |
+| `wake up`（他動詞・「〜をウェイクアップする」） | 「**ウェイクアップする**」 | 全体で「ウェイクアップする/し」34 対「アウェイクにする/し」37 と**割れている**が、⭐ **PRD 系は ウェイクアップ 8 対 0**（§6-1 で PRD に揃える） | `breezy-consonance` `condense-aura` `emboldened-cadet` `leviathan-irruption` `mechanized-showdown`（2A の `protocol-awaken` `protocol-vigor` は適用済み） |
+| `can't wake up` | 「**アウェイクにならない**」 | **7**／ウェイクアップしない 3／ウェイクアップできない 1 | `aenean-frostbite` `twinsicle` |
 
 ## 7. 手順
 
@@ -590,6 +614,7 @@ node -e "console.log(JSON.parse(require('fs').readFileSync('tmp/api-cache/cards-
 | ⏳ **1B**（**U7＝足す**・1.2） | **58** | **43** = 1B の31 ＋ ⚠️ **K10 の英語に当たる未訳以外の12枚**: `cpu-bot`（1A）・2A の7枚（`ciriatto-turbine-overdroid` `cognoid-cycler` `cognoid-energizer` `cognoid-revitalizer` `hyperram-hydroid` `protocol-memory` `ram-droid`）・2B の3枚（`capacitor-core` `charred-reminder` `neos-essence`）・2D の1枚（`stirred-sentiments`）（`casellas-poise` は 1B の31に含まれる） | **5**: 同上 | **10**: 上の9 ＋ `translations.js` | 0 |
 | ⭐ **1B′**（1.3・追補） | **10** | **6** = `casellas-indomitable-hymn` `casellas-prelude` `opening-refrain` `volant-songs-call` `voxilis-progression`（参考2）・`beatrice-master-directive`（参考1） | **0** | **4**: `tl/cbl.js` `tl/pd-sky.js` `tl/rec-sky.js`・`tl-effects.json`（⚠️ `tl-names.json` `en-effect-baseline.json` `card-meta-index.json` `translations.js` は**変わらない**） | 0 |
 | **2A** | **47** | **39** = 2A の35 ＋ `beatrice-master-directive` `neos-essence` `powercell` `protocol-refactor` | **3**: cbl cbl-1st rec-mst | **5**: `tl/cbl.js`・生成 JSON 4つ | 0 |
+| ⭐ **2A′**（1.6・追補） | **5** | **3** = `essence-accumulator` `essence-harvester` `rocketflare-drone` | **0** | **2**: `tl/cbl.js` `tl-effects.json`（⚠️ `tl-names.json` `en-effect-baseline.json` `card-meta-index.json` は**変わらない**） | 0 |
 | **2B** | **57** | **48** = 2B の44 ＋ `delicious-pastry` `essence-accumulator` `essence-harvester` `evil-claw-calcabrina` | **4**: cbl cbl-1st pd-hmo pd-sky | **5**: `tl/cbl.js`・生成 JSON 4つ | 0 |
 | **2C** | **40** | **32** = 2C の31 ＋ `delicious-pastry` | **3**: cbl pd-hmo pd-sky | **5**: 同上 | 0 |
 | **2D** | **40** | **32** = 2D の31 ＋ `powercell` | **3**: cbl cbl-1st pd-sky | **5**: 同上 | 0 |
@@ -597,6 +622,7 @@ node -e "console.log(JSON.parse(require('fs').readFileSync('tmp/api-cache/cards-
 | **3B** | **36** | **28** = 3B の26 ＋ `powercell` `servitor` | **2**: rec-mst rec-sky | **6**: `tl/rec-mst.js` `tl/rec-sky.js`・生成 JSON 4つ | 0 |
 
 - ⭐ **1.2 の実測（U7＝足す の行）**: HEAD（6514d06f＝1A 済み）を `git archive` で展開し、1B の31 slug に仮訳を入れて生成器5本→コミット→**terms に K10 の1行だけ足して生成器5本**を回すと、変わったのは **カードページ13（K10 の英語に当たる13枚ちょうど）＋ `translations.js`**。和訳あり 2593・`validate` exit 0・`en effect baseline in sync — 2598件`・`meta.subtypes` 161種・`card term highlights up to date — 2791 ページ / 2813 節`（不変）・用語解説 `アクティブメモリー（Active Memory）` が **13ページ**・`cpu-bot` の本文 `term-hl">アクティブメモリー` が **1**。⭐ **2A 以降の行は変わらない**（K10 の後続11ページはいずれも自分のサブバッチの「訳した slug」に既に入っている。§8-2 の数値も不変）
+- ⭐ **1.6 の実測（2A′ の行）**: HEAD（`d76646dc`＝2A 済み）を `git archive` で展開し、12-05 のスナップショットで手順0（`updatedAt` 1行だけ）→ §9-5 の3箇所を当てて生成器5本 → **5ファイル**（上の行と集合一致）・`validate` exit 0・`和訳あり2628`・`en effect baseline in sync — 2633件`・`card term highlights … 2791 ページ / 2813 節`（不変）。続けて隔離ツリー内でコミットし、**2B に仮訳を入れて生成器5本を回すと 57ファイル（カード48・セット4・data 5）・和訳あり2672・exit 0**＝⭐ **2A′ を挟んでも 2B 以降の行は変わらない**（`essence-accumulator` `essence-harvester` は 2B の「追加」にも入っているが、2B で変わるのは関連カード節の `neos-essence` の訳名）
 - ⭐ **8サブバッチすべてで `validate` exit 0・`card term highlights up to date — 2791 ページ / 2813 節` 不変・`和訳あり` が §8-2 の値だった**（仮訳で実測）
 - ⭐ **カードページの「追加」は機械的に予測できる**: **訳した slug ＋ `references` / `referenced_by` に訳した slug を持つカード**（＝「関連カード」節に訳名が出る）。付録Bの `expect.mjs` で再現できる（⭐ **1A を除く7サブバッチで実測と完全一致**。1A は terms の波及で 1B の31枚が加わる）
 - ⚠️ **大会ページは 0 が正（発売前）**。⭐ **1.5: バッチ2・3 も発売前（12-05 固定）に回すので 0 が正**（1.5 の実測で 2A〜3B とも 0）。⚠️ **§7-4 で発売後のスナップショットに取り直したときだけ、新カードが大会デッキに載っていれば増える**——⭐ **サブバッチの着手時にも `expect.mjs` で測り、報告に「大会 N件」と書く**（チャンピオンを訳すのはバッチ1だけなので、大会一覧・順位表の可視テキストはバッチ2以降では動かない見込み）
@@ -740,6 +766,27 @@ node -e "console.log(JSON.parse(require('fs').readFileSync('tmp/api-cache/cards-
 | **V16** | 破壊試験 | 隔離ツリー（1B′ のコミット）で `data/tl/pd-sky.js` の1箇所だけ「コピーした」に戻して生成器を回すと、V13 の前者が **4**・後者が **≥1**、そのカードページの V14 が **1** に戻る（⚠️ **`validate` は exit 0 のまま**＝この置き換えを守る検査は無い。測っているのは V13/V14 の grep が識別力を持つこと） |
 | — | 画面の確認 | 詳細モーダル（トップの日本語検索「カセラが歌う」）で上の5枚のうち1枚を開き、リマインダーに「コピー元のカード」と出ること（PC・375px） |
 
+### 9-5. ⭐ 追補 2A′（1.6・2B の前に別コミットで行う）
+
+**やること**（⚠️ **この3箇所だけ**。ほかの訳文には触らない。すべて `data/tl/cbl.js`）:
+
+1. `rocketflare-drone`: `この能力は、「ロケットフレア・ドローン」にリンクしているプログラムのオブジェクト1つにつき(1)少なく起動できる。` → **`この能力は、「ロケットフレア・ドローン」にリンクしているプログラムのオブジェクト1つにつき、起動コストが(1)少なくなる。`**
+2. `essence-harvester`: `**(2)、このカードをあなたの手札から捨てる：**` → **`**(2)、このカードを手札から捨てる：**`**
+3. `essence-accumulator`: `*（アウェイクの間、相手の攻撃宣言時に、可能なら、このアライはあなたがコントロールする他のオブジェクトより先に対象にされなければならない。）*` → **`*（アウェイクの間、相手の攻撃宣言時に、可能なら、あなたがコントロールする他のオブジェクトより先に対象にされなければならない。）*`**（「このアライは」を消すだけ）
+4. §7-1 の手順で生成器5本（`export GA_SNAPSHOT_MAX_AGE_MIN=0`）→ `updatedAt` 1行だけの差分を戻す → `validate` → **1コミット**（「154(cantabile の和訳): 追補2A′ — …」）。⭐ **その後に 2B を別コミットで**
+
+**期待値**（⭐ 設計担当が `d76646dc` の隔離ツリーで上の1〜4を当てて実測した）:
+
+| # | 項目 | 期待値 |
+|---|---|---|
+| **V17** | 変わったファイル | **5件ちょうど**（§8-1 の 2A′ 行）: `cards/essence-accumulator/index.html` `cards/essence-harvester/index.html` `cards/rocketflare-drone/index.html` `data/tl/cbl.js` `data/tl-effects.json`。セットページ・大会ページ・`tl-names.json` `en-effect-baseline.json` `card-meta-index.json` は**変わらない** |
+| **V18** | 画面（カードページ）の判別子（基準は `d76646dc`） | `grep -oF '<語>' cards/<slug>/index.html \| wc -l` が: `rocketflare-drone` の `起動コストが(1)少なくなる` **0 → 1**・`少なく起動できる` **1 → 0**／`essence-harvester` の `このカードを手札から捨てる` **0 → 1**・`あなたの手札から捨てる` **1 → 0**／`essence-accumulator` の `可能なら、あなたがコントロールする他のオブジェクト` **0 → 4**・`このアライはあなたがコントロール` **4 → 0**（4 はページ内で効果文が出る箇所の数） |
+| **V19** | 取り残し | `grep -oF 'このアライはあなたがコントロール' data/tl/*.js \| wc -l` が **0**／`grep -oF '少なく起動できる' data/tl/cbl.js \| wc -l` が **0** |
+| **V20** | 不変の指標 | `validate` **exit 0**・`和訳あり2628`・`en effect baseline in sync — 2633件（訳 2633 / 基準 2633）／行動フィクスチャ 5組`・`meta.subtypes covers all subtypes — 161種`・`card term highlights up to date — 2791 ページ / 2813 節`・🚫 **262** |
+
+- ⭐ **破壊試験は置かない**（1B′ の V16 と同じく、この置き換えを守る検査は無い。V18 の判別子は新旧で値が違うことを実測済み＝識別力はある）
+- ⭐ **2B〜2D の報告に、§6-5 の表に当たったカードと揃えた形を1行ずつ書く**（`veltech-salesperson` のタウント・`aenean-frostbite` の `can't wake up` 等）
+
 ## 10. 判断済み事項（design）
 
 | # | 判断 | 理由 |
@@ -758,6 +805,9 @@ node -e "console.log(JSON.parse(require('fs').readFileSync('tmp/api-cache/cards-
 | D13 | ⭐ **1.5**: **バッチ2・3 は 12-05 の固定スナップショットのまま今から着手**（ユーザー決定 2026-12-06）。12-10 までに公開できればバッチ1と同条件。**12-11 以降の公開は push 前に §7-4**（取り直し→再生成→宣言→隔離ツリー2本で測り直し）。**バッチの途中では取り直さない** | 訳文はスナップショットに依存しない。旧 D7 が避けたかった rebase の衝突は、**push 前に1回だけ cron 側を取って再生成する**（§7-4）ことで、訳文を失わずに解消できる。⭐ いまの HEAD と 12-05 のスナップショットの整合は 1.5 で実測（§8-4・手順0＝0件） |
 | D14 | ⭐ **1.5**: **公開の判断は「レビュー合格＋設計確認で問題なし」ならリードが承認・push**（ユーザーの事前指示 2026-12-06）。**設計担当は承認しない** | issue #154 のリードのコメント（2026-12-06）。バッチ1もこの形で公開した |
 | D12 | **1.3**: Q4（`voxilis-finale-ultimo` の訳名が中核語「フィナーレ」を含む）は**対応不要** | 自ページは名前を潰してから判定するので誤爆しない（レビューが `jpOnly []` を再現）。訳名は §5-4・U4 案A どおり。⭐ **後続サブバッチの V6-b（jpOnly）で見続ける**——この名前を「」で引用する訳文が出て `finale` の jpOnly に載ったら、そのサブバッチの確認事項として上げる |
+| D15 | ⭐ **1.6**: 2A の確認事項1〜4・レビューの参考1〜3は §5-4・§6-5 の規則として確定。**ユーザー確認は要らない** | いずれも**既訳の実測（多数派・PRD）で機械的に決まる**か、**1枚にしか出ない名前の創作的な訳出**（§4-3 の委任範囲）。新しい用語・固有名詞の定訳を決めたものは無い |
+| D16 | ⭐ **1.6**: 2A の3箇所（参考1〜3）は **2B の前の別コミット「追補 2A′」で直し、2A′〜2D をまとめてレビュー**する（2B のコミットに混ぜない） | ①2A は未公開なので**バッチ2の公開前に直れば足りる** ②別コミットにすると **2B の期待値（57）が変わらず**、2A′ の5ファイルも独立に検証できる（混ぜると 2B が 58 になり §8 を書き換えることになる） ③1B′ と同じ形＝手順がもう確立している |
+| D17 | ⭐ **1.6**: 2A の確認事項3（`wake up`＝ウェイクアップする／`can't wake up`＝アウェイクにならない）は**そのまま** | `wake up` は全体では「アウェイクにする」と割れているが、**PRD 系は 8 対 0 でウェイクアップ**（§6-1）。`can't wake up` は 7/11 で多数派 |
 
 ## 11. ユーザーの確認結果（✅ 1.1・2026-12-05）
 
@@ -834,6 +884,22 @@ node -e "console.log(JSON.parse(require('fs').readFileSync('tmp/api-cache/cards-
 **バッチ2の着手**: ⚠️ **1.5 で改訂**——12-11 を待たず、12-05 固定のまま §7-3 の「各バッチの着手前の手順」で 2A から（下の旧記述は取り消し）。~~12-11 の cron（遅れうる）が main に push したのを `gh run list` で確かめてから pull → スナップショットを取り直す → 固定 → 手順0。~~⚠️ 12-11 以降に `英文変化` の issue が来たら、バッチ1の58枚の和訳を見直す（本 issue とは別コミット・§7-3）。
 
 ---
+
+### 13-2. サブバッチ 2A の設計確認（1.6・2026-12-06・設計担当）
+
+| 観点 | 結果 | 根拠 |
+|---|---|---|
+| 範囲・期待値（付録A A-2A の35・§8-1 の47） | ✅ | レビューの V2・V8（47/47 で集合一致）・M4（親/HEAD の隔離ツリー2本とも `updatedAt` 1行だけ） |
+| §5-4 の語族（Protocol・コグノイド・イーヴィルクロウ・Droid 系・サーヴィター・ネオス・エッセンス・オートマトンアライリンク） | ✅ | レビューの全35枚照合。Protocol は バッチ1の2枚と並んで「プロトコル／」13件 |
+| 確認事項1（一般語のカード名） | ✅ そのまま | §5-4 に基準を明文化。2A の名前は既訳の幅の中で、同じ英単語の既訳（バードロイド・焼却の・徘徊者・監督者・ボット・スライム）とも揃っている（B-3 で確認） |
+| 確認事項2（エッセンス蓄積機／収穫機） | ✅ そのまま | Essence＝エッセンスは既訳の多数派。Harvester の既訳は型番の機械名（ハーヴェスターMk II）と人（血の収穫者）で、一般名の機械「収穫機」と衝突しない |
+| 確認事項3（wake up / can't wake up） | ✅ そのまま（D17） | §6-5 の表 |
+| 確認事項4・参考3（タウントのリマインダー） | ⚠️ **直す**（2A′） | 同じ英文の既訳4件の形（主語なし）に揃える |
+| 参考1（`rocketflare-drone`） | ⚠️ **直す**（2A′） | 34 対 1 |
+| 参考2（`essence-harvester`） | ⚠️ **直す**（2A′） | 7 対 0 |
+| 所見「同じ英単語の既訳に揃える」の明文化 | ✅ | §6-5・§5-4 |
+
+⭐ **2A は公開しない**（§4-2）。**2A′ → 2B → 2C → 2D** を `実装待ち` で進め、2A′〜2D をまとめてレビューする。⚠️ 承認・公開は 2D の後にリード（D14）。
 
 ## 付録A. サブバッチごとの slug 一覧（⭐ **これが正**）
 
@@ -1190,3 +1256,51 @@ console.log(JSON.stringify(out, null, 1));
 ```
 
 設計時の出力（仮訳・全8サブバッチ投入後）: `en` は §2-3 の表と同じ（14 / 18 / 9 / 7 / 2 / 6 / 3 / 15 / 2）、**`jpOnly` は9語とも `[]`**。⏳ 1.2: `active memory` は（U7＝足す場合）**`en: 13, jpOnly: []`**（1B の仮訳＋K10 の隔離ツリーで実測）
+
+### B-3. `samename.mjs` — 同じ英単語を名前に持つ既訳を引く（§5-4・§6-5。1.6）
+
+```js
+// usage: node samename.mjs <root> <slugsFile>
+//   そのサブバッチの各カード名の英単語（3文字以上）について、既訳（tl-names.json にある・サブバッチ外）で同じ英単語を名前に持つカードと訳名を並べる
+import fs from "fs"; import path from "path";
+const [root, listFile] = process.argv.slice(2);
+const B = new Set(fs.readFileSync(listFile, "utf8").split(/\s+/).filter(Boolean));
+const cards = JSON.parse(fs.readFileSync(path.join(root, "tmp/api-cache/cards-snapshot.json"))).cards;
+const names = JSON.parse(fs.readFileSync(path.join(root, "data/tl-names.json")));
+for (const c of cards.filter((x) => B.has(x.slug))) {
+  const lines = [];
+  for (const w of new Set(c.name.split(/[^A-Za-z0-9]+/).filter((w) => w.length >= 3 && !/^(the|and|for|with)$/i.test(w)))) {
+    const re = new RegExp(`\\b${w}\\b`, "i");
+    const hits = cards.filter((x) => !B.has(x.slug) && names[x.slug] && re.test(x.name)).map((x) => `${x.name}=${names[x.slug]}`);
+    if (hits.length) lines.push(`   [${w}] ${hits.length}: ${hits.slice(0, 8).join(" / ")}`);
+  }
+  if (lines.length) console.log(`## ${c.slug} | ${c.name} → ${names[c.slug] || "(未訳)"}\n${lines.join("\n")}`);
+}
+```
+
+設計時の出力（`d76646dc`・2A の35 slug）: `gustfront-birdroid` に `[Birdroid] 1: Trained Birdroid=訓練されたバードロイド`、`incinerator-drone` に `[Incinerator] 1: Incinerator Felindroid=焼却のフェリンドロイド` ほか。⚠️ `[Slime] 39` のように多いものは型（〜スライム）だけ見ればよい
+
+### B-4. `samephrase.mjs` — 同じ英文の既訳の文面を数える（§6-5。1.6）
+
+```js
+// usage: node samephrase.mjs <root> '<英語の正規表現>' ['<日本語の正規表現>'] [excludeSlugsFile]
+//   英語効果文（太字除去）が正規表現に当たる既訳カードについて、訳文（太字除去）から日本語の正規表現の一致を数え、多い順に出す
+//   excludeSlugsFile を渡すと、そのサブバッチ自身の訳を数えない
+import fs from "fs"; import path from "path";
+const [root, enSrc, jpSrc, ex] = process.argv.slice(2);
+const X = new Set(ex ? fs.readFileSync(ex, "utf8").split(/\s+/).filter(Boolean) : []);
+const cards = JSON.parse(fs.readFileSync(path.join(root, "tmp/api-cache/cards-snapshot.json"))).cards;
+const eff = JSON.parse(fs.readFileSync(path.join(root, "data/tl-effects.json"))).e;
+const clean = (s) => String(s || "").replace(/\*+/g, "").replace(/\s+/g, " ");
+const en = new RegExp(enSrc, "i"); const jp = jpSrc ? new RegExp(jpSrc, "g") : null;
+const cnt = {}; let n = 0; const untr = [];
+for (const c of cards) {
+  if (!en.test(clean(c.effect))) continue;
+  if (!eff[c.slug] || X.has(c.slug)) { untr.push(c.slug); continue; }
+  n++; if (jp) for (const m of clean(eff[c.slug]).match(jp) || ["(一致なし)"]) (cnt[m] ||= []).push(c.slug);
+}
+console.log(`英語一致・既訳 ${n} 枚／未訳・除外 ${untr.length} 枚: ${untr.join(" ")}`);
+for (const [k, v] of Object.entries(cnt).sort((a, b) => b[1].length - a[1].length)) console.log(v.length, k, "|", v.slice(0, 6).join(" "));
+```
+
+設計時の出力（`d76646dc`・第4引数に 2A の slug 一覧）: `samephrase.mjs <root> 'costs \(\d\) less to activate for each' '(起動コストが\(\d\)少なくなる|\(\d\)少なく起動できる)' 2a.txt` → `34 起動コストが(1)少なくなる`／`1 (2)少なく起動できる`／…（未訳・除外に `rocketflare-drone`）
