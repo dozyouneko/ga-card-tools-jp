@@ -6,7 +6,8 @@
 
 | 日付 | 版 | 内容 |
 |---|---|---|
-| 2026-12-05 | **1.2** | **サブバッチ 1A（6514d06f）の確認事項 Q1〜Q3・逸脱2件に回答**（issue #154 の開発担当の進捗コメント）。⭐ **確定**: ボーナス表記は**半角 `[…]`**（§5-2 の指定・`TRANSLATION.md` の既定・全体の多数派。§6-1「PRD に揃える」は言い回しの話で括弧の字形は含まない＝§6-1 に明記）／`Automaton Ally Link` は **`オートマトンアライリンク`**（§5-4 に追加）／`Servitor`＝**サーヴィター**・`Neos Essence`＝**ネオス・エッセンス**（委任範囲・既訳の型）／一般語のカード名17枚は委任範囲として妥当。⚠️ **§5-3 の「Virgilian＝ウェルギリウスの」は 1.0 の設計担当の書き誤りで、既訳の根拠が無かった**（`Virgilian` はスナップショット全体で `Virgilian Prime` の名前にしか出ない）→ 訂正。⏳ **ユーザー確認待ち2件**: **U7 `Active Memory` を terms の10語目に足すか**（推奨: 足す・1B で）／**U8 `Virgilian Prime` の訳**（推奨: ウェルギリウス・プライム）。⭐ **U7 で足した場合の 1B の期待値を隔離ツリーで実測した**（§8-1: **58ファイル**＝45＋13。後続サブバッチの期待値は不変）。U2 の注記の誤記（「カセラ」は不採用→「カゼッラ」は不採用）を直した |
+| 2026-12-06 | **1.3** | **バッチ1（1A 6514d06f・1B 9f7ef706）のレビュー合格を受けた設計確認**。U1〜U8 との適合を確認した（§13）。⭐ **レビューの参考2を「バッチ1の公開前に直す」と判断**: 「カセラが歌う」のリマインダー文の `the copied card` を「**コピーした**カード」と訳した5枚を、terms の desc と同じ「**コピー元の**カード」に揃える（§5-1-b に規則を追加）。⚠️ 理由: 表向きになるのは**ソングデッキに残る元のカード**で、表向きの枚数がフィナーレ・パワー修整など**少なくとも9枚の効果の条件**になる＝「コピーして作ったカード」と読まれると仕組みを取り違える。⭐ **参考1（コスト句のコロンの後の空白）も同じ追補で直す**（既訳の多数派 827 対 57）。**Q4 は対応不要**（後続サブバッチの V6-b で見続ける）。⭐ **追補「1B′」の期待されるファイル（10件）を隔離ツリーで実測した**（§8-1・§9-4）。⚠️ レビューの「6枚」「後続バッチにも同じ文が出る」は実測で **5枚・後続バッチには0枚**（12-05 のスナップショット） |
+| 2026-12-05 | 1.2 | **サブバッチ 1A（6514d06f）の確認事項 Q1〜Q3・逸脱2件に回答**（issue #154 の開発担当の進捗コメント）。⭐ **確定**: ボーナス表記は**半角 `[…]`**（§5-2 の指定・`TRANSLATION.md` の既定・全体の多数派。§6-1「PRD に揃える」は言い回しの話で括弧の字形は含まない＝§6-1 に明記）／`Automaton Ally Link` は **`オートマトンアライリンク`**（§5-4 に追加）／`Servitor`＝**サーヴィター**・`Neos Essence`＝**ネオス・エッセンス**（委任範囲・既訳の型）／一般語のカード名17枚は委任範囲として妥当。⚠️ **§5-3 の「Virgilian＝ウェルギリウスの」は 1.0 の設計担当の書き誤りで、既訳の根拠が無かった**（`Virgilian` はスナップショット全体で `Virgilian Prime` の名前にしか出ない）→ 訂正。⏳ **ユーザー確認待ち2件**: **U7 `Active Memory` を terms の10語目に足すか**（推奨: 足す・1B で）／**U8 `Virgilian Prime` の訳**（推奨: ウェルギリウス・プライム）。⭐ **U7 で足した場合の 1B の期待値を隔離ツリーで実測した**（§8-1: **58ファイル**＝45＋13。後続サブバッチの期待値は不変）。U2 の注記の誤記（「カセラ」は不採用→「カゼッラ」は不採用）を直した |
 | 2026-12-05 | 1.1 | **訳語のユーザー確認 U1〜U6 を反映**（issue #154 のリードのコメント）。⭐ **U2: Casella は「カセラ」**（1.0 の既定「カゼッラ」は不採用）→ **terms `casella sings` の中核語は「カセラが歌う」・チャンピオン名は「カセラ、飛翔の歌い手／物憂げなリフレイン／天空の歌姫」・`[カセラボーナス]`・「カセラの◯◯」**。設計書・訳語表のすべての「カゼッラ」を置き換えた。⭐ **中核語が短くなったので §2-4 の衝突を測り直した（既訳の効果文・名前・`data/tl/*.js` 全文とも 0件・`corecheck.mjs` の `jpOnly: []`）**。U1 のほか8語・U3・U6 のほかは既定案のまま／**U4 は案A**（意味のある句は和訳・造語と音楽用語はカタカナ）／**U5 は案A**（「プロトコル／アウェイクン」）。バッチ計画・期待値（§8・§9 の数値）は不変 |
 | 2026-12-05 | 1.0 | 初版（設計担当）。#153（4a5f209a）と同じスナップショット（`fetched_at` **2026-12-05T11:31:50.666Z**・2,791枚）で実測。**未訳 256枚**・新キーワード 9語・チャンピオン 10枚を確定し、**256枚を8つのサブバッチに機械的に割り当てた**（付録A）。⭐ **隔離ツリーで「仮訳」を8サブバッチぶん順に入れて生成器5本を回し、各サブバッチで変わるファイルの集合と件数を実測した**（§8）。訳語案はユーザー確認待ち（§5・§11） |
 
@@ -15,8 +16,8 @@
 | 項目 | 状態 |
 |---|---|
 | §5 訳語（terms 9語・チャンピオン名・固有名詞・語族の規則） | ✅ **ユーザー確認済み**（1.1・§11 の U1〜U6） |
-| バッチ1（1A 27枚＋1B 31枚＝58枚・**12-11 より前に公開**） | ✅ **1A 実装済み（6514d06f・未push）**／⏳ 1B 実装待ち（⚠️ **U7 の決定を issue で受けてから着手**＝§8-1 の 1B 行が分岐する） |
-| U7 `Active Memory` を terms に足すか／U8 `Virgilian Prime` の訳 | ⏳ **ユーザー確認待ち**（§11。U8 は 1B に影響しない＝3B までに決まればよい） |
+| バッチ1（1A 27枚＋1B 31枚＝58枚・**12-11 より前に公開**） | ✅ **1A（6514d06f）・1B（9f7ef706）実装済み・レビュー合格**（2026-12-06）／⏳ **追補 1B′（参考1・参考2の修正・§9-4）実装待ち**——⚠️ **バッチ1の公開は 1B′ の合格後** |
+| U7 `Active Memory` を terms に足すか／U8 `Virgilian Prime` の訳 | ✅ **U7＝足す（1B で実装済み）／U8＝ウェルギリウス・プライム**（issue #154 のリードのコメント・1B の実装に反映済み） |
 | バッチ2（2A〜2D 141枚・12-11 の cron を取り込んでから） | ⏳ 実装待ち |
 | バッチ3（3A・3B 57枚） | ⏳ 実装待ち |
 | 完了条件: スナップショット全体の未訳 0（`和訳あり2791`） | ⏳ |
@@ -314,6 +315,7 @@ CBL > CBL 1st > CBLOS > CBLP > PD-HMO > PD-SKY > CBLEVP > ReC-MST > ReC-SKY
 | `Banish … from your hand and/or memory **compiled**.` | 「…を**コンパイル済み**で追放する。」 |
 | `**compiled** cards` / `a **compiled** Program card` | 「**コンパイル済み**のカード」「**コンパイル済み**のプログラムカード」 |
 | `**Casella sings**.` / `…, **Casella sings**.` | 「**カセラが歌う**。」「…、**カセラが歌う**。」 |
+| ⭐ 1.3: リマインダー `*(You may copy a Song card from your Song deck and activate that copy. If you do, turn the copied card face up if it's face down.)*` | 「*（あなたは、あなたのソングデッキにあるソングカード1枚をコピーし、そのコピーを起動してよい。そうしたなら、**コピー元のカード**が裏向きなら表向きにする。）*」——⚠️ **`the copied card` は「コピー元のカード」と書く**（terms の desc と同じ）。❌「コピーしたカード」は「コピーして作ったカード（＝起動したコピー）」とも読める。表向きになるのは**ソングデッキに残る元のカード**で、`face up … in your Song deck` を数える効果（フィナーレ・`amped-bandmate` ほか）の前提になる |
 | `put that many **aria** counters` / `**aria** cost` | 「その数の**アリア**カウンターを置く」「**アリア**コスト」 |
 | `**On Premiere:** …` | 「**初演時：** …」（既訳「**登場時：**」と同じ形） |
 | `***Finale —*** If …` | 「**フィナーレ**——…」（⭐ **既訳ハーモナイズの多数派 `**ハーモナイズ**——` に揃える**＝§6-3） |
@@ -520,6 +522,7 @@ export GA_SNAPSHOT_MAX_AGE_MIN=0
 | **1A** | **76** | **60** = 1A の27 ＋ ⚠️ **1B の31**（terms 9語を足すと、未訳の英語ページにも「このカードの用語」が出るため）＋ `powercell` `servitor`（関連カードに訳名が出る） | **6**: cbl cbl-1st cblp pd-sky rec-mst rec-sky | **10**: `tl/cbl.js` `tl/cbl-1st.js` `tl/cblp.js` `tl/pd-sky.js` `tl/rec-mst.js`（新設5）・`tl-names.json` `tl-effects.json` `en-effect-baseline.json` `card-meta-index.json` `translations.js` | 0 |
 | **1B**（U7＝足さない） | **45** | **31** = 1B の31（追加なし） | **5**: cbl cbl-1st cblos pd-sky rec-sky | **9**: `tl/cblos.js` `tl/rec-sky.js`（新設2）・`tl/cbl.js` `tl/cbl-1st.js` `tl/pd-sky.js`・生成 JSON 4つ | 0 |
 | ⏳ **1B**（**U7＝足す**・1.2） | **58** | **43** = 1B の31 ＋ ⚠️ **K10 の英語に当たる未訳以外の12枚**: `cpu-bot`（1A）・2A の7枚（`ciriatto-turbine-overdroid` `cognoid-cycler` `cognoid-energizer` `cognoid-revitalizer` `hyperram-hydroid` `protocol-memory` `ram-droid`）・2B の3枚（`capacitor-core` `charred-reminder` `neos-essence`）・2D の1枚（`stirred-sentiments`）（`casellas-poise` は 1B の31に含まれる） | **5**: 同上 | **10**: 上の9 ＋ `translations.js` | 0 |
+| ⭐ **1B′**（1.3・追補） | **10** | **6** = `casellas-indomitable-hymn` `casellas-prelude` `opening-refrain` `volant-songs-call` `voxilis-progression`（参考2）・`beatrice-master-directive`（参考1） | **0** | **4**: `tl/cbl.js` `tl/pd-sky.js` `tl/rec-sky.js`・`tl-effects.json`（⚠️ `tl-names.json` `en-effect-baseline.json` `card-meta-index.json` `translations.js` は**変わらない**） | 0 |
 | **2A** | **47** | **39** = 2A の35 ＋ `beatrice-master-directive` `neos-essence` `powercell` `protocol-refactor` | **3**: cbl cbl-1st rec-mst | **5**: `tl/cbl.js`・生成 JSON 4つ | 0 |
 | **2B** | **57** | **48** = 2B の44 ＋ `delicious-pastry` `essence-accumulator` `essence-harvester` `evil-claw-calcabrina` | **4**: cbl cbl-1st pd-hmo pd-sky | **5**: `tl/cbl.js`・生成 JSON 4つ | 0 |
 | **2C** | **40** | **32** = 2C の31 ＋ `delicious-pastry` | **3**: cbl pd-hmo pd-sky | **5**: 同上 | 0 |
@@ -629,6 +632,26 @@ export GA_SNAPSHOT_MAX_AGE_MIN=0
 
 ---
 
+### 9-4. ⭐ 追補 1B′（1.3・バッチ1の公開前に行う）
+
+**やること**（⚠️ **この2点だけ**。ほかの訳文には触らない）:
+
+1. **参考2**: `data/tl/cbl.js`（1箇所）・`data/tl/pd-sky.js`（2箇所）・`data/tl/rec-sky.js`（2箇所）の
+   `コピーしたカードが裏向きなら表向きにする` を **`コピー元のカードが裏向きなら表向きにする`** に置き換える（計5箇所＝`casellas-indomitable-hymn` `casellas-prelude` `opening-refrain` `volant-songs-call` `voxilis-progression`）
+2. **参考1**: `data/tl/cbl.js` の `beatrice-master-directive` のコスト句 `…墓地に置く：**サーヴィター` を **`…墓地に置く：** サーヴィター`**（コロン＋閉じ `**` の後に半角空白1つ）にする
+3. §7-1 の手順で生成器5本（`export GA_SNAPSHOT_MAX_AGE_MIN=0`）→ `data/tournaments/index.json` の `updatedAt` 1行だけの差分を戻す → `validate` → **1コミット**
+
+**期待値**（⭐ 設計担当が `9f7ef706` の隔離ツリーで上の1〜3を当てて実測した）:
+
+| # | 項目 | 期待値 |
+|---|---|---|
+| **V12** | 変わったファイル | **10件ちょうど**（§8-1 の 1B′ 行）。セットページ・大会ページ・`tl-names.json` `en-effect-baseline.json` `card-meta-index.json` `translations.js` は**変わらない** |
+| **V13** | 置き換えの残り | `grep -o "コピー元のカードが裏向き" data/tl/*.js \| wc -l` が **5**／`grep -rl "コピーしたカード" cards data/tl data/tl-effects.json \| wc -l` が **0** |
+| **V14** | 画面（カードページ） | 上の5ページそれぞれで `grep -o "コピー元のカード" cards/<slug>/index.html \| wc -l` が **1 → 2**（増えた1は日本語効果文の本文。もう1つは用語解説 `cp-term-desc` で前から在る）／`cards/beatrice-master-directive/index.html` の本文が `置く：</strong> サーヴィター`（`grep -o … \| wc -l` が **1**） |
+| **V15** | 不変の指標 | `validate` **exit 0**・`和訳あり2593`・`en effect baseline in sync — 2598件（訳 2598 / 基準 2598）／行動フィクスチャ 5組`・`meta.subtypes covers all subtypes — 161種`・`card term highlights up to date — 2791 ページ / 2813 節`・🚫 **262** |
+| **V16** | 破壊試験 | 隔離ツリー（1B′ のコミット）で `data/tl/pd-sky.js` の1箇所だけ「コピーした」に戻して生成器を回すと、V13 の前者が **4**・後者が **≥1**、そのカードページの V14 が **1** に戻る（⚠️ **`validate` は exit 0 のまま**＝この置き換えを守る検査は無い。測っているのは V13/V14 の grep が識別力を持つこと） |
+| — | 画面の確認 | 詳細モーダル（トップの日本語検索「カセラが歌う」）で上の5枚のうち1枚を開き、リマインダーに「コピー元のカード」と出ること（PC・375px） |
+
 ## 10. 判断済み事項（design）
 
 | # | 判断 | 理由 |
@@ -642,6 +665,9 @@ export GA_SNAPSHOT_MAX_AGE_MIN=0
 | D7 | バッチ2の着手は 12-11 の cron を取り込んでから | 新規カードのページを cron（解禁）と和訳の両方が書き換えるので、先に取り込まないと rebase で衝突する |
 | D8 | `meta.subtypes` / `meta.types` の訳語（#153）は変えない | 訳文と一致させられる（ソングカード・プログラムカード）。ユーザー了承は「直してよい」であって「直す」ではない |
 | D9 | MELODY の訳文は「メロディ」（既訳多数派）。`meta.subtypes.MELODY`（旋律）は触らない | 既訳の実績優先（§6-1）。辞書との不一致は既存の状態で、本件の範囲外（§12） |
+| D10 | ⭐ **1.3**: `the copied card` は「**コピー元のカード**」に揃え、**バッチ1の公開前**に直す（追補 1B′） | 英語は `copy a Song card … activate that copy … turn the copied card face up`＝**コピーされた（元の）カード**。表向きになるのはソングデッキに残る元のカードで、`face up … in your Song deck` を数える効果が**少なくとも9枚**（`amped-bandmate` `angel-in-disguise` `coruscant-iem` `half-angels-echo` `let-my-thunder-be-heard` `shockbreaker-escort` `thunderbolt-oratorio` `vitrifying-ballad` `voxilis-finale-ultimo`）＝**読み違えるとソングデッキの仕組みを取り違える**。terms の desc（18ページに出る）は既に「コピー元の」なので、**訳文5箇所を直すほうが波及が小さい**（desc を直すと18ページ＋`translations.js`）。公開後に直すと、12-11 前の公開版で同じページに2通りの表現が並んだまま残る。⭐ **該当は12-05 のスナップショットで5枚・全部バッチ1**（後続バッチには無い） |
+| D11 | **1.3**: 参考1（`beatrice-master-directive` のコスト句のコロンの後の空白）も 1B′ で直す | 画面上の害は無い（`</strong>` で閉じて描画される）が、既訳の多数派 `：** ` 827件に揃う。1B′ で `cbl.js` を触るので**追加の波及は1ページだけ**。バッチ1の新規訳で空白なしはこの1件だけ（`git diff 6514d06f^ 9f7ef706 -- data/tl/` で確認） |
+| D12 | **1.3**: Q4（`voxilis-finale-ultimo` の訳名が中核語「フィナーレ」を含む）は**対応不要** | 自ページは名前を潰してから判定するので誤爆しない（レビューが `jpOnly []` を再現）。訳名は §5-4・U4 案A どおり。⭐ **後続サブバッチの V6-b（jpOnly）で見続ける**——この名前を「」で引用する訳文が出て `finale` の jpOnly に載ったら、そのサブバッチの確認事項として上げる |
 
 ## 11. ユーザーの確認結果（✅ 1.1・2026-12-05）
 
@@ -687,6 +713,20 @@ export GA_SNAPSHOT_MAX_AGE_MIN=0
 | 英語効果文の変化（`英文変化` issue） | 本件のバッチとは別コミットで扱う（§7-3） |
 
 ---
+
+## 13. バッチ1 の設計確認（1.3・2026-12-06・設計担当）
+
+| 観点 | 結果 | 根拠 |
+|---|---|---|
+| 範囲（付録A の58 slug・§8-1 の 1A 76／1B 58） | ✅ | レビューの V2・V8（集合一致）。U7＝足す の行を採った |
+| ユーザー確認済みの訳語 U1〜U8 | ✅ | terms 10語の `jp` が §5-1 の表と一致（`data/translations.js`）。カセラ・ウェルギリウス・プライムほかはレビューの全58枚照合 |
+| 中核語のゲート（§5-1-c） | ✅ | V6-a（訳のあるページの本文ハイライト0が無い）・V6-b（10語とも jpOnly 空・注入で検出できることも確認） |
+| 生成物の同期・ドリフト | ✅ | レビューの M4（3ツリーで再生成し差分は `updatedAt` だけ） |
+| 参考2（コピーした／コピー元の） | ⚠️ **公開前に直す**（D10・追補 1B′） | 意味の取り違えがありうる（D10） |
+| 参考1（コロン後の空白） | 1B′ で直す（D11） | 表記の統一のみ |
+| Q4（ヴォクシリス・フィナーレ・ウルティモ） | 対応不要（D12） | 後続の V6-b で監視 |
+
+⭐ **バッチ1の公開は 1B′ のレビュー合格・ユーザー承認の後**（12-11 より前という §7-3 の条件は変わらない）。
 
 ## 付録A. サブバッチごとの slug 一覧（⭐ **これが正**）
 
