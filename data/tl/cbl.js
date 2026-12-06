@@ -2,7 +2,7 @@
 // .asphodel/cantabile（CBL）日本語訳。translations.js の後に読み込む。
 // 複数 prefix に収録されるカードは CBL > CBL 1st > CBLOS > CBLP > PD-HMO > PD-SKY > CBLEVP > ReC-MST > ReC-SKY の
 // 最初に当たる1ファイルにだけ書く（#154 設計書 §3）。訳語は設計書 §5、書き方は §6（フレーバーは訳さない）。
-// #154 サブバッチ1A（27枚）のうち本ファイルは13枚・サブバッチ1B（31枚）のうち18枚・サブバッチ2A（35枚）の全35枚。
+// #154 サブバッチ1A（27枚）のうち本ファイルは13枚・サブバッチ1B（31枚）のうち18枚・サブバッチ2A（35枚）の全35枚・サブバッチ2B（44枚）の全44枚。
 window.GA_I18N = window.GA_I18N || { meta: {}, terms: {}, cards: {} };
 window.GA_I18N.cards = Object.assign(window.GA_I18N.cards || {}, {
 
@@ -543,6 +543,357 @@ window.GA_I18N.cards = Object.assign(window.GA_I18N.cards || {}, {
     name: "風防クローラー",
     effect:
       "[クラスボーナス] 「風防クローラー」が1つ以上のプログラムのオブジェクトにリンクしている間にダメージが与えられる場合、そのダメージのうち1点を軽減する。",
+  },
+
+  // ===== #154 サブバッチ2B（44枚・語族2と語族外の先頭21枚） =====
+
+  // Aenean Frostbite  [ACTION]  WATER  MAGE/AENEAN/SPELL
+  "aenean-frostbite": {
+    name: "アエネアンの凍傷",
+    effect:
+      "対象のユニットをレストする。そのユニットは、コントローラーの次のウェイクアップフェイズにアウェイクにならない。\n\n" +
+      "[クラスボーナス] [レベル3以上] このターン、そのユニットがスペルの発生源からダメージを受ける次の機会に、代わりにその分に3を加えたダメージを受ける。",
+  },
+
+  // Aenean Guiding Breeze  [ACTION]  WIND  MAGE/AENEAN/SPELL
+  "aenean-guiding-breeze": {
+    name: "アエネアンの導く微風",
+    effect:
+      "あなたがコントロールする最大1体の対象のアライは、ターン終了時まで+2[パワー]を得る。\n\n" +
+      "[クラスボーナス] [レベル3以上] あなたがコントロールする他の各アライは、ターン終了時まで+1[パワー]を得る。",
+  },
+
+  // Aenean Immolation  [ACTION]  FIRE  MAGE/AENEAN/SPELL
+  "aenean-immolation": {
+    name: "アエネアンの焼身",
+    effect:
+      "[クラスボーナス] [レベル3以上] このカードは起動コストが2少なくなる。\n\n" +
+      "メモリーコストが0、またはリザーブコストが4以下の対象のアイテムまたはウェポンを破壊する。",
+  },
+
+  // Aenean Splintering Rime  [ACTION]  EXALTED  MAGE/AENEAN/SPELL
+  "aenean-splintering-rime": {
+    name: "アエネアンの砕ける霧氷",
+    effect:
+      "[クラスボーナス] [レベル5以上] このカードは起動コストが4少なくなる。\n\n" +
+      "[クラスボーナス] [レベル9以上] このカードは起動コストが4少なくなる。\n\n" +
+      "任意の数の対象のレスト状態の非チャンピオンのオブジェクトを破壊する。その後、あなたがコントロールしていないすべてのオブジェクトをレストする。",
+  },
+
+  // Aenean Whirled Ward  [ACTION]  WIND  MAGE/AENEAN/SPELL/REACTION
+  "aenean-whirled-ward": {
+    name: "アエネアンの旋回の守り",
+    effect:
+      "[クラスボーナス] あなたがエリュシオンのオブジェクトをコントロールしている限り、このカードは起動コストが1少なくなる。\n\n" +
+      "このターン、対象のユニットに与えられる次の2+**LV**点のダメージを軽減する。",
+  },
+
+  // Aerodrift  [ACTION]  WIND  RANGER/SKILL
+  "aerodrift": {
+    name: "エアロドリフト",
+    effect:
+      "対象のユニットは**ディスタント**になる。*（ユニットは、そのコントローラーのターン終了時まで**ディスタント**のままである。）*\n\n" +
+      "[クラスボーナス] そのユニットが**バフカウンター**が1個も置かれていないアライなら、それに**バフカウンター**を1個置く。",
+  },
+
+  // Amped Striker  [ALLY]  FIRE  WARRIOR/RESONATOR/HUMAN
+  "amped-striker": {
+    name: "熱狂の襲撃者",
+    effect:
+      "あなたがハーモニーまたはメロディのカードを起動するたび、このターン、「熱狂の襲撃者」の次の攻撃は+1[パワー]を得る。",
+  },
+
+  // Automaton Processor  [ITEM]  NORM  DEVICE
+  "automaton-processor": {
+    name: "オートマトン・プロセッサー",
+    effect:
+      "**アライリンク**、**ファスト・アクティベーション**\n\n" +
+      "リンクしているアライは、他のタイプに加えてオートマトンになる。\n\n" +
+      "[ベアトリーチェボーナス] **登場時：** カードを1枚引く。",
+  },
+
+  // Auxiliary Power  [ACTION]  NORM  SKILL
+  "auxiliary-power": {
+    name: "補助電力",
+    effect:
+      "このカードを起動するための追加コストとして、パワーセルのアイテム1つかオートマトンのアライ1体をサクリファイスする。\n\n" +
+      "対象のオートマトンのアライに**バフカウンター**を2個置く。\n\n" +
+      "[レベル1以上] **フローティングメモリー**",
+  },
+
+  // Avarita’s Mire  [UNIQUE/DOMAIN]  NORM  WARRIOR/SIEGEABLE/MARKET
+  "avaritas-mire": {
+    name: "アヴァリタの泥濘",
+    effect:
+      "各プレイヤーのエンドフェイズの開始時に、そのプレイヤーは(1)を支払ってよい。そうしたとき、**D6**+**D6**の結果に応じて——\n• 2〜5——「アヴァリタの泥濘」のコントローラーはカードを1枚引く。\n• 6〜8——*何も起こらない。*\n• 9〜11——そのプレイヤーはカードを1枚引く。\n• 12——そのプレイヤーはカードを2枚引く。",
+  },
+
+  // Bianca, Opulent Portress  [UNIQUE/ALLY]  NORM  CLERIC/HUMAN
+  "bianca-opulent-portress": {
+    name: "ビアンカ、豪奢なる門番",
+    effect:
+      "[レベル1以上] **ファスト・アクティベーション**\n\n" +
+      "あなたがコントロールする他のオブジェクトにスペルの発生源からダメージが与えられる場合、そのダメージの半分（端数切り上げ）を軽減する。",
+  },
+
+  // Bitter Union  [ACTION]  NORM  MAGE/ELYSIAN/SKILL
+  "bitter-union": {
+    name: "苦き結合",
+    effect:
+      "あなたがコントロールする最大2体のエリュシオンのアライそれぞれにつき、カードを1枚あなたのメモリーに引く。",
+  },
+
+  // Blighthearted Sojourn  [UNIQUE/PHANTASIA]  NORM  MAGE/AENEAN/TRIAL
+  "blighthearted-sojourn": {
+    name: "疫病心の逗留",
+    effect:
+      "**オムニシュラウド**\n\n" +
+      "あなたがアエネアン・スペルカードを起動するたび、あなたがエリュシオンのオブジェクトをコントロールしているなら、「疫病心の逗留」に**修練カウンター**を1個置く。\n\n" +
+      "[ダンテボーナス] **(2)、「疫病心の逗留」をサクリファイスする：** **エンパワー6**し、**リカバー6**する。この能力は、「疫病心の逗留」の上に**修練カウンター**が3個以上ある場合にのみ起動できる。",
+  },
+
+  // Blistering Haze  [ACTION]  FIRE  CLERIC/MAGE/SPELL/REACTION
+  "blistering-haze": {
+    name: "灼熱の霞",
+    effect:
+      "ターン終了時まで、対象の対戦相手は**リカバー**できない。\n\n" +
+      "[クラスボーナス] **エンパワー2**。*（このターンにあなたが次に起動するスペルカードは、あなたのチャンピオンが+2レベルを得たものとして起動・解決する。）*",
+  },
+
+  // Blistering Insight  [ACTION]  FIRE  MAGE/SPELL
+  "blistering-insight": {
+    name: "灼熱の洞察",
+    effect:
+      "このカードを起動するための追加コストとして、あなたのチャンピオンに4点の軽減不能ダメージを与える。\n\n" +
+      "カードを2枚引く。",
+  },
+
+  // Blood Offering  [ACTION]  EXIA  CLERIC/SPELL
+  "blood-offering": {
+    name: "血の供物",
+    effect:
+      "各対戦相手はアライを1体サクリファイスする。その後、この方法でアライが1体もサクリファイスされなかったなら、カードを1枚あなたのメモリーに引く。",
+  },
+
+  // Cafe Host  [ALLY]  NORM  CLERIC/KITCHEN/HUMAN
+  "cafe-host": {
+    name: "カフェの案内係",
+    effect:
+      "**登場時：** 美味なるペイストリー・トークンを1体**召喚**する。",
+  },
+
+  // Capacitor Core  [ITEM]  NORM  POWERCELL
+  "capacitor-core": {
+    name: "キャパシターコア",
+    effect:
+      "**アクティブメモリー** *（メモリーコストを支払う間、このオブジェクトをサクリファイスして、そのコストのうち1を支払ってよい。）*\n\n" +
+      "**サクリファイス時：** このターン、次にあなたのコントロール下で場に出るオートマトンのアライは、それぞれ追加で**バフカウンター**が1個置かれた状態で場に出る。",
+  },
+
+  // Charon, Limbus Operator  [UNIQUE/ALLY]  WATER  MAGE/HUMAN
+  "charon-limbus-operator": {
+    name: "カロン、リンボの渡し守",
+    effect:
+      "**登場時：** **カスケード**—\n• 1、3— **グリンプス2**。\n• 2、4— フラクタルのカードを求めて**スカベンジ2**する。\n\n" +
+      "フラクタルのオブジェクトがあなたのコントロール下で場に出るたび、「カロン、リンボの渡し守」の各**登場時**能力を誘発する。",
+  },
+
+  // Charred Reminder  [PHANTASIA]  FIRE  CLERIC/SPELL
+  "charred-reminder": {
+    name: "焦げた名残",
+    effect:
+      "**アクティブメモリー** *（メモリーコストを支払う間、このオブジェクトをサクリファイスして、そのコストのうち1を支払ってよい。）*\n\n" +
+      "**登場時：** 対象のチャンピオンに1点のダメージを与える。",
+  },
+
+  // Ciacco, Cerberus Butcher  [UNIQUE/ALLY]  NORM  ASSASSIN/WARRIOR/HUMAN
+  "ciacco-cerberus-butcher": {
+    name: "チャッコ、ケルベロスの屠殺人",
+    effect:
+      "**ヴィガー**\n\n" +
+      "[クラスボーナス] **アンブッシュ**\n\n" +
+      "[クラスボーナス] **登場時：** あなたのチャンピオンのリネージュに基本エレメントのチャンピオンカードが1枚も無いなら、チャッコに**バフカウンター**を1個置く。",
+  },
+
+  // Cinders of Conflict  [ACTION]  FIRE  ASSASSIN/SKILL
+  "cinders-of-conflict": {
+    name: "争いの燃えさし",
+    effect:
+      "[クラスボーナス] このカードは起動コストが1少なくなる。\n\n" +
+      "あなたのチャンピオンに**プレパレーションカウンター**を3個置く。次のエンドフェイズの開始時に、あなたのチャンピオンから**プレパレーションカウンター**を3個取り除く。この方法で取り除いたカウンター1個につき、あなたのチャンピオンに2点のダメージを与える。",
+  },
+
+  // Cocytean Relic  [REGALIA/ITEM]  WATER  CLERIC/ARTIFACT
+  "cocytean-relic": {
+    name: "コキュートスの遺物",
+    effect:
+      "**ディヴァインレリック**を持たない他のレガリアのオブジェクトの起動型能力は、起動コストが(3)多くなる。\n\n" +
+      "**[レスト]：** 「コキュートスの遺物」を破壊する。",
+  },
+
+  // Condense Aura  [ACTION]  WATER  CLERIC/SPELL
+  "condense-aura": {
+    name: "凝縮のオーラ",
+    effect:
+      "あなたのマテリアルデッキからチャンピオンカードを1枚マテリアライズする。そのカードのメモリーコストは、**フローティングメモリー**だけを使って支払う。\n\n" +
+      "このターン、次にあなたのチャンピオンがレベルアップしたとき、あなたのチャンピオンをウェイクアップする。",
+  },
+
+  // Contrapasso Sequence  [UNIQUE/PHANTASIA]  NORM  PROGRAM
+  "contrapasso-sequence": {
+    name: "コントラパッソ・シーケンス",
+    effect:
+      "**スペルシュラウド**\n\n" +
+      "[ベアトリーチェボーナス] あなたのリコレクションフェイズの開始時に、あなたがコントロールするオートマトンとプログラムの両方またはいずれかであるオブジェクト1つにつき、**カスケード**—\n• 1〜99— *意識を無効化中……*\n• 100— 「コントラパッソ・シーケンス」をサクリファイスし、オートマトンでないすべてのアライを破壊する。このゲームの残りの間、オートマトンでないアライは、追加で**デバフカウンター**が2個置かれた状態で場に出る。",
+  },
+
+  // Cremate  [ACTION]  EXALTED  CLERIC/MAGE/SPELL
+  "cremate": {
+    name: "火葬",
+    effect:
+      "*（エグザルテッド → 他のアドバンスドエレメントが有効である限り、このエレメントもあなたにとって有効になる。）*\n\n" +
+      "対象のアドバンスドエレメントのアライを破壊する。\n\n" +
+      "**フローティングメモリー**",
+  },
+
+  // Curious Prodigy  [ALLY]  NORM  MAGE/ELYSIAN/HUMAN
+  "curious-prodigy": {
+    name: "好奇心旺盛な申し子",
+    effect:
+      "**エリュシオンオーラ**\n\n" +
+      "**登場時：** アエネアン・スペルカードを求めて**スカベンジ8**する。*（ある量を**スカベンジ**するには、その枚数のカードを公開するか指定されたカードを公開するまで、デッキの一番上からカードを公開する。指定されたカードを手札に入れ、残りをランダムな順番でデッキの一番下に置く。）*",
+  },
+
+  // Curious Synthesizer  [ALLY]  NORM  WARRIOR/RESONATOR/HUMAN
+  "curious-synthesizer": {
+    name: "好奇心旺盛なシンセサイザー奏者",
+    effect:
+      "**登場時：** このターンにあなたが次に起動するハーモニーまたはメロディのカードは、起動コストが2少なくなる。",
+  },
+
+  // Deflect Projectiles  [ACTION]  NORM  ASSASSIN/SKILL/REACTION
+  "deflect-projectiles": {
+    name: "飛び道具そらし",
+    effect:
+      "このターン、**ディスタント**の発生源から対象のユニットに与えられる次の4点のダメージを軽減する。対戦相手が**ディスタント**のユニットを1体以上コントロールしているなら、あなたはカードを1枚あなたのメモリーに引く。",
+  },
+
+  // Deploy the Future  [ACTION]  EXALTED  SKILL
+  "deploy-the-future": {
+    name: "未来展開",
+    effect:
+      "[ベアトリーチェボーナス] あなたの手札からオートマトンのアライカードを1枚場に出してよい。それは自身の**登場時**能力をすべて持たない状態で場に出る。",
+  },
+
+  // Divergent Horizon  [ACTION]  EXALTED  CLERIC/SPELL
+  "divergent-horizon": {
+    name: "分岐する地平",
+    effect:
+      "**エグザルテッド・レゾナンス** *（他のプレイヤーがエグザルテッドエレメントを有効にしている限り、このカードのエグザルテッドのエレメント条件を無視してプレイしてよい。）*\n\n" +
+      "カードを1枚あなたのメモリーに引く。ターン終了時まで、アドバンスドエレメントのカードは起動コストが(2)多くなる。",
+  },
+
+  // Essence Cultivation  [ACTION]  NEOS  CLERIC/SPELL
+  "essence-cultivation": {
+    name: "エッセンスの培養",
+    effect:
+      "このカードを起動する際、そのエレメント条件を無視してよい。この方法でこのカードを起動するための追加コストとして、あなたの手札からネオスエレメントのカードを1枚追放する。\n\n" +
+      "ネオス・エッセンス・トークンを2体**召喚**する。",
+  },
+
+  // FilmTech S  [ITEM]  NORM  RANGER/DEVICE
+  "filmtech-s": {
+    name: "フィルムテック・S",
+    effect:
+      "[レスト]**：** 対象のユニットはターン終了時まで**ステルス**を失う。それはこのターン**ステルス**を得られない。\n\n" +
+      "**(3)、「フィルムテック・S」をサクリファイスする：** カードを1枚あなたのメモリーに引く。",
+  },
+
+  // Geryon, Paradox Synthesis  [UNIQUE/ALLY]  NEOS  CLERIC/HUMAN
+  "geryon-paradox-synthesis": {
+    name: "ゲリュオン、逆説の合成",
+    effect:
+      "[レスト]： **カスケード**—\n• 1— ネオス・エッセンス・トークンを2体**召喚**する。\n• 2— 「ネオス・エッセンス」という名前のオブジェクトを1つサクリファイスしてよい。そうしたなら、カードを2枚引く。\n• 3— 「ネオス・エッセンス」という名前の対象のオブジェクトは、他のタイプに加えて、基本パワーとライフがそれぞれ9のアライになる。",
+  },
+
+  // Lapith, Of Higher Ground  [UNIQUE/ALLY]  NORM  RANGER/HUMAN
+  "lapith-of-higher-ground": {
+    name: "ラピス、高みに立つ者",
+    effect:
+      "[クラスボーナス] **登場時：** スペルとして、対象のユニットは**マーク状態**になる。*（ユニットは、そのコントローラーのターン開始時まで**マーク状態**のままである。）*\n\n" +
+      "[クラスボーナス] **マーク状態**のユニットは**ステルス**を失い、**ステルス**を得られない。それらはさらに「**死亡時：** あなたのターンでないなら、ターンプレイヤーはカードを1枚自分のメモリーに引く。」を得る。",
+  },
+
+  // Limbus, District Outskirts  [UNIQUE/DOMAIN]  NORM  CLERIC/SIEGEABLE/CROSSROADS
+  "limbus-district-outskirts": {
+    name: "リンボ、地区の外れ",
+    effect:
+      "*（**シージアブル**——このドメインは攻撃できる。耐久カウンターを取り除く形でダメージを受ける。）*\n\n" +
+      "**登場時：** 各プレイヤーはパワーセルのアイテムを1つサクリファイスする。\n\n" +
+      "オートマトンのアライは−1[パワー]を得る。",
+  },
+
+  // Lucan, Reactive Generator  [UNIQUE/DOMAIN]  ARCANE  WARRIOR/SIEGEABLE/SETTLEMENT
+  "lucan-reactive-generator": {
+    name: "ルカヌス、反応発生器",
+    effect:
+      "アーケインエレメントのカードのリザーブコストを支払う間、あなたがコントロールするオブジェクトから**スタティックカウンター**を1個取り除いて、そのコストのうち1を支払ってよい。\n\n" +
+      "[クラスボーナス] **登場時：** あなたがコントロールする他の各アーケインエレメントのオブジェクトに**スタティックカウンター**を1個置く。",
+  },
+
+  // Maundy, VelTech Chief  [UNIQUE/ALLY]  NORM  RANGER/HUMAN
+  "maundy-veltech-chief": {
+    name: "モーンディ、ヴェルテックの主任",
+    effect:
+      "**トゥルーサイト**\n\n" +
+      "**登場時：** このゲームであなたがヴェルテックのカードをマテリアライズしていないなら、「モーンディ、ヴェルテックの主任」をレストしてよい。そうしたなら、あなたのマテリアルデッキからヴェルテックのカードを1枚マテリアライズする。",
+  },
+
+  // Neos Essence  [TOKEN/PHANTASIA]  NEOS  CLERIC/SPELL
+  "neos-essence": {
+    name: "ネオス・エッセンス",
+    effect:
+      "**アクティブメモリー** *（メモリーコストを支払う間、このオブジェクトをサクリファイスして、そのコストのうち1を支払ってよい。）*",
+  },
+
+  // PlasmaTech Pistol  [ITEM]  NORM  RANGER/GUN
+  "plasmatech-pistol": {
+    name: "プラズマテック・ピストル",
+    effect:
+      "**アライリンク**\n\n" +
+      "リンクしているアライは**レンジド1**を持つ。*（**レンジド1**を持つユニットが**ディスタント**である限り、その攻撃は+1[パワー]を得る。**レンジド**の複数のインスタンスは累積する。）*\n\n" +
+      "**登場時：** カードを1枚あなたのメモリーに引く。",
+  },
+
+  // Stratum, Affluent Heights  [UNIQUE/DOMAIN]  NORM  SIEGEABLE/SPIRE
+  "stratum-affluent-heights": {
+    name: "ストラタム、富裕なる高台",
+    effect:
+      "あなたのエンドフェイズの開始時に、パワーセルのアイテムを1つサクリファイスしてよい。そうしたなら、「ストラタム、富裕なる高台」に**耐久カウンター**を3個置く。\n\n" +
+      "あなたのリコレクションフェイズの開始時に、「ストラタム、富裕なる高台」に**耐久カウンター**が9個以上置かれているなら、カードを1枚あなたのメモリーに引く。",
+  },
+
+  // VelTech Deadeye  [ALLY]  WIND  RANGER/HUMAN
+  "veltech-deadeye": {
+    name: "ヴェルテックの狙撃手",
+    effect:
+      "**レンジド2**\n\n" +
+      "[クラスボーナス] **登場時：** あなたのメモリーから、リザーブコスト3以下のヴェルテックの銃のアイテムカードを1枚場に出してよい。そうしたなら、あなたの次のエンドフェイズの開始時に、そのアイテムをあなたのメモリーに戻す。",
+  },
+
+  // VelTech Salesperson  [ALLY]  NORM  WARRIOR/HUMAN
+  "veltech-salesperson": {
+    name: "ヴェルテックの販売員",
+    effect:
+      "**タウント** *（アウェイクの間、相手の攻撃宣言時に、可能なら、あなたがコントロールする他のオブジェクトより先に対象にされなければならない。）*\n\n" +
+      "**死亡時：** あなたの手札とメモリーの両方またはいずれかから、任意の枚数のヴェルテックのアイテムカードを公開する。ヴェルテックのアイテムカードを求めて**スカベンジ2+X**する。**X**は、この方法で公開したカードの枚数の2倍。",
+  },
+
+  // VelTech Technician  [ALLY]  NORM  CLERIC/HUMAN
+  "veltech-technician": {
+    name: "ヴェルテックの技術者",
+    effect:
+      "**登場時：** (2)を支払ってよい。そうしたなら、あなたの墓地から、リザーブコスト2以下のヴェルテックのアイテムカードを最大1枚場に戻す。",
   },
 
 });
