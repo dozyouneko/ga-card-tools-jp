@@ -6,19 +6,19 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: https://api.gatcg.com; script-src 'self' https://static.cloudflareinsights.com; connect-src 'self' https://api.gatcg.com https://cloudflareinsights.com; style-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <title>大会デッキ検索 - Grand Archive 日本語カードDB</title>
-<meta name="description" content="Grand Archive の主要大会(Store Championship・Regionals・Nationals・Ascent)918件の提出デッキを日本語訳付きで検索・閲覧できます。">
+<meta name="description" content="Grand Archive の主要大会(Store Championship・Regionals・Nationals・Ascent)919件の提出デッキを日本語訳付きで検索・閲覧できます。">
 <link rel="canonical" href="https://ga-card-tools-jp.pages.dev/tournaments/">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Grand Archive 日本語カードDB">
 <meta property="og:title" content="大会デッキ検索 - Grand Archive 日本語カードDB">
-<meta property="og:description" content="Grand Archive の主要大会(Store Championship・Regionals・Nationals・Ascent)918件の提出デッキを日本語訳付きで検索・閲覧できます。">
+<meta property="og:description" content="Grand Archive の主要大会(Store Championship・Regionals・Nationals・Ascent)919件の提出デッキを日本語訳付きで検索・閲覧できます。">
 <meta property="og:url" content="https://ga-card-tools-jp.pages.dev/tournaments/">
 <meta property="og:image" content="https://ga-card-tools-jp.pages.dev/ogp.png">
 <meta property="og:locale" content="ja_JP">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="大会デッキ検索 - Grand Archive 日本語カードDB">
-<meta name="twitter:description" content="Grand Archive の主要大会(Store Championship・Regionals・Nationals・Ascent)918件の提出デッキを日本語訳付きで検索・閲覧できます。">
+<meta name="twitter:description" content="Grand Archive の主要大会(Store Championship・Regionals・Nationals・Ascent)919件の提出デッキを日本語訳付きで検索・閲覧できます。">
 <meta name="twitter:image" content="https://ga-card-tools-jp.pages.dev/ogp.png">
 <link rel="stylesheet" href="/tournaments/tournaments.css">
 <!-- Cloudflare Web Analytics -->
@@ -40,7 +40,7 @@
   <details class="filter-box" id="filter-box" open>
     <summary>絞り込み<span class="filter-count" id="f-count" hidden></span></summary>
     <div class="filter-row">
-      <select id="f-cat" aria-label="カテゴリで絞り込み"><option value="">カテゴリ（全て）</option><option value="store-championships">Store Championship</option><option value="regionals">Regionals</option><option value="ascent">Ascent</option><option value="nationals">Nationals</option></select>
+      <select id="f-cat" aria-label="カテゴリで絞り込み"><option value="">カテゴリ（全て）</option><option value="ascent">Ascent</option><option value="store-championships">Store Championship</option><option value="regionals">Regionals</option><option value="nationals">Nationals</option></select>
       <select id="f-country" aria-label="開催国で絞り込み"><option value="">開催国（全て）</option><option value="AE">UAE</option><option value="AT">AT</option><option value="AU">オーストラリア</option><option value="BE">ベルギー</option><option value="BN">ブルネイ</option><option value="BR">BR</option><option value="CA">カナダ</option><option value="CL">チリ</option><option value="CZ">チェコ</option><option value="DE">ドイツ</option><option value="DK">デンマーク</option><option value="ES">スペイン</option><option value="GB">イギリス</option><option value="GR">GR</option><option value="HK">香港</option><option value="HR">クロアチア</option><option value="HU">ハンガリー</option><option value="ID">インドネシア</option><option value="IT">イタリア</option><option value="JP">日本</option><option value="KR">韓国</option><option value="KW">クウェート</option><option value="LB">レバノン</option><option value="LV">LV</option><option value="MX">MX</option><option value="MY">マレーシア</option><option value="NL">オランダ</option><option value="NO">ノルウェー</option><option value="NZ">ニュージーランド</option><option value="PH">フィリピン</option><option value="PL">ポーランド</option><option value="PR">プエルトリコ</option><option value="PT">PT</option><option value="SG">シンガポール</option><option value="SI">スロベニア</option><option value="TH">TH</option><option value="TW">台湾</option><option value="US">アメリカ</option></select>
       <select id="f-format" aria-label="フォーマットで絞り込み"><option value="">フォーマット（全て）</option><option value="standard">スタンダード</option><option value="team-standard-3v3">チーム戦スタンダード（3v3）</option></select>
       <select id="f-season" aria-label="シーズンで絞り込み"><option value="">シーズン（全て）</option><option value="OTHER">その他</option><option value="RDO">Radiant Origins（RDO）</option></select>
@@ -58,7 +58,7 @@
   <!-- 件数は絞り込み枠の外・表の直上に置く(枠を畳むスマホでも見えるように)。
        初期値を書き出しておく: JS無効でも件数が読め、読み込み直後のちらつきも避けられる
        (JS有効時は apply() が同じ文字列で上書きするため挙動は変わらない) -->
-  <p class="filter-hits" id="f-hits" role="status">全 918 件</p>
+  <p class="filter-hits" id="f-hits" role="status">全 919 件</p>
 
   <!-- スマホは thead を隠すため見出しクリックが使えない。件数の近く(絞り込み枠の外)に並べ替えselectを置く(#16) -->
   <div class="sort-mobile">
@@ -83,6 +83,17 @@
       <th data-sort="players"><button type="button" class="th-sort">参加</button></th>
     </tr></thead>
     <tbody>
+<tr class="tr-link" data-href="/tournaments/69181/" data-cat="ascent" data-country="US" data-format="standard" data-season="OTHER" data-date="2026-12-05" data-search="69181 Ascent Dallas Weebs of the Shore Events US アメリカ スタンダード Ascent TeamTrueCaban Lee BlankGinger TeamTrueTerry Perfy DoDoBird boeboe Kinship Shou Deathatwar NightShadowz Nishi BigNickleEye stevo7653 Quakems Joequel fome TheRainGoddess DangerMoose Snugglinrum BraveDave Glass Criioss Noel Brajamsut RobinPugh Hanma leoblade Guruthos DuckHats HurlTheGoblin Drakenfort NumberFour PuppetSoul Jimmyle Ver UnsungCrown NEETfull Hyouka LegendofMari0 TeamTrueIsaac Picklesword Penguin FretTheCapo viewtifulkye Sebastian Tacoboss Vernosius Anthony0313 Kamai OkaygeBusiness OliveIt13 Elian 4Apricity h4mx0r LucidMarauder Jett Modestmewtwo CyberFox Harmonic709 Tsubasa2140 supersand24 axis261 KBDestro Sevonleaf Quarax HenkieTheGoat JaceTheGray Jozay Eemkeks ClassyBadger Atka Ceothas Panda Jujuwu blub Biefall Novephilion mist666999 Robotron likeBAILEY Chessy DJNoVa Sakomi log Pretz Mono Boy Ouphe lineshawn bunger Skysama GoldenFighter Chuunibyou RexKanin sqKweglord KDiPas TheDon Hessu Amanx27 TLux MEZ TanMan1 Ryeb WildShiba MillLord Atto Hiyoma Xman Fallinbuu14 Christian Ztrgod RiskieBootz Itrius Imperiallordfox Srlqulongtard JacePatrick T0fu Chibison Ryer JBreeze Luikazooie liamscardsngames MrMishida Lux Anjuhro Jesse Riverwyn HappyJack Sheng Gar PopKat Duck KingOkaze Emp Joel Klazz Neek0 Melon420 Boschee Sano WyntersKnight MegaRizwan20 Colten IvanKlaric Ari John11 Efferus CastingTurtle Jschmitt481 GreyArsenic Jofacha JimTheEternal GeauxDew Parquer Kurisu LongN Rickrage Tarvis DDDH Wolfgang DarkSln117 SovietMethod Impastamon Mumbles Avalon Laekri Tanya RNg SAVE JBowen273 MojoLoco Ralkodu Whoareyou WOLF 1wisp sola DelightfulPox Jmike ChunandRice R3R0ll Aqu FroiBoi Vipirius TlsoVotl UnamedAgain Matthew dddd Anhmeister Matty Kisae Sidday Tang trueassassin Blink ThatFeastJason SlyTherin Knight57316 Slayer13x Arkyser Trainqwerty wyvern676 Kitsumeow Hyubushu FrankieDoodle Asuna Toccata anEmptyString Kirkofhazard Supacheff BunnyPunchGaming SirCuke iMoxx tomochao Thesushibill SirHam Dom Slinkyfox12 GallantShar Jacob TealTokala Gyumge quicklookout Stiggy LegitVocals perfectpurple Grouch BigShrimp TheOriginalMako Dumas RayneeDay ch1mken AmIDoneYet Tnatchie Superior Bartleby AuraBomb Schwahn Moog Candles BarrettCreative SoloSekai Zook anelace SlightlyMetal Fruitcake Mechsniper DestinyClownFish Hayatoes Harunda BigHungry Gotendo ComradeCoheed Draumrskular ZippyDoo VongodVagabond Tulky Reptar MWitte orpheusmercer thonky Spiin2U KittyKang SapphicSnake Iliad Wikky Wakaba Szared Bratus Mooncakes ChemCollapse Yonai Optimus0 Judgement NebulaStarAlex Ty91 ZooZuu Quixote NehebKa Haseritt Reminee PaniniMan Greg rexaren Meryc Professor NyNyKash SoraHart Jayz TindaHoe Kaze7869 Ludorockfriend HankFourteen OrginalSlyFox ChibiArc GravityTCG Taikun Porcelaine Yinyx TheBlessedRest Pweb curlpixels ArcticBunny DomiG422 Cezealia Jad RAv MalikS Happycat Stan SoraOI Gelu Nyda Hi1sup Kattermari xKurai Gandalf EtriaHero Yechi budandan VoxMachina Dragonmage Techtwig berri Countern khmocha sudnep GetRakt21 Cetonis skykingYRC Celednb SasquatchSenpai GoblinFungus Coya Bird TsukimiYuuki Ecaroh Kitterfox Kunai WinterVul KAckert Gcp Bxbby Magg Zalp Avocado2251 Volume Ekion kiteray Dit kinuryu NateGA Luckydracul Sphreez Iluru Squeegie DoobyDoo Volki YoumuKonpaku TSTAT Malachai Happycloud Cyferous Orchid ProjectVX RoxanneKaiser Qeeno Elyy ToasterSnake Randerpander HUGOAT JustWill Jinxx Apocalo Bieu Hondo KingSlime Cragnok Miuna MatRect Nightshade28x Vence Yukari Rensynn Sweetjp YFM Zmeeb xxxholic41 HRNinja Benj LunarWing Dian Qyu BitCloud Freaknasteh MomijiForte Swiper Gavzz ToastyMonarch Gerdo KuriB DetectiveFluffs JinLi Himeutsugi pfernandes Hazuki Serg JJHawkins Quailman Slothman Dak FenrirRex Diao Chan（ダオ・チャン） Guo Jia（グオ・ジア） Ciel（シエル） Lorraine（ロレイン） Arisanna（アリサナ） Alice（アリス） Diana（ダイアナ） Jin（ジン） Dante（ダンテ） Kongming（コンミン） / Merlin（マーリン） Tristan（トリスタン） Tonoris（トノリス） Vanitas（ヴァニタス） Silvie（シルヴィ） Rai（ライ） / Merlin（マーリン） Zander（ザンダー） Rai（ライ） Lorraine（ロレイン） / Merlin（マーリン） Kongming（コンミン） Mordred（モードレッド） Nico（ニコ） Merlin（マーリン） Spirit of Fire（火の精霊） Rai（ライ） / Tristan（トリスタン） Lorraine（ロレイン） / Tonoris（トノリス） Jin（ジン） / Dante（ダンテ）" data-name="Ascent Dallas" data-country-sort="アメリカ" data-format-sort="スタンダード" data-cat-sort="3" data-players="412">
+        <td class="date">2026-12-05</td>
+        <td>
+          <div class="ev-name"><a href="/tournaments/69181/">Ascent Dallas</a></div>
+          <div class="ev-host">Weebs of the Shore Events</div>
+        </td>
+        <td class="country">アメリカ</td>
+        <td class="format">スタンダード</td>
+        <td class="cat"><span class="cat-badge cat-ascent"><span class="cat-short">Ascent</span><span class="cat-full">Ascent</span></span></td>
+        <td class="num">412名</td>
+      </tr>
 <tr class="tr-link" data-href="/tournaments/72875/" data-cat="store-championships" data-country="NZ" data-format="standard" data-season="OTHER" data-date="2026-12-04" data-search="72875 CMB PAR - Store Champs Card Merchant Blenheim NZ ニュージーランド スタンダード Store Championship DonaldTrump LSteer JoshH Bounce OneEyedOwl Suzuya MouseHunter Cal96Devlin JGibney BigStickNamedLog Syelae SassySquid Azsharael Kotasaur Guo Jia（グオ・ジア） Diao Chan（ダオ・チャン） Arisanna（アリサナ） Ciel（シエル） Silvie（シルヴィ） Alice（アリス） / Polkhawk（ポークホーク） Lorraine（ロレイン） Dante（ダンテ）" data-name="CMB PAR - Store Champs" data-country-sort="ニュージーランド" data-format-sort="スタンダード" data-cat-sort="0" data-players="14">
         <td class="date">2026-12-04</td>
         <td>
