@@ -10,5 +10,11 @@
     "firstSeenAt": "2026-12-05",
     "category": "store-championships",
     "startAt": "2027-02-07T18:30:00.000Z"
+  },
+  {
+    "id": 73479,
+    "firstSeenAt": "2026-12-11",
+    "category": "regionals",
+    "startAt": "2026-12-13T13:40:00.000Z"
   }
 ]
